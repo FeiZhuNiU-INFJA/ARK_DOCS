@@ -284,7 +284,7 @@ echo "Session ID: $SESSION_ID"
 
 ## 4. 发送消息并流式接收响应
 
-获取 `session_id` 后，先通过 `SessionEvents_streamEvents` 建立 SSE 连接并等待服务端返回 `: ready`，再通过 `SessionEvents_send` 发送 `user.message` 事件。客户端通过已建立的连接接收 Agent 状态、工具调用和响应内容。
+获取 `session_id` 后，先通过 [流式获取会话事件](https://ark.volcengine.com/region:cn-beijing/docs/stream-events-api) 建立 SSE 连接并等待服务端返回 `: ready`，再通过 [发送会话事件](https://ark.volcengine.com/region:cn-beijing/docs/send-event-api) 发送 `user.message` 事件。客户端通过已建立的连接接收 Agent 状态、工具调用和响应内容。
 
 > **注意**
 
@@ -410,11 +410,11 @@ Agent finished.
 set -euo pipefail
 
 export ARK_API_KEY="${ARK_API_KEY:?请先 export ARK_API_KEY}"
-ARK_BASE_URL="https://ark.cn-beijing.volces.com"
+ARK_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
 
 # Step 1: Create Agent
 agent=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/agents" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/agents" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'
@@ -433,7 +433,7 @@ echo "Agent ID: $AGENT_ID"
 
 # Step 2: Create Environment
 environment=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/environments" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/environments" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'
@@ -451,7 +451,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 # Step 3: Create Session
 session=$(
-  curl -sS --fail-with-body "$ARK_BASE_URL/api/v3/sessions" \
+  curl -sS --fail-with-body "$ARK_BASE_URL/sessions" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<EOF
@@ -481,7 +481,7 @@ cleanup_stream() {
 }
 
 curl -sS -N --fail-with-body \
-  "$ARK_BASE_URL/api/v3/sessions/$SESSION_ID/events/stream" \
+  "$ARK_BASE_URL/sessions/$SESSION_ID/events/stream" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Accept: text/event-stream" >"$STREAM_PIPE" &
 STREAM_PID=$!
@@ -502,7 +502,7 @@ fi
 
 # Send the user message after the stream is ready
 curl -sS --fail-with-body \
-  "$ARK_BASE_URL/api/v3/sessions/$SESSION_ID/events" \
+  "$ARK_BASE_URL/sessions/$SESSION_ID/events" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d @- >/dev/null <<'EOF'
@@ -872,9 +872,9 @@ public class ManagedAgentsQuickStart {
 
 配置 Agent 和 Session 时，按照配置的生命周期区分长期能力与单次任务：
 
-- **长期能力写入 Agent 定义**：通过 `Agents_create` 或 `Agents_update` 配置系统提示词、Skills、Tools 和 MCP Server，供多个 Session 复用。
+- **长期能力写入 Agent 定义**：通过 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 或 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api) 配置系统提示词、Skills、Tools 和 MCP Server，供多个 Session 复用。
 
-- **单次任务通过 Session 事件传入**：通过 `SessionEvents_send` 发送 `user.message` 事件，不要将本次任务写入 Agent 的 `system` 字段。
+- **单次任务通过 Session 事件传入**：通过 [发送会话事件](https://ark.volcengine.com/region:cn-beijing/docs/send-event-api) 发送 `user.message` 事件，不要将本次任务写入 Agent 的 `system` 字段。
 
 将单次任务写入 `system` 会降低 Agent 定义的复用性；将长期规则放入 Session 事件则需要重复传输，也容易造成不同 Session 的配置不一致。
 
@@ -1096,6 +1096,10 @@ Agent 的完整字段定义（包括名称、模型、System Prompt、Skills、T
 单个账号最多可创建 1000 个 Agent。
 
 下面的示例创建一个带内置工具集和自定义 Skill 的热点新闻 Agent。示例显式配置内置工具的启用状态和权限策略，并将响应中的 Agent ID 与当前版本保存到环境变量：
+
+> **说明**
+
+> 示例中挂载的自定义 Skill 需要先取得 `skill_id`。如果尚未上传自定义 Skill，请先参见 [Skills 指南](https://ark.volcengine.com/region:cn-beijing/docs/skills) 上传，再把返回的 `skill_id` 写入 Agent 的 `skills` 数组。
 
 ```Bash
 AGENT_RESPONSE=$(curl -sS --fail-with-body https://ark.cn-beijing.volces.com/api/v3/agents \
@@ -1339,7 +1343,7 @@ Skills 是可复用的能力包，用于给 Agent 补充领域知识、操作流
 
 - **预置 Skills**：从 SkillHub 选择。
 
-- **自定义 Skills**：通过 `CreateSkill` 接口上传本地 Skills。
+- **自定义 Skills**：通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 接口上传本地 Skills。
 
 ### 方式 1：从 SkillHub 选择预置 Skills
 
@@ -1351,7 +1355,7 @@ Skills 是可复用的能力包，用于给 Agent 补充领域知识、操作流
 
 ### 方式 2：上传自定义 Skills
 
-如果预置 Skills 无法覆盖你的场景，可以先通过 `CreateSkill` 接口上传本地 Skills，再在 Agent 中引用返回的 `skill_id`。
+如果预置 Skills 无法覆盖你的场景，可以先通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 接口上传本地 Skills，再在 Agent 中引用返回的 `skill_id`。
 
 当前支持两种上传方式：
 
@@ -1436,13 +1440,21 @@ curl https://ark.cn-beijing.volces.com/api/v3/skills \
 
 其中 `id` 就是后续挂载到 Agent 时要引用的 `skill_id`。
 
+## 为已有 Skill 创建新版本
+
+已经通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 创建过自定义 Skill 并取得 `skill_id` 后，如果需要更新技能内容，可以调用 [创建新版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-version-api)（`POST /api/v3/skills/{skill_id}/versions`）为该 Skill 创建新版本。
+
+创建新版本与首次上传使用不同的接口，但上传方式和 Skill 包规则相同：既可以按文件上传，也可以上传 ZIP 文件，并沿用上文的目录结构与大小限制。
+
+创建成功后，请保存响应中的 `version`（服务端在当前最大版本号的基础上加 1）。该技能的 `latest_version`、`name` 和 `description` 会同步更新为新版本内容；在 Agent 的 `skills` 中引用该 Skill 时，可以用 `version` 指定要使用的版本。
+
 ## 在 Agent 上引用 Skills
 
-获取 Skills 后，你需要在 `CreateAgent` 或 `UpdateAgent` 的 `skills` 字段中引用 Skill。
+获取 Skills 后，你需要在 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 或 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api) 的 `skills` 字段中引用 Skill。
 
 - **预置 Skills**：从 SkillHub 选择后，把对应 Skill ID 写入 `skills`。
 
-- **自定义 Skills**：先调用 `CreateSkill` 上传，拿到 `skill_id` 后再写入 `skills`。如果需要指定自定义 Skill 的版本，请显式传入 `version`，否则通常使用默认版本。
+- **自定义 Skills**：先调用 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 上传，拿到 `skill_id` 后再写入 `skills`。如果需要指定自定义 Skill 的版本，请显式传入 `version`，否则通常使用默认版本。
 
 > **说明**
 
@@ -1450,7 +1462,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/skills \
 
 ### `skills` 字段结构
 
-在 `CreateAgent` 或 `UpdateAgent` 请求中，每个 Skill 条目都通过 `skills` 数组声明。关于字段结构的详细信息，请参见 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api)。
+在创建 Agent 或更新 Agent 的请求中，每个 Skill 条目都通过 `skills` 数组声明。关于字段结构的详细信息，请参见 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 和 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api)。
 
 ### 示例代码
 
@@ -1483,7 +1495,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
 
 - `s-yepozmp9tsf2adf*****` 表示你从 [SkillHub 页面](https://console.volcengine.com/skillhub) 查到的预置 Skill ID。
 
-- `skill-20260812080348-****` 表示 `CreateSkill` 返回的自定义 Skill ID。
+- `skill-20260812080348-****` 表示 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 返回的自定义 Skill ID。
 
 ## 使用建议
 
@@ -1497,19 +1509,19 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
 
 ## 相关文档
 
-[Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent)
+**Agent**
 
 Agent 是包含基本信息、System Prompt、扩展能力的配置模板。
 
-[MCP](https://ark.volcengine.com/region:cn-beijing/docs/mcp)
+**MCP**
 
 MCP（Model Context Protocol）用于把第三方系统的工具与数据源接入 Agent。
 
-[Tools](https://ark.volcengine.com/region:cn-beijing/docs/tools)
+**Tools**
 
 Tools 决定 Agent 在 Session 中能主动调用哪些执行能力。
 
-[工具权限策略](https://ark.volcengine.com/region:cn-beijing/docs/tool-permission-policy)
+**工具权限策略**
 
 工具权限策略用于控制 Agent 发起工具调用时，是自动执行，还是暂停等待业务应用确认。
 
@@ -2450,10 +2462,10 @@ Managed Agents 同时支持云环境和自托管环境。本页只介绍由方�
 
 创建 Environment 有两种方式：
 
-| 方式             | 适用场景                           | 关键差异                                        |
-| ---------------- | ---------------------------------- | ----------------------------------------------- |
-| 直接指定配置     | 从零配置镜像类别、规格、依赖和网络 | `config` 全部由你填写                           |
-| 基于预置场景模板 | 以预置场景模板为起点               | 查询模板并复用其 `data.config` 创建 Environment |
+| 方式             | 适用场景                           | 关键差异                                   |
+| ---------------- | ---------------------------------- | ------------------------------------------ |
+| 直接指定配置     | 从零配置镜像类别、规格、依赖和网络 | `config` 全部由你填写                      |
+| 基于预置场景模板 | 以预置场景模板为起点               | 查询模板并复用其 `config` 创建 Environment |
 
 **方式一：直接指定配置**
 
@@ -2494,7 +2506,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 **方式二：基于预置场景模板**
 
-先查询预置场景模板，把返回中的 `data.config` 作为创建 Environment 的 `config` 提交：
+先查询预置场景模板，把返回中的 `config` 作为创建 Environment 的 `config` 提交：
 
 ```bash
 template=$(
@@ -2503,7 +2515,7 @@ template=$(
 )
 
 # 直接复用模板的 config
-config=$(jq -c '.data.config' <<<"$template")
+config=$(jq -c '.config' <<<"$template")
 
 body=$(
   jq -nc \
@@ -2772,7 +2784,7 @@ environment=$(
 
 # Update environment name, description, and prebuild config
 environment=$(
-  curl -sS --fail-with-body -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID" \
+  curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d @- <<'EOF'
@@ -2824,7 +2836,7 @@ curl -sS --fail-with-body -X DELETE \
 
 执行异步构建时，传入 Environment ID 或已发布模板 ID：
 
-```bash
+```Bash
 curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)"
@@ -5330,7 +5342,6 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 ```Bash
 curl https://ark.cn-beijing.volces.com/api/v3/vaults/vlt-20260701120000-pqrst/credentials/vcrd-20260701120500-uvwxy \
-  -X POST \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -5801,7 +5812,7 @@ MEMORY_SHA=$(jq -r '.content_sha256' <<<"$memory")
 更新接口可修改内容、路径，或同时修改二者。修改路径可用于重命名或归档。
 
 ```Bash
-curl -sS --fail-with-body -X POST "https://ark.cn-beijing.volces.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
+curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -6017,7 +6028,6 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
 
 ```Bash
 curl https://ark.cn-beijing.volces.com/api/v3/agents/{agent_id} \
-  -X POST \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

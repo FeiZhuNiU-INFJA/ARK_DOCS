@@ -5,7 +5,7 @@
 从 [ARK-MA-Best-Practise](https://github.com/FeiZhuNiU-INFJA/ARK-MA-Best-Practise) 的
 `common/docs/` 拆出；其他项目可通过 Git submodule 引用。
 
-最近核对：**2026-12-01**。共核对 41 页官方原文：MA 19 页、Channel SDK 11 页、
+最近核对：**2026-12-02**。共核对 41 页官方原文：MA 19 页、Channel SDK 11 页、
 Seed 系列与豆包语音 11 页；并同步审阅 BYOK 指南、飞书权限说明和交互式架构图。
 上游未变的快照保留原文件内容。
 
@@ -19,12 +19,12 @@ Seed 系列与豆包语音 11 页；并同步审阅 BYOK 指南、飞书权限�
 
 本次更新要点：
 
-- MA：新增预置场景模板、构建快照有效期、内联创建资源和独立沙箱绑定；架构图同步补齐。
-- BYOK：可直接用 `env_preset_code-runner` 创建 Session，无需先创建 Environment。
-- Seedance：更新页内跳转与示例排版；Seedream 补充 16:9 下最高 3840 × 2160 的生成规格。
-- 飞书权限、Channel SDK、Seedance 提示词、Seed3D 和四份豆包语音原文无变化。
+- MA：7 页有变化。Skills 新增创建新版本的接口；Agent 示例补充先上传 Skill 的前置步骤；查询单个预置环境模板时改为读取顶层 `config`，快速入门统一 `/api/v3` 地址与 API 链接。架构图同步更新。
+- BYOK：飞书原文版本仍为 388，接入规则保持一致；Agent / Session 通用流程已重新对照公开 API。
+- Seedance：同步 6 处 cURL 示例写法与排版。Seed3D 的查询任务、查询列表页更新官方示例块。
+- Channel SDK、Seedance 提示词、Seedream、其余 Seed3D 和四份豆包语音原文无变化；飞书权限说明已按 7 份官方原文复核。
 
-另核对了 8 份 MA API / 架构补充文档与 7 份飞书权限、事件原文。内联 Agent 的
+另核对了 10 份 MA API / 架构补充文档与 7 份飞书权限、事件原文。内联 Agent 的
 默认工具说明与普通 Agent 的 Tools 页口径不同；涉及工具范围时显式配置工具，
 并核对创建响应，详见 [MA 核对说明](MA/README.md)。
 

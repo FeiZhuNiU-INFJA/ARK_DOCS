@@ -278,7 +278,7 @@ Seedance 2.5 系列视频生成时长上限由 Seedance 2.0 系列的 15 秒延�
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -349,7 +349,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "ratio": "16:9",
     "duration": 30,
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**
@@ -692,7 +692,7 @@ Seedance 2.5 系列模型单次支持输入的素材数量上限得到大幅提�
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -758,7 +758,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "omni_reference_task_type": "reference",
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**
@@ -1256,7 +1256,7 @@ Seedance 2.5 系列模型支持通过配置`ratio` 为 `adaptive`、`duration` �
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -1280,7 +1280,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "omni_reference_task_type": "edit",
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**
@@ -1620,7 +1620,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -1658,7 +1658,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "omni_reference_task_type": "extend",
     "output_format": "mov",
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**
@@ -2048,7 +2048,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -2077,7 +2077,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "ratio": "adaptive",
     "duration": 5,
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**
@@ -2401,7 +2401,7 @@ Seedance 2.5 系列原生支持多种语言的提示词输入和有声视频生�
 **选项：Curl**
 
 ```Bash
-curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
+curl https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
@@ -2423,7 +2423,7 @@ curl -X POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks
     "ratio": "16:9",
     "duration": 20,
     "watermark": true
-}'
+  }'
 ```
 
 **选项：Python**

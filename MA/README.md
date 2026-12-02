@@ -2,7 +2,7 @@
 
 Managed Agents 与相关飞书接入资料。
 
-最近核对：2026-12-01。MA 合集已刷新 19 页；Channel SDK 已核对 11 页，原文无变化。
+最近核对：2026-12-02。MA 合集已刷新 19 页，其中 7 页有变化；Channel SDK 已核对 11 页，原文无变化。
 BYOK、Bot 权限说明和架构全景已同步审阅。
 
 | 文档 | 内容 |
@@ -13,8 +13,14 @@ BYOK、Bot 权限说明和架构全景已同步审阅。
 | [飞书 Channel SDK 官方文档合集](lark_channel_sdk_docs.md) | MA 与飞书 Channel 的连接 |
 | [飞书 Bot 权限说明](feishu_bot_permissions.md) | OpenAPI scope 与权限错误码 |
 
-本次重点：预置场景模板、环境构建快照、内联创建 Agent / Environment、独立沙箱绑定与生命周期。
-BYOK 示例可直接使用预置场景模板；飞书权限与事件原文均无变化。
+本次重点：自定义 Skill 新版本接口、Agent 挂载 Skill 的前置步骤、单个预置环境模板响应中的顶层
+`config`，以及快速入门的 API 地址与链接。BYOK 飞书原文仍为版本 388，接入规则保持一致；
+飞书权限与事件说明已按现行原文复核。
+
+更新已有自定义 Skill 时，调用
+[创建新版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-version-api)
+（`POST /api/v3/skills/{skill_id}/versions`），保存返回的 `version`，
+再在 Agent 的 `skills` 中指定需要使用的版本。
 
 预置模板 ID（如 `env_preset_code-runner`）可用于 Session 的 `environment_id`；
 `config.template_id` 仍只表示 `base` / `browser` 镜像类别。构建静态快照有效期为最后使用时间
