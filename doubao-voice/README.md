@@ -1,67 +1,39 @@
-# 豆包音频生成与语音合成
+# 豆包语音合成 3.0 与音频生成 1.5
 
-最近核对：2026-12-01，音频生成与三份 TTS 官方原文均无变化。
+> **按讲稿朗读用语音合成 3.0；按提示词创作对白、音效、配乐，或给视频翻配，用方舟 Seed Audio 1.5。**
 
-四份 API 文档按“一页一文件”保留官方 Markdown 原文。本页是接入摘要，参数、限制和协议细节以各页原文为准。
+最近核对：2026-12-09。下表链接均指向本地官方原文快照。
 
-| 本地文档 | 官方来源 | 输入与输出 |
-| --- | --- | --- |
-| [音频生成（HTTP）](audio-generation-http.md) | [官方页面](https://docs.volcengine.com/docs/doubao-voice/audio-generation-http?lang=zh) | 提示词，可结合参考音频或图片；非流式生成音频 |
-| [单向流式语音合成（HTTP）](unidirectional-streaming-text-to-speech-http.md) | [官方页面](https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh) | 一次性输入文本，HTTP Chunked 流式返回音频 |
-| [单向流式语音合成（WebSocket）](unidirectional-streaming-text-to-speech-websocket.md) | [官方页面](https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-websocket?lang=zh) | 一次性输入文本，WebSocket 流式返回音频 |
-| [双向流式语音合成（WebSocket）](bidirectional-streaming-text-to-speech-websocket.md) | [官方页面](https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-text-to-speech-websocket?lang=zh) | 文本流式输入，音频流式输出，适合实时交互 |
-
-## 鉴权：使用豆包语音 API Key
-
-**这四个接口使用豆包语音控制台生成的 API Key，不直接使用方舟的 `ARK_API_KEY`。**
-
-四份官方文档的请求头均要求 `X-Api-Key`，并明确指向同一个 [豆包语音控制台 → API Key 管理](https://console.volcengine.com/speech/new/setting/apikeys?projectName=default.)。接口地址均在 `openspeech.bytedance.com`。
-
-| 项目 | 接入方式 |
+| 要做什么 | 文档 |
 | --- | --- |
-| 获取密钥 | 在豆包语音新版控制台创建 API Key |
-| 传入密钥 | HTTP 请求或 WebSocket 握手的 `X-Api-Key` 请求头 |
-| 本地环境变量 | 建议单独命名为 `DOUBAO_VOICE_API_KEY`；这是本地配置约定，不是服务端字段 |
-| 方舟密钥 | `ARK_API_KEY` 继续用于方舟 API；不要把方舟生成的密钥直接填入这里 |
-| 旧版兼容 | 音频生成和 WebSocket 文档另列旧版鉴权参考；音频生成文档说明旧版使用 `X-Api-App-Id` + `X-Api-Access-Key` |
+| 确认接入方式、鉴权与计费 | [3.0 概述](seed-tts-3-0-intro.md) |
+| 选择音色、确认语种和字幕支持范围 | [3.0 音色列表](voice-list-3-0-1.md) · [语种列表](seed-tts-3-0-language-support.md) |
+| 给完整讲稿配音、生成字幕 | [单向流式合成（HTTP）](seed-tts-3-0-http-streaming.md) |
+| 增量发送文本、实时播放 | [双向流式合成（WebSocket）](seed-tts-3-0-websocket.md) |
+| 控制情绪、笑声、叹息 | [情感标签与接口支持范围](audio-emotion-tag-inline-best-practices.md) |
+| 排查合成失败 | [语音合成错误码](seed-tts-3-0-errors.md) |
+| 用录音复刻声音并查询训练状态 | [音色注册](seed-tts-3-0-voice-cloning-register.md) · [音色查询](seed-tts-3-0-voice-query.md) · [复刻错误码](seed-tts-3-0-voice-cloning-errors.md) |
+| 用文字描述或角色图片设计音色 | [音色设计接口](seed-tts-3-0-voice-design-api.md) · [设计错误码](seed-tts-3-0-voice-design-errors.md) |
+| 按提示词或参考素材生成音频、分轨、给视频翻配 | [音频生成 1.5 概述](audio-generation-1-5.md) · [API 参考](generate-audio-api.md) · [教程](seed-audio-1-5.md) · [提示词指南](seed-audio-1-5-prompt-guide.md) |
 
-新接入按新版 `X-Api-Key` 方式配置。旧版参数、示例和迁移说明见 [官方旧版控制台鉴权参考](https://docs.volcengine.com/docs/6561/2534847?lang=zh)。密钥通过环境变量或配置文件注入，不写入源码或文档。
+## 语音合成 3.0 接入
 
-## 接口与模型选择
+HTTP 的 `voice_settings.fidelity_boost` 默认 `true`，优先保障合成效果；设为 `false` 优先缩短首包等待。情感标签指南列出的 HTTP 可用标签分别为 37 个和 82 个。HTTP 与 WebSocket 的 `enable_inline_tag` 均默认 `true`；朗读含 Markdown 链接的文本时，可设为 `false`，避免把链接文字识别成情感标签。
 
-| API | 地址 | 模型选择 |
-| --- | --- | --- |
-| 音频生成 | `POST https://openspeech.bytedance.com/api/v3/tts/create` | 请求体 `model: "seed-audio-1.0"` |
-| HTTP 单向 TTS | `POST https://openspeech.bytedance.com/api/v3/tts/unidirectional` | 请求头 `X-Api-Resource-Id` |
-| WebSocket 单向 TTS | `wss://openspeech.bytedance.com/api/v3/tts/unidirectional/stream` | 握手请求头 `X-Api-Resource-Id` |
-| WebSocket 双向 TTS | `wss://openspeech.bytedance.com/api/v3/tts/bidirection` | 握手请求头 `X-Api-Resource-Id` |
+- **地址和鉴权**：3.0 使用 `voice.cn-beijing.volces.com`。完整文本发到 `POST /api/v3/text-to-speech/{voice_id}/streaming`；增量文本使用 `WSS /api/v3/text-to-speech/{voice_id}/streaming-input`。两者都在请求头传 `X-Api-Key`，密钥取自[豆包语音控制台](https://console.volcengine.com/speech/new/setting/apikeys?projectName=default)。本地可用环境变量 `DOUBAO_VOICE_API_KEY` 保存。
+- **模型和音色**：`model_id` 默认是 `doubao-seed-tts-3.0`。把账号有权使用的 **3.0 音色 ID** 放进 URL 的 `{voice_id}`。
+- **字幕和音频**：HTTP 请求体顶层设置 `"enable_subtitle": true`；WebSocket 在 `init` 事件中设置。HTTP 响应按行解析 JSONL，WebSocket 按消息解析 JSON；从 `audio` 事件解码音频，从 `alignment` 事件读取字词时间戳。生成视频字幕前先确认目标语种支持时间戳。
 
-三种 TTS 接口的 `X-Api-Resource-Id` 可选：
+## 音频生成 1.5 接入
 
-- `seed-tts-2.0`：豆包语音合成 2.0，使用对应预置音色。
-- `seed-icl-2.0`：豆包声音复刻 2.0，使用已克隆的音色。
+Seed Audio 1.5 使用方舟接口 `POST https://ark.cn-beijing.volces.com/api/v3/contents/generations`，模型 ID 为 `doubao-seed-audio-1-5-261128`，鉴权使用 `Authorization: Bearer $ARK_API_KEY`。用 `content` 数组提交提示词或参考素材，从 `content.audios[].url` 读取生成的音频地址。
 
-TTS 的请求体 `req_params.model` 与上述资源 ID 是不同字段。官方文档将其默认值列为 `seed-tts-2.0-standard`，说明仅在使用复刻音色时需指定，指定后不支持语音指令 `context_texts`；具体约束见各接口原文。
+## 同步
 
-## 视频旁白接入要点
-
-已有完整讲稿时，可先用 HTTP 单向流式 TTS；输入仍是一次完整文本，把返回的音频流保存为文件即可用于后续剪辑。
-
-- **字幕时间戳**：这三份当前 TTS 文档提供 `req_params.audio_params.enable_subtitle: true`，返回字级别时间戳，仅支持中文和英文。应使用实际返回时间生成 SRT 与安排镜头，不按字数估算。
-- **语音指令**：TTS 的 `context_texts` 可用于控制演绎；留意音色和模型版本约束，以及 `additions` 要求传入 JSON 序列化字符串的说明。
-- **音频生成**：`seed-audio-1.0` 按提示词生成定制音频，支持参考音频和图片，单次最长 120 秒；人声、音效等需求的具体写法与限制见原文。
-- **实时交互**：需要边生成文本边播放时，再选双向 WebSocket，并遵守连接、会话和事件协议。
-
-字幕参数应以本目录对应接口为准；不要把旧接口的 `enable_timestamp` 限制套用到这里的 `enable_subtitle`。
-
-## 更新
-
-在 ARK_DOCS 仓库根目录执行（Python 3.9+，无额外依赖，无需语音 API Key）：
+在仓库根目录执行以下命令即可刷新本页列出的全部官方原文，无需 API Key：
 
 ```bash
 python3 scripts/sync_seed_docs.py --category doubao-voice
 ```
 
-来源及官方 Markdown 地址登记在 [sources.json](../sources.json)。脚本先抓取并验证所选全部页面，再写入；原文只补来源信息、修正网页相对链接，代码示例保留原样。
-
-[返回文档索引](../README.md)
+[同步来源清单](../sources.json) · [返回仓库索引](../README.md)

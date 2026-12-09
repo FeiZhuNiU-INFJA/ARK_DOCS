@@ -1,4 +1,4 @@
-# Doubao Seedance 2.5 系列提示词指南
+# Doubao-Seedance-2.5 系列提示词指南
 
 > 来源：[https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide](https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide)
 > 原文：[https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide.md](https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide.md)
@@ -6,16 +6,16 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
-Doubao Seedance 2.5 系列包含 Seedance 2.5 和 Seedance 2.5 flash。本文介绍 Seedance 2.5 系列模型的提示词（Prompt）使用方法和相关技巧，帮助您更高效地利用该系列模型生成符合需求的优质视频作品。
+Doubao-Seedance-2.5 系列包含 Seedance-2.5 和 Seedance-2.5-flash。本文介绍 Seedance-2.5 系列模型的提示词（Prompt）使用方法和相关技巧，帮助您更高效地利用该系列模型生成符合需求的优质视频作品。
 
-> **注意**
+> **说明**
 >
 > 本指南中呈现的所有视觉（图片、视频）及音频素材，均由 Seedance/Seedream 系列视觉生成模型自主生成。
 
 <span id="skill"></span>
 # 获取 Skill
 
-强烈推荐使用 Seedance 2.5 skill 对 Seedance 2.5 系列模型的提示词进行调优。
+强烈推荐使用 Seedance-2.5 skill 对 Seedance-2.5 系列模型的提示词进行调优。
 
 1. 在本地项目中通过 NPX 安装：
 
@@ -31,21 +31,21 @@ Doubao Seedance 2.5 系列包含 Seedance 2.5 和 Seedance 2.5 flash。本文介
 <span id="intro"></span>
 # 总体介绍
 
-Seedance 2.5 系列模型支持单段 **30 秒视频直出**，具备更强的指令控制、专业级可控的**视频编辑与延长**能力，并原生支持生成 **10 余种语言**。
+Seedance-2.5 系列模型支持单段 **30 秒视频直出**，具备更强的指令控制、专业级可控的**视频编辑与延长**能力，并原生支持生成 **10 余种语言**。
 
 单次输入的参考素材数量上限按模型区分：
 
-* **Seedance 2.5**：30 张图片、10 个视频、10 段音频。
-* **Seedance 2.5 flash**：10 张图片、5 个视频、5 段音频。
+* **Seedance-2.5**：30 张图片、10 个视频、10 段音频。
+* **Seedance-2.5-flash**：10 张图片、5 个视频、5 段音频。
 
 模型创作能力持续深化，画面**真实感**显著增强，在**光影表现**、**表演理解与执行**、**镜头运动**上都更**接近真实拍摄**，成片质感与叙事可信度大幅提升，为专业创作者与企业客户提供更高效、更可控的视频生产能力。
 
 <span id="multimodal-capabilities"></span>
 ## 全模态典型能力清单
 
-> Seedance 2.5 系列支持文本、图片、视频和音频等全模态输入的灵活组合。下表仅列举部分典型能力，更多使用方式可根据实际场景进行探索。
+> Seedance-2.5 系列支持文本、图片、视频和音频等全模态输入的灵活组合。下表仅列举部分典型能力，更多使用方式可根据实际场景进行探索。
 
-| **任务类型** | **Seedance 2.5 系列支持的 R2V 能力/任务** | **能力细化说明** |
+| **任务类型** | **Seedance-2.5 系列支持的 R2V 能力/任务** | **能力细化说明** |
 | --- | --- | --- |
 | **参考生视频** | **主体参考** - 参考人/物/场景/虚拟角色等主体的外观 ID/声音 | * 主体图参考 |\
 |  |  | * 主体音视频参考 |\
@@ -81,7 +81,7 @@ Seedance 2.5 系列模型支持单段 **30 秒视频直出**，具备更强的�
 <span id="task-usage"></span>
 ## 任务使用说明
 
-Seedance 2.5 系列从传入素材最终是否会锁定输出视频的属性，把任务区分为两类（Seedance 2.0 没有这个区分）：
+Seedance-2.5 系列从传入素材最终是否会锁定输出视频的属性，把任务区分为两类（Seedance-2.0 没有这个区分）：
 
 - 有锁定：素材会严格成为输出视频时间轴上的一段，是模型输出去适应传入的素材，因此会锁定输出视频的宽高比、甚至时长。
 - 无锁定：仅对素材进行语义上的参考，因此用户可以指定输出视频的宽高/时长属性。
@@ -94,7 +94,7 @@ Seedance 2.5 系列从传入素材最终是否会锁定输出视频的属性，�
 | **任务类型** | 任务详细定义 | 对输出视频锁定的说明 | 任务触发条件 |
 | --- | --- | --- | --- |
 | **视频编辑** | 对原视频的画面或音频进行编辑操作（如替换视频主体、视频中对象增删改、局部画面重绘/修复等） | * **锁定输出视频的宽高比**，严格对齐用户待编辑视频的宽高比；参数 `ratio` 必须等于 `adaptive` | 1. 参数 `content.role` 需设置为 `reference_image` / `reference_video` / `reference_audio` |\
-|  |  | * **锁定输出视频的时长**，*基本对齐*用户待编辑视频的时长，参数 `duration` 必须为 **-1**<blockquote><p>存在多个输入视频时，由模型根据提示词意图判定待编辑视频。</p><p>受模型输入帧处理机制影响，输出视频时长可能与输入存在轻微差异（最大约 0.3 秒），但只是部分过渡帧被压缩，输出视频内容*基本对齐*输入、保持完整/不变。</p><p>如果使用 Seedance 2.5 系列生成的视频作为编辑输入，输出时长不会有差距。</p></blockquote> | 2. **提示词触发关键词，包含其一即可：** 编辑视频、增加/加上、删除/去掉、修改/替换/改成<blockquote>@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐</blockquote> |\
+|  |  | * **锁定输出视频的时长**，*基本对齐*用户待编辑视频的时长，参数 `duration` 必须为 **-1**<blockquote><p>存在多个输入视频时，由模型根据提示词意图判定待编辑视频。</p><p>受模型输入帧处理机制影响，输出视频时长可能与输入存在轻微差异（最大约 0.3 秒），但只是部分过渡帧被压缩，输出视频内容*基本对齐*输入、保持完整/不变。</p><p>如果使用 Seedance-2.5 系列生成的视频作为编辑输入，输出时长不会有差距。</p></blockquote> | 2. **提示词触发关键词，包含其一即可：** 编辑视频、增加/加上、删除/去掉、修改/替换/改成<blockquote>@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐</blockquote> |\
 |  |  | * 建议 **output_format** 使用 mov 格式 |  |
 | **首帧/首尾帧** | 输入 1 张图作为首帧生成视频，或输入 2 张图分别作为首帧和尾帧生成视频 | * **锁定输出视频的宽高比**，严格对齐用户输入的首帧图；参数 `ratio` 必须等于 `adaptive`<blockquote>如果输入尾帧与首帧画幅不一致，尾帧会被拉伸，因此建议输入画幅一致的首帧和尾帧</blockquote> | 参数 `content.role` 需设置为 `first_frame` / `last_frame` |\
 |  |  | * 时长，支持用户自定义 |  |
@@ -118,9 +118,9 @@ Seedance 2.5 系列从传入素材最终是否会锁定输出视频的属性，�
 <span id="material-input"></span>
 # 素材输入建议
 
-Seedance 2.5 系列支持组合输入图片、视频和音频等参考素材。这些素材可能指向同一个或不同的主体（人物、动物、道具、场所等）。两款模型的单次输入数量上限如下：
+Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。这些素材可能指向同一个或不同的主体（人物、动物、道具、场所等）。两款模型的单次输入数量上限如下：
 
-|素材类型 |Seedance 2.5 |Seedance 2.5 flash |
+|素材类型 |Seedance-2.5 |Seedance-2.5-flash |
 |---|---|---|
 |图片 |30 张 |10 张 |
 |视频 |10 个 |5 个 |
@@ -145,8 +145,8 @@ Seedance 2.5 系列支持组合输入图片、视频和音频等参考素材。�
 <span id="prompt-writing"></span>
 # 提示词写作建议
 
-> 把 Seedance 2.5 系列模型当作一个视觉内容生产者，用导演的思维书写 [ 结构化 Prompt ]。
-> 如需了解不同任务类型的详细提示词模板，请阅读 [Seedance 2.5 系列提示词模板](https://bytedance.larkoffice.com/docx/OsiUdR1OxoDqvnxsK8LczYx7nPd)
+> 把 Seedance-2.5 系列模型当作一个视觉内容生产者，用导演的思维书写 [ 结构化 Prompt ]。
+> 如需了解不同任务类型的详细提示词模板，请阅读 [Seedance-2.5 系列提示词模板](https://bytedance.larkoffice.com/docx/OsiUdR1OxoDqvnxsK8LczYx7nPd)
 
 <span id="prompt-basic"></span>
 ## 基础写作
@@ -345,38 +345,38 @@ Seedance 2.5 系列支持组合输入图片、视频和音频等参考素材。�
 ![img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png)
 
 <span id="diff-from-2-0"></span>
-## 与 Seedance 2.0 的差异点
+## 与 Seedance-2.0 的差异点
 
-1. 响应时间戳：Seedance 2.0 不响应时间戳只响应镜头序号，而 Seedance 2.5 系列响应整数秒的时间戳。
-2. 支持多视图：Seedance 2.0 不建议使用多视图作为主体参考，而 Seedance 2.5 系列可以支持。
-3. 自由宽高比：Seedance 2.0 的输出宽高比只有固定的 6 档，Seedance 2.5 系列可以通过控制输入素材的方式支持 [0.4, 2.5] 之间的任意宽高比输出。
-4. 提升 V2V 的画质：Seedance 2.5 系列的输出支持 MOV 格式，在延长/编辑任务中更好地保持颜色与亮度一致性、声画一致性。
+1. 响应时间戳：Seedance-2.0 不响应时间戳只响应镜头序号，而 Seedance-2.5 系列响应整数秒的时间戳。
+2. 支持多视图：Seedance-2.0 不建议使用多视图作为主体参考，而 Seedance-2.5 系列可以支持。
+3. 自由宽高比：Seedance-2.0 的输出宽高比只有固定的 6 档，Seedance-2.5 系列可以通过控制输入素材的方式支持 [0.4, 2.5] 之间的任意宽高比输出。
+4. 提升 V2V 的画质：Seedance-2.5 系列的输出支持 MOV 格式，在延长/编辑任务中更好地保持颜色与亮度一致性、声画一致性。
 
 <span id="faq"></span>
 # 常见问题
 
-本节整理 Seedance 2.5 系列在视频生成、编辑与翻译任务中的常见问题及处理方法，供您遇到类似问题时快速定位并优化提示词。
+本节整理 Seedance-2.5 系列在视频生成、编辑与翻译任务中的常见问题及处理方法，供您遇到类似问题时快速定位并优化提示词。
 
 <span id="038e3609"></span>
 ## 美学风格差异
 
 **典型现象**
-Seedance 2.5 系列与 Seedance 2.0 的美学风格偏好差异较大，使用相同参考图与提示词生成的视频风格明显不同；如需混用两个系列的输出，风格可能不连贯。
+Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用相同参考图与提示词生成的视频风格明显不同；如需混用两个系列的输出，风格可能不连贯。
 
 **解决方案**
-如需在 Seedance 2.5 系列的任务中保留 Seedance 2.0 的风格，建议将 Seedance 2.0 生成的视频作为延长任务的输入，并将输出格式选择为 MOV，可较大程度保持原有风格。
+如需在 Seedance-2.5 系列的任务中保留 Seedance-2.0 的风格，建议将 Seedance-2.0 生成的视频作为延长任务的输入，并将输出格式选择为 MOV，可较大程度保持原有风格。
 
 本案例使用的输入参考图：
 
 ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-ref-01.png)
 
-|Seedance 2.0 生成 |Seedance 2.5 生成 |延长处理后 |
+|Seedance-2.0 生成 |Seedance-2.5 生成 |延长处理后 |
 |---|---|---|
 |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-03.mov) | \
 | | | | \
 |> 相同参考图与提示词下的 2.0 输出 |> 相同输入下的 2.5 输出，风格差异明显 |> 以 2.0 视频为延长任务输入并输出 MOV，风格保持一致 |
 
-输出静帧对比（左为 Seedance 2.0 输出，右为 Seedance 2.5 输出）：
+输出静帧对比（左为 Seedance-2.0 输出，右为 Seedance-2.5 输出）：
 
 ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-out-20.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-out-25.png)
 
@@ -585,7 +585,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 ## 字幕约束不生效
 
 **典型现象**
-提示词中已写明“不要字幕”，生成的视频仍可能出现字幕。相较 Seedance 2.0，该问题已明显优化，但仍有概率出现。
+提示词中已写明“不要字幕”，生成的视频仍可能出现字幕。相较 Seedance-2.0，该问题已明显优化，但仍有概率出现。
 
 **解决方案**
 
@@ -977,7 +977,7 @@ Audio: ONLY faint crickets and light wind at a low constant level, unchanged fro
 <span id="reference-examples"></span>
 ## 参考生视频
 
-主体/运动/音频/风格参考的使用方式与 Seedance 2.0 一致，可以参考 [附录：提示词案例](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-prompt-guide#ff5fb3e6)，下文介绍 Seedance 2.5 系列新增的参考能力。
+主体/运动/音频/风格参考的使用方式与 Seedance-2.0 一致，可以参考 [附录：提示词案例](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-prompt-guide#ff5fb3e6)，下文介绍 Seedance-2.5 系列新增的参考能力。
 
 <span id="whitemodel-reference"></span>
 ### 白模参考/渲染
@@ -1268,13 +1268,13 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 <span id="video-extend"></span>
 ### 视频延长
 
-延长任务，生成视频的音量较输入视频可能发生轻微变化；输入 Seedance 2.5 系列模型本身生成的视频做延长，音量变化相对较小，无缝衔接的效果更好。
+延长任务，生成视频的音量较输入视频可能发生轻微变化；输入 Seedance-2.5 系列模型本身生成的视频做延长，音量变化相对较小，无缝衔接的效果更好。
 
 **输入：文本**
 
 在 @视频 1 的基础上续写 5 秒的视频，讲一只蜜蜂飞来落在画上，接着微距特写蜜蜂腿部和腹部沾满金黄色花粉颗粒，蜜蜂振翅起飞，镜头跟随它飞向另一朵同种花上，慢镜头中，花粉从蜜蜂绒毛上抖落，精准落入花蕊——授粉瞬间被放大。
 
-> **注意**
+> **说明**
 >
 > 输出格式选择 MOV
 
@@ -1365,6 +1365,6 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 <span id="summary"></span>
 # 总结
 
-Seedance 2.0 已经完成了核心生成能力的明显突破，而 Seedance 2.5 系列是在此基础上面向真实生产场景做系统性补强：包括更长视频生成、更多素材参考、更稳定的编辑/续写能力，以及在画面宽高比、音画衔接、可控性和工作流适配上的优化。
+Seedance-2.0 已经完成了核心生成能力的明显突破，而 Seedance-2.5 系列是在此基础上面向真实生产场景做系统性补强：包括更长视频生成、更多素材参考、更稳定的编辑/续写能力，以及在画面宽高比、音画衔接、可控性和工作流适配上的优化。
 
-Seedance 2.5 系列的价值不只是「单条视频效果更好」，而是让模型在可复用、可交付、可规模化生产这些关键环节上更进一步。它把 Seedance 从「效果惊艳的创作模型」，继续推进到更接近端到端工业化视频生产的阶段。
+Seedance-2.5 系列的价值不只是「单条视频效果更好」，而是让模型在可复用、可交付、可规模化生产这些关键环节上更进一步。它把 Seedance 从「效果惊艳的创作模型」，继续推进到更接近端到端工业化视频生产的阶段。

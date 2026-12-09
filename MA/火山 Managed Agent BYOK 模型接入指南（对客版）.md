@@ -1,7 +1,7 @@
 # 火山 Managed Agent BYOK 模型接入指南（对客版）
 
 > 更新依据：[火山 Managed Agent BYOK 模型接入指南（ 对客版）](https://bytedance.larkoffice.com/docx/D1z0dMXr8o77DSxr4tKc6wWln4g)。
-> 飞书原文核对日期：2026-12-02。BYOK 的 Provider 注册、Direct 模型字段与凭证透传规则以该文档为依据，具体可用范围以接入阶段约定为准。
+> 飞书原文核对日期：2026-12-09（版本 680）。BYOK 的 Provider 注册、Direct 模型字段与凭证透传规则以该文档为依据，具体可用范围以接入阶段约定为准。
 > Agent / Session 通用流程于 2026-12-02 重新对照公开 API 核对，保留校正与补充，相关来源见第 4 节。
 
 ## 1. 需要准备什么
@@ -211,6 +211,8 @@ curl --silent --show-error \
 | --- | --- |
 | `Ark-Agent-Session-Id` | 来自于 MA 的哪个 Session。 |
 | `Ark-Agent-Id` | 来自于 MA 的哪个 Agent。 |
+
+Agent Loop 调用客户模型网关时，运行时会带上这两个 Header。网关再调用方舟模型时，应将这两个 Header 原样透传，让方舟将 Trace 和模型用量关联到对应 Agent 与 Session。它们只用于追踪和统计，无需调用方自行构造。按原文版本 680，内置工具与沙箱内请求自动携带这两个 Header 仍在开发中。
 
 > 注：部分内容由豆包工作 AI 生成。
 

@@ -26,6 +26,8 @@ Markdown 合集文件，并用 Prettier 统一格式（表格对齐 / 锚点空�
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import shutil
@@ -239,7 +241,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--start", type=int, default=DEFAULT_START, help="起始 DocumentID（闭区间）")
     parser.add_argument("--end", type=int, default=DEFAULT_END, help="结束 DocumentID（闭区间）")
-    parser.add_argument("--out", default=DEFAULT_OUT, help="输出 Markdown 文件路径")
+    parser.add_argument("--api-reference", action="store_true", help="按官方目录同步独立的 API 参考合集")
+    parser.add_argument("--out", help="输出 Markdown 文件路径（默认按合集选择）")
     parser.add_argument("--no-format", action="store_true", help="跳过 Prettier 格式化")
     parser.add_argument("--dry-run", action="store_true", help="只抓取并打印诊断，不写文件")
     parser.add_argument("--sleep", type=float, default=0.2, help="每次请求之间的间隔秒数")
@@ -251,6 +254,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.api_reference:
+        return sync_api_reference(args.out or os.path.join(os.path.dirname(DEFAULT_OUT), "ManagedAgents_API参考.md"), args.dry_run)
+    args.out = args.out or DEFAULT_OUT
     if args.end < args.start:
         parser.error("--end 不能小于 --start")
 
@@ -377,6 +383,74 @@ def _print_atlas_hint(
             print(f"    - {doc_id} {title}  updated={updated}")
     else:
         print("  所有页面均不晚于 atlas，无需同步。")
+
+
+def sync_api_reference(out: str, dry_run: bool) -> int:
+    """从实时目录发现叶子页；全部核对成功后才替换快照。"""
+    url = f"https://docs.volcengine.com/api/doc/getDocList?LibraryID={LIBRARY_ID}&lang=zh"
+    with urllib.request.urlopen(url, timeout=30) as resp:
+        rows = json.load(resp)["Result"]
+    root, = (r for r in rows if r["DocumentCode"] == "managed-agents-api" and r["ParentCode"] == "api-reference")
+    children = defaultdict(list)
+    for r in sorted(rows, key=lambda r: (r["Index"], r["DocumentID"])):
+        children[r["ParentID"]].append(r)
+
+    pages = []
+    visited = set()
+
+    def walk(parent, path):
+        if not children[parent]:
+            raise ValueError(f"官方目录为空：{path}")
+        for r in children[parent]:
+            doc_id = r["DocumentID"]
+            if doc_id in visited:
+                raise ValueError(f"重复目录节点：{doc_id}")
+            visited.add(doc_id)
+            if r["Type"] == 1:
+                walk(doc_id, (*path, r["Title"]))
+            elif r["Type"] == 0 and path and not children[doc_id]:
+                pages.append((path, r))
+            else:
+                raise ValueError(f"未知目录结构：{r['Title']} ({doc_id})")
+
+    walk(root["DocumentID"], ())
+
+    def body(item):
+        _, row = item
+        doc = fetch_doc(row["DocumentID"])
+        if any(doc.get(k) != row[k] for k in ("DocumentID", "DocumentCode", "ParentID", "Title")) or not doc["MDContent"].strip():
+            raise ValueError(f"详情与目录不符或正文为空：{row['DocumentID']}")
+        return doc["MDContent"].strip()
+
+    groups = defaultdict(list)
+    for path, row in pages:
+        groups[path[0]].append((path, row))
+    lines = ["# 火山方舟 · Managed Agents API 参考", "",
+             f"> 按官方目录收录 {len(groups)} 个资源组、{len(pages)} 页。点击接口名查看原文，每页附官方来源。", "", "## 目录"]
+    for group, items in groups.items():
+        lines.extend(["", f"### {group}（{len(items)} 页）", ""])
+        for path, r in items:
+            label = " / ".join((*path[1:], r["Title"]))
+            lines.append(f"- [{label}](#doc-{r['DocumentID']})")
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for (path, r), md in zip(pages, pool.map(body, pages)):
+            doc_id = r["DocumentID"]
+            lines.extend(["", "---", "", f'<a id="doc-{doc_id}"></a>', "",
+                          "## " + " / ".join((*path, r["Title"])), "", source_line(doc_id), "", md])
+    text = "\n".join(lines) + "\n"
+    changed = True
+    if os.path.isfile(out):
+        with open(out, encoding="utf-8") as fh:
+            changed = fh.read() != text
+    if changed and not dry_run:
+        directory = os.path.dirname(os.path.abspath(out))
+        os.makedirs(directory, exist_ok=True)
+        with tempfile.NamedTemporaryFile("w", dir=directory, delete=False, encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(fh.name, out)
+    status = ("待更新" if dry_run else "已写入") if changed else "无变化"
+    print(f"{len(groups)} 组 / {len(pages)} 页，{status}：{out}")
+    return 0
 
 
 if __name__ == "__main__":

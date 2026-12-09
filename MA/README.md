@@ -1,19 +1,23 @@
 # MA
 
-Managed Agents 与相关飞书接入资料。
+> 看接入流程，读[使用指南](火山方舟_ManagedAgents_docs.md)；查接口参数、响应和示例，读 [API 参考](ManagedAgents_API参考.md)。
 
-最近核对：2026-12-02。MA 合集已刷新 19 页，其中 7 页有变化；Channel SDK 已核对 11 页，原文无变化。
-BYOK、Bot 权限说明和架构全景已同步审阅。
+2026-12-09 核对：刷新 MA 使用指南 19 页和 API 参考 119 页；Channel SDK 的 11 页与官方源码一致。BYOK 原文已到版本 680，补充了模型用量归属与 Trace 的透传说明。
+
+**沙箱调用有两处要区分。** 创建独立快照时，传 `environment_id` 从环境构建，或传 `sandbox_instance_id` 保存现有实例，两者选一。创建 Session 并绑定独立实例时，`resources` 可传 `file`、`memory_store`；TOS 目录要在创建实例时通过 `config_overrides.mounts` 挂载。升级已绑定的 Session 时，传 `sandbox` 仍不能同时传 `resources`。
 
 | 文档 | 内容 |
 | --- | --- |
 | [Managed Agents 官方文档合集](火山方舟_ManagedAgents_docs.md) | 官方参数、配置与运行流程 |
+| [Managed Agents API 参考](ManagedAgents_API参考.md) | 按资源组查接口；包含沙箱实例、会话事件、凭证管理等子目录 |
 | [Managed Agents 交互式架构全景](managed-agents-architecture-atlas.html) | 组件关系、权限门禁、运行与生命周期 |
 | [BYOK 模型接入指南（对客版）](火山%20Managed%20Agent%20BYOK%20模型接入指南（对客版）.md) | 自有模型接入 MA |
 | [飞书 Channel SDK 官方文档合集](lark_channel_sdk_docs.md) | MA 与飞书 Channel 的连接 |
 | [飞书 Bot 权限说明](feishu_bot_permissions.md) | OpenAPI scope 与权限错误码 |
 
-本次重点：自定义 Skill 新版本接口、Agent 挂载 Skill 的前置步骤、单个预置环境模板响应中的顶层
+2026-12-04 单独核对 API 参考：Agents 7 页、Environments 31 页、Sessions 22 页、Webhooks 12 页、Vaults 10 页、Memory Stores 11 页、Dreams 4 页、Skills 12 页、Deployments 10 页，共 119 页。运行 `python3 scripts/sync_ma_docs.py --api-reference` 会重新读取官方目录，包括后来新增的分组和页面。
+
+12 月 2 日指南更新重点：自定义 Skill 新版本接口、Agent 挂载 Skill 的前置步骤、单个预置环境模板响应中的顶层
 `config`，以及快速入门的 API 地址与链接。BYOK 飞书原文仍为版本 388，接入规则保持一致；
 飞书权限与事件说明已按现行原文复核。
 

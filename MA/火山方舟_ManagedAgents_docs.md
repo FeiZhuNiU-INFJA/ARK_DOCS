@@ -1116,7 +1116,7 @@ AGENT_RESPONSE=$(curl -sS --fail-with-body https://ark.cn-beijing.volces.com/api
     "skills": [
       {
         "type": "custom",
-        "skill_id": "skill-20260812080348-****"
+        "skill_id": "<SKILL_ID>"
       }
     ],
     "tools": [
@@ -1202,11 +1202,11 @@ UPDATE_RESPONSE=$(curl -sS --fail-with-body -X PUT \
     "skills": [
       {
         "type": "custom",
-        "skill_id": "skill-20260812075208-****"
+        "skill_id": "<SKILL_ID_1>"
       },
       {
         "type": "custom",
-        "skill_id": "skill-20260729084811-****"
+        "skill_id": "<SKILL_ID_2>"
       }
     ]
 }
@@ -1460,6 +1460,10 @@ curl https://ark.cn-beijing.volces.com/api/v3/skills \
 
 > 单个 Agent 最多可配置 50 个 Skills。
 
+> **说明**
+
+> Skills 随 Agent 配置生效。多个 Session 即使绑定同一个沙箱实例，也按各自的 Agent 配置安装 Skills，不会因为共用实例自动共享 Skills。共享实例下的资源归属详见 [多个 Session 共用实例时的资源边界](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#shared-sandbox-resource-boundaries)。
+
 ### `skills` 字段结构
 
 在创建 Agent 或更新 Agent 的请求中，每个 Skill 条目都通过 `skills` 数组声明。关于字段结构的详细信息，请参见 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 和 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api)。
@@ -1480,11 +1484,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
     "skills": [
       {
         "type": "skill_hub",
-        "skill_id": "s-yepozmp9tsf2adf*****"
+        "skill_id": "<SKILL_ID_1>"
       },
       {
         "type": "custom",
-        "skill_id": "skill-20260812080348-****",
+        "skill_id": "<SKILL_ID_2>",
         "version": "1"
       }
     ]
@@ -1767,7 +1771,7 @@ Seedance Managed Agent 使用 `agent_toolset_multimodal_20260825` 提供图片�
 
 > 自托管环境不会把图片生成、视频生成、视觉搜索和视频合成迁移到企业 Worker。多模态工具的调用参数和媒体输入会发送到方舟，执行结果也会进入 Session 事件流。业务数据不能进入该链路时，关闭多模态工具集。
 
-Seedance Managed Agent 的完整工具配置和执行流程，详情请参见 [[基础] 使用 Seedance Managed Agent 生成图片和视频](https://ark.volcengine.com/region:cn-beijing/docs/visual-creation-agent)。
+Seedance Managed Agent 的完整工具配置和执行流程，详情请参见 [使用 Seedance Managed Agent 生成图片和视频](https://ark.volcengine.com/region:cn-beijing/docs/visual-creation-agent)。
 
 ### 接入 MCP 工具
 
@@ -1834,7 +1838,7 @@ export AGENT_ID
 printf 'Agent ID: %s\n' "$AGENT_ID"
 ```
 
-配置后，Agent 需要查询订单时会发送 `agent.custom_tool_use`。业务应用读取工具名称和输入参数，执行查询，再通过 `user.custom_tool_result` 回传结果。完整接入流程和多媒体场景示例请参见 [[基础] Custom Tool 使用教程](https://ark.volcengine.com/region:cn-beijing/docs/managed-agent-custom-tool-tutorial)。
+配置后，Agent 需要查询订单时会发送 `agent.custom_tool_use`。业务应用读取工具名称和输入参数，执行查询，再通过 `user.custom_tool_result` 回传结果。完整接入流程和多媒体场景示例请参见 [Custom Tool 使用教程](https://ark.volcengine.com/region:cn-beijing/docs/managed-agent-custom-tool-tutorial)。
 
 ## 配置基础工具集
 
@@ -2074,7 +2078,7 @@ Worker 执行期间持续调用 Heartbeat 维持 Work 租约；完整的 Poll、
 
 5. 所有待处理结果回传后，Session 返回 `session.status_running`，Agent 根据工具结果继续处理任务。
 
-完整接入示例请参见 [[基础] Custom Tool 使用教程](https://ark.volcengine.com/region:cn-beijing/docs/managed-agent-custom-tool-tutorial)。所有工具事件的字段结构请参见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
+完整接入示例请参见 [Custom Tool 使用教程](https://ark.volcengine.com/region:cn-beijing/docs/managed-agent-custom-tool-tutorial)。所有工具事件的字段结构请参见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
 
 ## 更新工具配置
 
@@ -2416,23 +2420,52 @@ Tools 决定 Agent 在 Session 中能主动调用哪些执行能力。
 
 > 来源：[https://docs.volcengine.com/docs/82379/2553721?lang=zh](https://docs.volcengine.com/docs/82379/2553721?lang=zh)
 
-本文介绍如何为方舟 Managed Agents 创建和管理云端沙箱环境，包括镜像类别、预置场景模板、沙箱规格、出网策略、构建脚本、环境变量、启动脚本和产物存储。
+Agent 在沙箱中执行任务。沙箱预装哪些语言运行时和软件、能否访问外网、产物存到哪里，都由环境配置决定。创建 Session 时指定环境配置，平台按它启动 Session 的内置沙箱；也可以直接创建独立沙箱实例，再绑定到 Session。
 
-**Environment** 描述 Agent 运行时使用的沙箱模板。一个 Environment 可以被多个 Session 复用，但每个 Session 会启动独立的沙箱实例，文件系统状态彼此隔离。
+Managed Agents 的运行方式分云托管和自托管两种：本页只介绍云托管环境。在云托管环境内，环境配置按来源再分自定义环境和预置环境。如果你需要在企业基础设施中执行工具或访问内网资源，选择自托管环境，详情请参见 [自托管环境概述](https://ark.volcengine.com/region:cn-beijing/docs/self-hosted-environment-overview)。
 
-Managed Agents 同时支持云环境和自托管环境。本页只介绍由方舟管理沙箱的云环境。如果你需要在企业基础设施中执行工具或访问内网资源，选择自托管环境，详情请参见 [自托管环境概述](https://ark.volcengine.com/region:cn-beijing/docs/self-hosted-environment-overview)。
+## 核心概念
 
-## 创建环境
+**环境配置（Environment）** 是 Agent 运行环境的可复用模板，定义镜像类别、依赖包、出网策略和产物存储。来源有两种：自定义环境（`env-` 开头，完全可编辑）和预置环境（`env_preset_` 开头，只读，由平台维护）。
 
-你可以在控制台的 [Environments](https://ark.volcengine.com/region:cn-beijing/managed-agents/environments?projectName=default) 页面创建 Environment，也可以使用 API 创建。
+**沙箱实例（Sandbox Instance）** 是按环境配置创建的实际运行资源，决定实际占用的 CPU、内存、磁盘和文件系统。形态有两种：Session 内置沙箱随 Session 自动创建和回收；独立沙箱实例（`sbi-`）由你管理生命周期，可在多个 Session 之间共享文件或从快照恢复。
 
-在控制台单击 **创建 Environment**，按需配置以下内容：
+**Session** 是 Agent 任务的运行载体，在多次交互中维护对话历史、保留沙箱状态，允许 Agent 跨轮次记住之前做过的事情。
 
-- **运行方式**：选择云托管环境。
+![图片](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/managed-agent/environment-concepts-v4.svg)
 
-- **预置场景模板**（可选）：选择一套场景模板快速填充配置。方舟当前预置模板见下表，可在控制台或通过 [查询基础模板列表](https://ark.volcengine.com/region:cn-beijing/docs/list-base-templates-api) 查看。
+### 环境配置与 Session 的关系
 
-| 模板 ID                    | 用途             | 说明                                                                 |
+- 多个 Session 可以引用同一个环境配置，但每个 Session 都会启动独立的内置沙箱，文件系统状态彼此隔离。
+
+- 自定义环境更新后原地生效，不做版本化管理；频繁更新时建议在业务侧记录变更，以便追溯某个 Session 使用的是哪一版配置。预置环境有版本号，创建沙箱实例时可指定 `template_version` 固定版本。
+
+- 更新或归档自定义环境后，已有 Session 继续使用创建时保存的配置；归档后不能再用它创建新 Session。
+
+- 删除自定义环境前，必须先删除所有关联 Session（包括已终止和已归档的 Session）。
+
+## 环境配置的两种来源
+
+环境配置有两种来源：自定义环境和预置环境。
+
+| 来源       | 标识               | 配置自由度                                                 |
+| ---------- | ------------------ | ---------------------------------------------------------- |
+| 自定义环境 | `env-` 开头        | 完全可编辑：镜像类别、沙箱规格、依赖包、出网策略、产物存储 |
+| 预置环境   | `env_preset_` 开头 | 只读：镜像、依赖和网络等环境配置不可编辑                   |
+
+使用场景：
+
+- 任务正好落在平台预置的场景里：运行和调试代码、网页访问与自动化、音视频和图像处理、数据分析和可视化、飞书文档生成。选对应的预置环境即可，见 [使用预置环境](https://www.volcengine.com/docs/82379/2553721#use-preset-environment)。
+
+- 预置场景不满足需求，比如要固定依赖版本、自定义出网白名单或操作桌面软件：创建自定义环境，按需配置镜像、依赖、网络和存储。
+
+## 使用预置环境
+
+不需要自定义配置时，直接用预置环境的 ID 作为 `environment_id`，平台按该预置环境启动沙箱，无需先创建环境配置。预置环境 ID 可在控制台**环境**页面的**环境配置 \> 预置环境**页签查看。
+
+预置环境的只读指环境配置本身不可编辑；创建实例或 Session 时的覆写方式见 [使用环境配置](https://www.volcengine.com/docs/82379/2553721#use-environment)。
+
+| 预置环境 ID                | 用途             | 说明                                                                 |
 | -------------------------- | ---------------- | -------------------------------------------------------------------- |
 | `env_preset_code-runner`   | 代码执行         | 预装 Python、Node.js、Go 等运行时，适合命令执行、脚本运行和代码调试  |
 | `env_preset_browser-ops`   | 浏览器操作       | 预装 Chromium 及浏览器自动化依赖，适合网页访问、页面解析和自动化任务 |
@@ -2440,7 +2473,15 @@ Managed Agents 同时支持云环境和自托管环境。本页只介绍由方�
 | `env_preset_data-analysis` | 数据分析         | 预装 pandas、numpy、matplotlib 等数据科学库，适合数据处理和可视化    |
 | `env_preset_feishu-office` | 通用办公（飞书） | 预装飞书文档处理相关依赖，适合文档生成和办公自动化                   |
 
-预置场景模板是完整配置的目录，每个模板包含镜像类别（`config.template_id` 为 `base` 或 `browser`）、规格、预装包和网络等字段。选择模板后，这些配置会作为当前 Environment 的初始配置，保存后即为你自己的一份 Environment 配置；`config.template_id` 仍然只会是 `base` 或 `browser`，不会取 `env_preset_` 开头的模板 ID。模板版本只读，创建实例时可指定 `template_version` 固定版本，省略时冻结当前最新版本。
+每个预置环境包含一套完整的运行配置：镜像类别（`config.template_id` 为 `base` 或 `browser`）、规格、预装包和网络等。创建沙箱实例时可指定 `template_version` 固定版本，省略时冻结当前最新版本。
+
+## 创建自定义环境
+
+可以通过控制台或 [创建 Environment API](<https://www.volcengine.com/docs/82379/%5B%E5%88%9B%E5%BB%BA%E7%8E%AF%E5%A2%83%5D(https://ark.volcengine.com/region:cn-beijing/docs/create-environment-api)%7Btarget=%22_self%22%7D>) 创建自定义环境。创建时按需配置以下内容：
+
+- **运行方式**：选择云托管环境。
+
+- **镜像类别**：选择 `base`（基础命令行）或 `browser`（浏览器自动化）。
 
 - **沙箱规格**：选择云沙箱的 CPU 和内存规格。未选择时默认使用 `1x`。
 
@@ -2460,14 +2501,7 @@ Managed Agents 同时支持云环境和自托管环境。本页只介绍由方�
 
 ### 使用 API 创建环境
 
-创建 Environment 有两种方式：
-
-| 方式             | 适用场景                           | 关键差异                                   |
-| ---------------- | ---------------------------------- | ------------------------------------------ |
-| 直接指定配置     | 从零配置镜像类别、规格、依赖和网络 | `config` 全部由你填写                      |
-| 基于预置场景模板 | 以预置场景模板为起点               | 查询模板并复用其 `config` 创建 Environment |
-
-**方式一：直接指定配置**
+直接指定配置创建 Environment：
 
 ```bash
 environment=$(
@@ -2504,41 +2538,7 @@ ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
 echo "Environment ID: $ENVIRONMENT_ID"
 ```
 
-**方式二：基于预置场景模板**
-
-先查询预置场景模板，把返回中的 `config` 作为创建 Environment 的 `config` 提交：
-
-```bash
-template=$(
-  curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/base_templates/env_preset_code-runner" \
-    -H "Authorization: Bearer $ARK_API_KEY"
-)
-
-# 直接复用模板的 config
-config=$(jq -c '.config' <<<"$template")
-
-body=$(
-  jq -nc \
-    --arg name "<ENVIRONMENT_NAME>" \
-    --argjson config "$config" \
-    '{name: $name, description: "Created from env_preset_code-runner", config: $config}'
-)
-
-environment=$(
-  curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/environments" \
-    -H "Authorization: Bearer $ARK_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d "$body"
-)
-
-ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
-
-echo "Environment ID: $ENVIRONMENT_ID"
-```
-
-如果不需要自定义配置，创建 Session 或沙箱实例时可以直接传 `env_preset_` 开头的模板 ID，无需先创建 Environment。
-
-两种方式的 `config` 字段含义相同，主要配置项如下：
+创建 Environment 的主要配置项如下：
 
 - **`name`**：Environment 名称，在当前项目内需要唯一。
 
@@ -2548,7 +2548,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 - **`config.networking.type`**：沙箱的出站网络访问策略。`unrestricted` 不限制访问目标，但仍受平台通用安全拦截策略约束；`limited` 只允许访问显式配置的域名和平台运行必需的网络规则。
 
-- **`config.template_id`**：云环境的镜像类别（不是预置场景模板 ID）。`base` 为默认镜像，适合常规命令行和代码执行任务；`browser` 预置浏览器运行依赖，适合需要访问网页或执行浏览器自动化的任务。模板能力差异，详情请参见 [环境模板](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#environment-templates)。
+- **`config.template_id`**：云环境的镜像类别。`base` 为默认镜像，适合常规命令行和代码执行任务；`browser` 预置浏览器运行依赖，适合需要访问网页或执行浏览器自动化的任务。镜像能力差异，详情请参见 [环境模板](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#environment-templates)。
 
 - **`config.spec`**：云沙箱规格。未配置时默认使用 `1x`。`1x`、`2x`、`4x`、`8x` 分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。可选规格与资源映射，详情请参见 [沙箱规格](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#sandbox-specs)。
 
@@ -2595,7 +2595,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 > 不要在 `config.setup_script` 中安装多个 Session 都要使用的依赖，否则每次启动 Session 都会重复安装。固定依赖写入 `config.packages`；依赖安装后的编译、下载和缓存生成写入 `config.build_script`。
 
-## 配置出网策略
+### 配置出网策略
 
 云环境支持两种出网策略。选择策略时，先判断 Agent 的工具执行是否需要访问任意公网目标，还是只需要访问少量固定域名。
 
@@ -2647,9 +2647,13 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
   > `limited` 是失败关闭策略。省略 `allowed_hosts` 且未开启 `allow_package_managers` 时，沙箱不会额外放行外部域名。更新 Environment 后，只有之后创建或升级的 Session 使用新策略，已有 Session 继续使用创建时冻结的配置。
 
-## 配置产物存储
+### 配置产物存储
 
 需要将产物长期保存在自己的 TOS Bucket 时，为 Environment 配置 `config.tos`；继续使用方舟公共 TOS 时，省略该字段。`config.tos` 控制平台将 outputs 产物注册到 Files API 时使用的持久化位置，不等同于 `resources` 中 `type: tos` 的沙箱挂载目录。
+
+> **说明**
+
+> `config.tos` 只决定产物存储位置。需要在沙箱中读取或写入 TOS 目录时：未绑定独立沙箱实例的 Session 使用 `resources[type=tos]`；绑定独立沙箱实例的 Session 在创建实例时通过 `config_overrides.mounts` 挂载。详见 [配置实例级 TOS 挂载](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#configure-instance-tos-mounts)。
 
 | 你的配置            | 产物位置                                                                                                                                                    | 你需要做什么                                                                     |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
@@ -2728,9 +2732,39 @@ jq '{id, tos: .config.tos}' <<<"$updated_environment"
 
 > 先更新 Environment，再创建需要使用新存储配置的 Session。已有 Session 继续使用创建时的存储配置，不会自动切换到新的 Bucket 或 `prefix`。
 
-## 在 Session 中使用环境
+## 环境构建
 
-创建 Environment 后，在创建 Session 时传入 `environment_id`，即可复用该 Environment 的运行配置和产物存储配置。
+`config.packages` 中配置的依赖包和 `config.build_script` 中的构建脚本，都会在预构建阶段执行并生成沙箱**快照**。后续创建沙箱实例时直接基于快照启动（热启动），避免每次启动都重复安装依赖。
+
+> 快照是一种预先构建好的沙箱镜像，用于加速沙箱实例的启动。平台根据快照内容的稳定性，自动决定快照的有效期：
+
+- **静态快照**：仅包含固定版本依赖（如 `pandas==2.2.0`）、未配置 `config.build_script`。此类快照内容稳定，有效期为**最后一次使用时间 + 120 小时**。
+
+- **动态快照**：包含 `latest` 版本依赖或配置了 `config.build_script`。此类快照**创建后 24 小时自动过期**，到期后下一个实例首次创建时为冷启动，平台自动生成新快照。
+
+执行异步构建时，传入自定义环境 ID 或预置环境 ID：
+
+```Bash
+curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Idempotency-Key: $(uuidgen)"
+```
+
+受理后通过 [查询构建历史](https://ark.volcengine.com/region:cn-beijing/docs/list-environment-builds-api) 跟踪进度，直到状态变为 `succeeded` 或 `failed`。失败不会撤销此前成功的构建结果。
+
+构建成功后，后续创建实例时传入相同的 `environment_id`，平台自动使用构建好的镜像。
+
+> **注意**
+
+> 出网策略为 `limited` 时可能导致构建失败：`config.packages` 和 `config.build_script` 依赖的外部域名必须加入 `allowed_hosts` 或开启 `allow_package_managers`，否则无法拉取依赖。受限网络环境无法预构建时返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。
+
+## 使用环境配置
+
+环境配置创建后，有两种使用方式：创建 Session 时按环境启动内置沙箱，或创建独立沙箱实例并绑定到 Session。
+
+### 在 Session 中使用
+
+创建 Session 时传入 `environment_id`，即可使用该环境配置的运行配置和产物存储配置。Session 的内置沙箱随 Session 自动创建和回收。
 
 ```bash
 session=$(
@@ -2751,23 +2785,29 @@ SESSION_ID=$(jq -er '.id' <<<"$session")
 echo "Session ID: $SESSION_ID"
 ```
 
-如果只有某次任务需要使用不同的产物存储位置，可以在创建 Session 时使用 Environment 覆写，不需要修改可复用的 Environment。详情请参见 [覆写产物存储](https://ark.volcengine.com/region:cn-beijing/docs/start-session#override-output-storage)。
+如果只有某次任务需要使用不同的运行配置，可以在创建 Session 时使用 Environment 覆写，覆盖依赖包、环境变量、初始化脚本和产物存储等，不需要修改可复用的环境配置。详情请参见 [覆写 Environment 配置（可选）](https://ark.volcengine.com/region:cn-beijing/docs/start-session#override-environment-config)。
 
-## 了解 Environment 与 Session 的关系
+### 创建独立沙箱实例
 
-- 多个 Session 可以引用同一个 Environment，但每个 Session 都会获得独立的沙箱实例。
+需要自己管理沙箱生命周期、在多个 Session 之间共享文件或从快照恢复时，创建独立沙箱实例。把环境配置 ID（自定义环境或预置环境）传给 `environment_id`：
 
-- Session 之间不共享文件系统状态。
+```bash
+curl -sS "https://ark.cn-beijing.volces.com/api/v3/sandbox_instances" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{
+    "name": "analysis-workspace",
+    "environment_id": "env_preset_code-runner",
+    "ttl_seconds": 3600
+  }'
+```
 
-- Environment 本身不做版本化管理。如果你频繁更新环境配置，建议在业务侧记录变更，以便追溯某个 Session 使用的是哪一版配置。
-
-- 归档 Environment 后，已有 Session 继续使用创建时保存的环境配置；后续不能更新该 Environment，也不能用它创建新 Session。
-
-- 删除 Environment 前，必须先删除所有关联 Session。`status` 为 `terminated`（已终止）或 `archived_at` 已有值（已归档）的 Session 仍保留关联关系，也需要先删除。
+独立沙箱实例支持 `config_overrides`（环境变量、出网策略、运行规格、TOS 挂载）和 `ttl_seconds`、`expiration_policy` 等实例级参数。创建、绑定 Session 和生命周期管理的完整流程见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
 
 ## 管理环境
 
-你可以列出、查看、更新、归档或删除 Environment。
+预置环境只读，不能更新、归档或删除。本节的列出、查看、更新、归档和删除操作都针对自定义环境。
 
 ```bash
 # List environments
@@ -2824,35 +2864,9 @@ curl -sS --fail-with-body -X DELETE \
 
 云沙箱默认包含常见语言运行时、数据库和工具。需要确认具体内置版本、目录用途或完整清单时，详情请参见 [云沙箱参考](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference)。
 
-## 环境构建
-
-`config.packages` 中配置的依赖包和 `config.build_script` 中的构建脚本，都会在预构建阶段执行并生成沙箱**快照**。后续创建沙箱实例时直接基于快照启动（热启动），避免每次启动都重复安装依赖。
-
-> 快照是一种预先构建好的沙箱镜像，用于加速沙箱实例的启动。平台根据快照内容的稳定性，自动决定快照的有效期：
-
-- **静态快照**：仅包含固定版本依赖（如 `pandas==2.2.0`）、未配置 `config.build_script`。此类快照内容稳定，有效期为**最后一次使用时间 + 120 小时**。
-
-- **动态快照**：包含 `latest` 版本依赖或配置了 `config.build_script`。此类快照**创建后 24 小时自动过期**，到期后下一个实例首次创建时为冷启动，平台自动生成新快照。
-
-执行异步构建时，传入 Environment ID 或已发布模板 ID：
-
-```Bash
-curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
-  -H "Authorization: Bearer $ARK_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)"
-```
-
-受理后通过 [查询构建历史](https://ark.volcengine.com/region:cn-beijing/docs/list-environment-builds-api) 跟踪进度，直到状态变为 `succeeded` 或 `failed`。失败不会撤销此前成功的构建结果。
-
-构建成功后，后续创建实例时传入相同的 `environment_id`，平台自动使用构建好的镜像。
-
-> **注意**
-
-> 出网策略为 `limited` 时可能导致构建失败——`config.packages` 和 `config.build_script` 依赖的外部域名必须加入 `allowed_hosts` 或开启 `allow_package_managers`，否则无法拉取依赖。受限网络环境无法预构建时返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。
-
 ## 下一步
 
-环境配好后，可以创建沙箱实例来跑代码。详见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
+环境配好后，创建 Session 时传入 `environment_id` 即可运行 Agent（见 [启动 Session](https://ark.volcengine.com/region:cn-beijing/docs/start-session)）。需要自己管理沙箱生命周期、在多个 Session 之间共享文件或从快照恢复时，再创建独立沙箱实例，详见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
 
 <a id="doc-2553722"></a>
 
@@ -2870,7 +2884,7 @@ curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRON
 
 ## 环境模板
 
-创建云环境时，可以通过 `config.template_id` 选择镜像类别（`base` 或 `browser`），未配置时默认使用 `base`。这里的取值是镜像类别，不是预置场景模板 ID；预置场景模板的选择见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#create-environment)。
+创建云环境时，可以通过 `config.template_id` 选择镜像类别（`base` 或 `browser`），未配置时默认使用 `base`。这里的取值是镜像类别，不是预置环境 ID；预置环境的选择见 [使用预置环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#use-preset-environment)。
 
 | 用户场景                                                 | 推荐模板  | 模板说明                                                                                                |
 | -------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
@@ -2993,6 +3007,10 @@ curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRON
 
 云端沙箱的文件系统按用途划分为**工作区**、**挂载目录**和**临时目录**三类。挂载目录 `/mnt` 下进一步区分只读的知识与资源（Memory、Skills、上传文件）和读写的产出与存储（Outputs、Storage）。Agent 通过标准文件工具访问这些目录，权限由平台强制约束。
 
+> **说明**
+
+> 未绑定独立沙箱实例时，Session 可以通过 `resources` 使用 `/mnt/session/uploads` 和 `/mnt/session/storage`。绑定独立实例后，`/mnt/session/storage` 不再由 Session `resources` 提供；TOS 挂载路径由实例的 `mount_path` 决定，详见 [配置实例级 TOS 挂载](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#configure-instance-tos-mounts)。
+
 ### 目录布局
 
 ```text
@@ -3011,27 +3029,27 @@ curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRON
 
 ### 目录权限
 
-| 目录                   | 用途                                                                                                                               | Agent 读权限 | Agent 写权限 |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------ |
-| `$HOME`                | 用户 Home                                                                                                                          | ●            | ●            |
-| `/workspace`           | 工作区，Agent 的主要工作目录<br><br>**注意**：`/workspace/AGENTS.md`（System Prompt）为 read\-only 权限。                          | ●            | ●            |
-| `/mnt`                 | 挂载目录                                                                                                                           | ●            | ●            |
-| `/mnt/memory`          | Agent Memory 目录，参见 [Memory](https://ark.volcengine.com/region:cn-beijing/docs/persistent-memory)                              | ●            | —            |
-| `/mnt/skills`          | Agent Skills 目录，参见 [Skills](https://ark.volcengine.com/region:cn-beijing/docs/skills)                                         | ●            | —            |
-| `/mnt/session/uploads` | Files API 上传文件挂载目录，参见 [上传并挂载文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files)        | ●            | —            |
-| `/mnt/session/outputs` | Agent 产出目录。写入这里的文件会注册到 Files API；需要将产物写入自己的 TOS Bucket 时，为 Environment 配置 `config.tos`             | ●            | ●            |
-| `/mnt/session/storage` | Session 的 TOS 资源挂载目录，详情请参见 [上传并挂载文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files) | ●            | ●            |
-| `/tmp`                 | 临时目录                                                                                                                           | ●            | ●            |
-| 其它任意路径           | \-                                                                                                                                 | —            | —            |
+| 目录                   | 用途                                                                                                                                                                                                         | Agent 读权限 | Agent 写权限 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ | ------------ |
+| `$HOME`                | 用户 Home                                                                                                                                                                                                    | ⬤            | ⬤            |
+| `/workspace`           | 工作区，Agent 的主要工作目录<br><br>**注意**：`/workspace/AGENTS.md`（System Prompt）为 read\-only 权限。                                                                                                    | ⬤            | ⬤            |
+| `/mnt`                 | 挂载目录                                                                                                                                                                                                     | ⬤            | ⬤            |
+| `/mnt/memory`          | Agent Memory 目录，参见 [Memory](https://ark.volcengine.com/region:cn-beijing/docs/persistent-memory)                                                                                                        | ⬤            | —            |
+| `/mnt/skills`          | Agent Skills 目录，参见 [Skills](https://ark.volcengine.com/region:cn-beijing/docs/skills)                                                                                                                   | ⬤            | —            |
+| `/mnt/session/uploads` | Files API 上传文件挂载目录，参见 [上传并挂载文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files)                                                                                  | ⬤            | —            |
+| `/mnt/session/outputs` | Agent 产出目录。写入这里的文件会注册到 Files API；需要将产物写入自己的 TOS Bucket 时，为 Environment 配置 `config.tos`                                                                                       | ⬤            | ⬤            |
+| `/mnt/session/storage` | Session 的 TOS 资源挂载目录。绑定独立实例时不适用，TOS 改为实例级挂载，详见 [配置实例级 TOS 挂载](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#configure-instance-tos-mounts) | ⬤            | ⬤            |
+| `/tmp`                 | 临时目录                                                                                                                                                                                                     | ⬤            | ⬤            |
+| 其它任意路径           | —                                                                                                                                                                                                            | —            | —            |
 
 ### 区分产物存储与 TOS 资源挂载
 
 `/mnt/session/outputs` 和 `/mnt/session/storage` 都可能关联 TOS，但用途不同：
 
-| 能力                 | 沙箱路径               | 用途                                                                                                                             |
-| -------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Environment 产物存储 | `/mnt/session/outputs` | Agent 写入最终交付物。不配置 `config.tos` 时使用方舟公共 TOS；需要写入自己的 TOS Bucket 时配置该字段。Agent 使用的沙箱路径不变。 |
-| Session TOS 资源     | `/mnt/session/storage` | 将已有 TOS 对象作为 Session 输入或共享数据挂载到沙箱，通过 `resources` 配置。                                                    |
+| 能力                 | 沙箱路径               | 用途                                                                                                                                      |
+| -------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Environment 产物存储 | `/mnt/session/outputs` | Agent 写入最终交付物。不配置 `config.tos` 时使用方舟公共 TOS；需要写入自己的 TOS Bucket 时配置该字段。Agent 使用的沙箱路径不变。          |
+| Session TOS 资源     | `/mnt/session/storage` | 将已有 TOS 对象作为 Session 输入或共享数据挂载到沙箱，通过 `resources` 配置。仅适用于未绑定独立实例的 Session；绑定实例后改用实例级挂载。 |
 
 Environment 产物存储的配置方法，详情请参见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#configure-output-storage)。
 
@@ -3045,7 +3063,7 @@ Agent 在沙箱中读写文件时应遵循以下规则，避免误改只读资�
 
 - **写入最终产物**：将需要回传给用户的最终交付物写入 `/mnt/session/outputs`；写入此目录的文件会注册到 Files API，并按 Environment 或 Session 覆写指定的位置存储。
 
-- **跨 Session 复用数据**：需要让多个 Session 读写同一批业务文件时，通过 Session `resources` 将 TOS 目录挂载到 `/mnt/session/storage`。
+- **跨 Session 复用数据**：未绑定独立实例时，通过 Session `resources` 将 TOS 目录挂载到 `/mnt/session/storage`。绑定独立实例时，在创建实例时通过 `config_overrides.mounts` 挂载 TOS 目录，所有绑定该实例的 Session 共享同一份挂载。
 
 - **临时文件**：使用 `/tmp` 存放临时缓存和命令中间结果；生命周期随 Session。
 
@@ -3055,7 +3073,7 @@ Agent 在沙箱中读写文件时应遵循以下规则，避免误改只读资�
 
 ## 下一步
 
-- **预置模板**：可直接用于创建沙箱实例的预置模板，见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 中的预置模板列表。
+- **预置环境**：可直接用于创建沙箱实例的预置环境，见 [使用预置环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#use-preset-environment) 中的预置环境列表。
 
 - **沙箱实例使用**：创建和管理沙箱实例，见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
 
@@ -3067,7 +3085,9 @@ Agent 在沙箱中读写文件时应遵循以下规则，避免误改只读资�
 
 > 来源：[https://docs.volcengine.com/docs/82379/2553723?lang=zh](https://docs.volcengine.com/docs/82379/2553723?lang=zh)
 
-Session 是托管 Agent 在某个 Environment 中跑某个 Agent 的一次实例。一个 Session 在多次交互中维护对话历史、保留沙箱状态，允许 Agent 跨轮次记住之前做过的事情。
+Session 是托管 Agent 的一次任务实例。Agent 在沙箱中执行任务，Session 在多次交互中维护对话历史、保留沙箱状态，允许 Agent 跨轮次记住之前做过的事情。
+
+Session 的沙箱有两种来源：创建 Session 时指定环境配置（`environment_id`），平台按该环境启动内置沙箱，随 Session 自动创建和回收；也可以绑定已创建的独立沙箱实例（`sandbox.sandbox_id`），自己管理实例生命周期。
 
 启动一个 Session 有两种方式：
 
@@ -3075,7 +3095,7 @@ Session 是托管 Agent 在某个 Environment 中跑某个 Agent 的一次实例
 
 2. **创建时一并发送初始事件**：在创建请求中传入 `initial_events`，服务端在创建完成后按顺序投递事件并启动 Agent，无需再次调用发送事件接口。
 
-创建 Session 时，Agent 和 Environment 都可以引用已有资源、引用并覆写，或直接内联创建（零资源创建）；Agent 和 Environment 的输入方式互不影响。
+创建 Session 时，Agent 和 Environment 都可以引用已有资源、引用并覆写，或直接内联创建（零资源创建）。
 
 ## 准备工作
 
@@ -3103,9 +3123,9 @@ Session 是托管 Agent 在某个 Environment 中跑某个 Agent 的一次实例
 
 Agent 可引用 [定义 Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent) 创建的 Agent ID，形如 `agent-20260701120000-xxxxx`。运行环境可按以下任一方式指定：
 
-- **Environment ID**：可传 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 创建后的 Environment ID，形如 `env-20260701120000-xxxxx`；也可传预置场景模板 ID，形如 `env_preset_code-runner`。两者都通过请求体的 `environment_id` 传入，后端先按用户 Environment 查找，找不到再按共享预置模板解析。
+- **Environment ID**：可传 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 创建后的自定义环境 ID，形如 `env-20260701120000-xxxxx`；也可传预置环境 ID，形如 `env_preset_code-runner`，可在控制台的**预置环境**页签查看。两者都通过请求体的 `environment_id` 传入；传入自定义环境 ID 时使用对应环境配置，传入预置环境 ID 时按平台预置配置解析，并冻结实际版本与配置。
 
-- **独立沙箱实例 ID**：如需绑定已创建的独立沙箱实例，通过请求体的 `sandbox.sandbox_id` 传入；此时不能再传 `environment_id`、`environment` 或 `resources`。详见 [绑定到 Session](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#bind-to-session)。
+- **独立沙箱实例 ID**：如需绑定已创建的独立沙箱实例，通过请求体的 `sandbox.sandbox_id` 传入；此时不能再传 `environment_id` 或 `environment`。`resources` 中不能包含 TOS 类型，TOS 挂载在创建实例时通过 `config_overrides.mounts` 配置；`file` 和 `memory_store` 类型的资源仍可使用。详见 [绑定到 Session](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#bind-to-session) 和 [配置实例级 TOS 挂载](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#configure-instance-tos-mounts)。
 
 ### 使用 Agent 最新版本（推荐入门）
 
@@ -3167,7 +3187,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 账号下还没有可复用的 Agent 或 Environment，或本次调用希望一次创建可长期复用的 Agent 和 Environment 时，可以使用零资源创建：在[创建会话请求](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)中直接提交 Agent 和 Environment 的创建配置。
 
-服务端先创建这两个资源，再用它们创建 Session，并在响应中通过 `created_resources` 返回本次新建的资源 ID。
+内联创建时，本次请求会先创建 Agent 和 Environment，再创建 Session，并通过响应中的 `created_resources` 返回本次新建的资源 ID。
 
 以下示例同时内联创建 Agent 和 Environment：
 
@@ -4044,7 +4064,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/sessions?agent_id=agent-202607011
 
 归档前，确保 Session 处于 `idle`。如果 Session 正在运行，先发送中断事件，并等待当前任务结束。即使 Session 已经空闲，服务端检测到状态为 `queued`（排队中）或 `running`（运行中）的工具任务时，也会拒绝归档；请等待工具任务结束或取消工具任务后重试。
 
-如果 Session 绑定了独立沙箱实例，归档时须在请求体的 `sandbox.sandbox_id` 中传入当前绑定的实例 ID。以下示例适用于未绑定独立沙箱实例的 Session。
+如果 Session 绑定了独立沙箱实例，归档时须在请求体的 `sandbox.sandbox_id` 中传入当前绑定的实例 ID。归档只终止 Session 的运行，不删除实例、实例文件系统或实例级 TOS 挂载。以下示例适用于未绑定独立沙箱实例的 Session。资源归属详见 [多个 Session 共用实例时的资源边界](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#shared-sandbox-resource-boundaries)。
 
 ```Bash
 curl -sS --fail-with-body \
@@ -4086,7 +4106,7 @@ Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数
 | Session 事件历史                 | 每条已持久化的完整事件默认保留 6 个月；`event_start` 和 `event_delta` 预览帧不写入历史                                                                                                     | 继续按原保留期保存，不因归档延长                                     | 该 Session 的事件全部删除                                                     |
 | Trace 记录和图片、视频等媒体数据 | 分别遵循对应功能的保留期限                                                                                                                                                                 | 继续按各自保留期限处理，归档不会将这些数据改为永久保留               | 删除 Session 不表示外部存储中的相关数据会立即清理，仍以对应功能的保留规则为准 |
 | Session 内置沙箱                 | Session 处于 `idle` 且尚未终止时，可以恢复文件系统、已安装软件包和沙箱中的临时文件。Session 连续处于 `idle` 达到 21 天后进入 `terminated`                                                  | Session 进入 `terminated`，平台开始回收运行资源                      | 内置沙箱及其中的临时状态被清理                                                |
-| 独立沙箱实例                     | 实例按自己的到期设置（`ttl_seconds` 或 `expires_at`）和 `expiration_policy` 管理。详情请参见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。 | 不因 Session 归档而回收                                              | 只解除与该 Session 的绑定，不删除实例                                         |
+| 独立沙箱实例                     | 实例按自己的到期设置（`ttl_seconds` 或 `expires_at`）和 `expiration_policy` 管理。详情请参见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。 | 不因 Session 归档而回收                                              | 只终止该 Session 的运行，不删除实例、实例文件系统或实例级 TOS 挂载            |
 | Agent 产物                       | 方舟默认存储只用于临时保存关联产物；写入自有 TOS Bucket 的对象遵循你配置的 Bucket 生命周期                                                                                                 | 默认存储中的关联产物随运行资源回收；自有 TOS Bucket 中的对象不受影响 | 默认存储中的关联产物被清理；自有 TOS Bucket 中的对象不受影响                  |
 
 > **数据保留提示**
@@ -5334,6 +5354,10 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 - **Multi Agent 凭据生效范围**：在 [多 Agent](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent) 中，Vaults 凭据**按线程**生效；若某 Agent 自身定义里声明了匹配的 MCP 服务器，该 Agent 用这些凭据鉴权。
 
+> **说明**
+
+> Vault 按 Session 的 `vault_ids` 绑定，不属于沙箱实例配置。多个 Session 即使绑定同一个沙箱实例，也不会自动共享 Vault 或其中的凭据。共享实例下的资源归属详见 [多个 Session 共用实例时的资源边界](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#shared-sandbox-resource-boundaries)。
+
 ## 轮换凭据
 
 密钥值和 `display_name` 可以更新。结构性字段（`mcp_server_url`、`secret_name`、`token_endpoint`、`client_id`） 在创建后即被锁定。要修改结构性字段，删除旧凭据再创建新的：
@@ -5463,6 +5487,10 @@ Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengi
 
 创建 Session 时，在 `resources` 数组中声明需要挂载的文件。
 
+> **注意**
+
+> 如果 Session 绑定独立沙箱实例，`resources` 中不能包含 TOS 类型。需要在实例中访问 TOS 时，在创建实例时通过 `config_overrides.mounts` 配置，详见 [配置实例级 TOS 挂载](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#configure-instance-tos-mounts)。`file` 和 `memory_store` 类型的资源仍可使用。
+
 > **说明**
 
 > 你也可以在 [Sessions 页面](https://ark.volcengine.com/region:cn-beijing/managed-agents/sessions?projectName=default) 创建 Session。
@@ -5539,6 +5567,8 @@ echo "Session ID: $SESSION_ID"
 
 - > 文件将被挂载至云端沙箱的 `/mnt/session/storage/` 目录中。
 
+- > 这种方式只适用于未绑定独立沙箱实例的 Session。绑定实例后，TOS 目录改为在创建实例时通过 `config_overrides.mounts` 挂载，挂载路径由 `mount_path` 指定。
+
 ## 挂载多个文件
 
 如果一次任务需要多个输入文件，可以在 `resources` 中添加多个条目。单个 Session 最多支持挂载 100 个文件。
@@ -5614,7 +5644,9 @@ curl -sS --fail-with-body \
 
 > **说明**
 
-> `scope_id` 只筛选当前 Session 下已注册为 `purpose=agent` 的输出产物，不包含通过 `resources` 挂载到 `/mnt/session/uploads/` 的输入文件副本，也不按 `/mnt/session/storage/` 中的用户 TOS 对象做目录扫描。查询挂载输入文件，调用 [查询会话资源列表](https://ark.volcengine.com/region:cn-beijing/docs/list-resources-api)。
+- > 需要及时感知产物新增、更新或删除，而不想持续轮询 Files API 时，可以订阅 Webhook 的 `output_file.created`、`output_file.updated`、`output_file.deleted` 事件。事件携带所属 Session、文件路径和变更类型。订阅和接收方法请参见 [使用 Webhook 接收事件通知](https://ark.volcengine.com/region:cn-beijing/docs/receive-webhook-events)，事件正文结构请参见 [Webhook 事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/webhook-events-reference)。
+
+- > `scope_id` 只筛选当前 Session 下已注册为 `purpose=agent` 的输出产物，不包含通过 `resources` 挂载到 `/mnt/session/uploads/` 的输入文件副本，也不按 `/mnt/session/storage/` 中的用户 TOS 对象做目录扫描。查询挂载输入文件，调用 [查询会话资源列表](https://ark.volcengine.com/region:cn-beijing/docs/list-resources-api)。
 
 列表响应中的 `download_url` 是服务端签发的预签名下载地址，具有时效性。
 
@@ -5629,7 +5661,7 @@ curl -sS --fail-with-body \
 
 > **说明**
 
-> 需要保存 Agent 产物时配置 `config.tos`，对应 Files API 登记的输出产物存储位置。需要挂载输入或共享数据时配置 `resources` 中的 `type: tos`，对应沙箱内的 `/mnt/session/storage/`。
+> 需要保存 Agent 产物时配置 `config.tos`，对应 Files API 登记的输出产物存储位置。需要挂载输入或共享数据时，未绑定独立实例的 Session 可配置 `resources` 中的 `type: tos`，对应沙箱内的 `/mnt/session/storage/`；绑定独立实例的 Session 改为在创建实例时通过 `config_overrides.mounts` 挂载。
 
 ## 支持的文件类型
 

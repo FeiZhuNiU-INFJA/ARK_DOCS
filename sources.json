@@ -1,5 +1,41 @@
 [
   {
+    "path": "seedance/create-video-generation-task-api.md",
+    "title": "创建视频生成任务",
+    "url": "https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/create-video-generation-task-api.md"
+  },
+  {
+    "path": "seedance/get-video-generation-task-api.md",
+    "title": "查询视频生成任务",
+    "url": "https://docs.volcengine.com/docs/ark/get-video-generation-task-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/get-video-generation-task-api.md"
+  },
+  {
+    "path": "seedance/list-video-generation-tasks-api.md",
+    "title": "查询视频生成任务列表",
+    "url": "https://docs.volcengine.com/docs/ark/list-video-generation-tasks-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/list-video-generation-tasks-api.md"
+  },
+  {
+    "path": "seedance/cancel-or-delete-video-generation-tasks-api.md",
+    "title": "取消或删除视频生成任务",
+    "url": "https://docs.volcengine.com/docs/ark/cancel-or-delete-video-generation-tasks-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/cancel-or-delete-video-generation-tasks-api.md"
+  },
+  {
+    "path": "seedream/image-generation-api.md",
+    "title": "图片生成 API",
+    "url": "https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/image-generation-api.md"
+  },
+  {
+    "path": "seedream/image-generation-streaming-responses.md",
+    "title": "图片生成流式响应事件",
+    "url": "https://docs.volcengine.com/docs/ark/image-generation-streaming-responses?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/image-generation-streaming-responses.md"
+  },
+  {
     "path": "seedance/seedance-2-5.md",
     "title": "Doubao Seedance 2.5 系列教程",
     "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5",
@@ -18,51 +54,117 @@
     "markdown_url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5.md"
   },
   {
-    "path": "seed3D/create-3d-generation-task-api.md",
-    "title": "创建 3D 生成任务 API",
-    "url": "https://docs.volcengine.com/docs/ark/create-3d-generation-task-api?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/create-3d-generation-task-api.md"
+    "path": "seed3D/seed3d-3-0.md",
+    "title": "Doubao-Seed3D-3.0",
+    "url": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed3d-3-0",
+    "markdown_url": "https://ark.volcengine.com/models/doubao-seed3d-3-0.md"
   },
   {
-    "path": "seed3D/get-3d-generation-task-api.md",
-    "title": "查询 3D 生成任务 API",
-    "url": "https://docs.volcengine.com/docs/ark/get-3d-generation-task-api?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/get-3d-generation-task-api.md"
+    "path": "seed3D/seed3d-studio-cli-quickstart.md",
+    "title": "Seed3D Studio CLI 快速入门",
+    "url": "https://docs.volcengine.com/docs/ark/seed3d-studio-cli-quickstart?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/seed3d-studio-cli-quickstart.md"
   },
   {
-    "path": "seed3D/get-3d-generation-task-list-api.md",
-    "title": "查询 3D 生成任务列表",
-    "url": "https://docs.volcengine.com/docs/ark/get-3d-generation-task-list-api?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/get-3d-generation-task-list-api.md"
+    "path": "seed3D/seed3d-studio-cli-generation-and-assets.md",
+    "title": "生成与资产",
+    "url": "https://docs.volcengine.com/docs/ark/seed3d-studio-cli-generation-and-assets?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/seed3d-studio-cli-generation-and-assets.md"
   },
   {
-    "path": "seed3D/delete-3d-api.md",
-    "title": "取消或删除 3D 生成任务",
-    "url": "https://docs.volcengine.com/docs/ark/delete-3d-api?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/delete-3d-api.md"
+    "path": "doubao-voice/audio-generation-1-5.md",
+    "title": "音频生成 1.5",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/audio-generation-1-5?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/audio-generation-1-5.md"
   },
   {
-    "path": "doubao-voice/audio-generation-http.md",
-    "title": "音频生成（HTTP）",
-    "url": "https://docs.volcengine.com/docs/doubao-voice/audio-generation-http?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/audio-generation-http.md"
+    "path": "doubao-voice/generate-audio-api.md",
+    "title": "Seed Audio 1.5 API 参考",
+    "url": "https://docs.volcengine.com/docs/ark/generate-audio-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/generate-audio-api.md"
   },
   {
-    "path": "doubao-voice/unidirectional-streaming-text-to-speech-http.md",
-    "title": "单向流式语音合成（HTTP）",
-    "url": "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/unidirectional-streaming-text-to-speech-http.md"
+    "path": "doubao-voice/seed-audio-1-5.md",
+    "title": "Seed Audio 1.5 教程",
+    "url": "https://docs.volcengine.com/docs/ark/seed-audio-1-5?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/seed-audio-1-5.md"
   },
   {
-    "path": "doubao-voice/unidirectional-streaming-text-to-speech-websocket.md",
-    "title": "单向流式语音合成（WebSocket）",
-    "url": "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-websocket?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/unidirectional-streaming-text-to-speech-websocket.md"
+    "path": "doubao-voice/seed-audio-1-5-prompt-guide.md",
+    "title": "Seed Audio 1.5 提示词指南",
+    "url": "https://docs.volcengine.com/docs/ark/seed-audio-1-5-prompt-guide?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/seed-audio-1-5-prompt-guide.md"
   },
   {
-    "path": "doubao-voice/bidirectional-streaming-text-to-speech-websocket.md",
-    "title": "双向流式语音合成（WebSocket）",
-    "url": "https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-text-to-speech-websocket?lang=zh",
-    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/bidirectional-streaming-text-to-speech-websocket.md"
+    "path": "doubao-voice/seed-tts-3-0-intro.md",
+    "title": "语音合成 3.0 概述",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-intro.md"
+  },
+  {
+    "path": "doubao-voice/voice-list-3-0-1.md",
+    "title": "3.0 音色列表",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/voice-list-3-0-1.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-language-support.md",
+    "title": "3.0 语种列表",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-language-support?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-language-support.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-http-streaming.md",
+    "title": "3.0 单向流式语音合成（HTTP）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-http-streaming?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-http-streaming.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-websocket.md",
+    "title": "3.0 双向流式语音合成（WebSocket）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-websocket?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-websocket.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-errors.md",
+    "title": "3.0 语音合成错误码",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-errors?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-errors.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-voice-cloning-register.md",
+    "title": "3.0 音色注册",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-cloning-register?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-cloning-register.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-voice-query.md",
+    "title": "3.0 音色查询",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-query?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-query.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-voice-cloning-errors.md",
+    "title": "3.0 声音复刻错误码",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-cloning-errors?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-cloning-errors.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-voice-design-api.md",
+    "title": "3.0 音色设计",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-design-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-design-api.md"
+  },
+  {
+    "path": "doubao-voice/seed-tts-3-0-voice-design-errors.md",
+    "title": "3.0 音色设计错误码",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-design-errors?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-design-errors.md"
+  },
+  {
+    "path": "doubao-voice/audio-emotion-tag-inline-best-practices.md",
+    "title": "音频情感标签（Inline Tag）最佳实践",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/audio-emotion-tag-inline-best-practices.md"
   }
 ]

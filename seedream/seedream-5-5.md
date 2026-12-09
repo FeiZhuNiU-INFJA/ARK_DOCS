@@ -1,4 +1,4 @@
-# Doubao Seedream 5.5 教程
+# Doubao-Seedream-5.5 教程
 
 > 来源：[https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5](https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5)
 > 原文：[https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5.md](https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5.md)
@@ -6,14 +6,14 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
-Doubao Seedream 5.5（以下简称 Seedream 5.5）支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生 RGBA 图片生成和图层拆分能力。图层拆分时，模型最多可输出 1 张底图和 99 个图层，并可为规整文字图层返回文字内容、位置和近似视觉样式等富文本 OCR 信息。
+Doubao-Seedream-5.5 支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生 RGBA 图片生成和图层拆分能力。图层拆分时，模型最多可输出 1 张底图和 99 个图层，并可为规整文字图层返回文字内容、位置和近似视觉样式等富文本 OCR 信息。
 
-本文重点介绍 Seedream 5.5 的特色能力。图片生成 API 的完整字段定义、取值范围和返回结构，请参见 [Image generation API](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api)。
+本文重点介绍 Seedream-5.5 的特色能力。图片生成 API 的完整字段定义、取值范围和返回结构，请参见 [Image generation API](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api)。
 
 <span id="featured-capabilities"></span>
 ## 特色能力
 
-Seedream 5.5 的特色能力如下。
+Seedream-5.5 的特色能力如下。
 
 | 特色能力 | 能力介绍 | 效果预览 |
 | --- | --- | --- |
@@ -27,20 +27,20 @@ Seedream 5.5 的特色能力如下。
 <span id="capability-overview"></span>
 ## 能力概述
 
-Seedream 5.5 在 Seedream 5.0 pro / flash 的图片生成和图层拆分能力基础上，重点增强多轮编辑一致性，并扩展 RGBA 图片生成的场景和输入范围，支持更精细的图层拆分和富文本 OCR。三款模型的主要能力区别如下：
+Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力基础上，重点增强多轮编辑一致性，并扩展 RGBA 图片生成的场景和输入范围，支持更精细的图层拆分和富文本 OCR。三款模型的主要能力区别如下：
 
-| 模型名称 || [Seedream 5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream 5.0 pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream 5.0 flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
+| 模型名称 || [Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 | --- | --- | --- | --- | --- |
 | Model ID || doubao-seedream-5-5-261028 | doubao-seedream-5-0-pro-260628 | doubao-seedream-5-0-flash-260915 |
-| [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195) || ● | ● | ● |
-| [单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063) || ● | ● | ● |
-| [多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f) || ●，最多输入 10 张参考图 | ●，最多输入 10 张参考图 | ●，最多输入 10 张参考图 |
-| 图层拆分|| ●，1 张底图 + 最多 99 个图层 | ●，1 张底图 + 最多 16 个图层 | ●，1 张底图 + 最多 16 个图层 |
-| [原生 RGBA 图片](#native-rgba) | 文生图 | ● | — | — |
+| [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195) || ⬤ | ⬤ | ⬤ |
+| [单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063) || ⬤ | ⬤ | ⬤ |
+| [多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f) || ⬤，最多输入 10 张参考图 | ⬤，最多输入 10 张参考图 | ⬤，最多输入 10 张参考图 |
+| 图层拆分|| ⬤，1 张底图 + 最多 99 个图层 | ⬤，1 张底图 + 最多 16 个图层 | ⬤，1 张底图 + 最多 16 个图层 |
+| [原生 RGBA 图片](#native-rgba) | 文生图 | ⬤ | — | — |
 | ^^ |  |  |  |  | \
-|  | 图生图 | ●，最多输入 10 张参考图，输入图无需带透明通道 | ●，仅支持输入 1 张带透明通道的 PNG 参考图 | ●，仅支持输入 1 张带透明通道的 PNG 参考图 |
-| 设置最大输出图片数<blockquote>图层拆分</blockquote> || ●，支持指定 2–100 张，包含底图和图层 | — | — |
-| [富文本 OCR](#rich-text-ocr) || ● | — | — |
+|  | 图生图 | ⬤，最多输入 10 张参考图，输入图无需带透明通道 | ⬤，仅支持输入 1 张带透明通道的 PNG 参考图 | ⬤，仅支持输入 1 张带透明通道的 PNG 参考图 |
+| 设置最大输出图片数<blockquote>图层拆分</blockquote> || ⬤，支持指定 2–100 张，包含底图和图层 | — | — |
+| [富文本 OCR](#rich-text-ocr) || ⬤ | — | — |
 | 模型参数 | 分辨率<blockquote>图片生成</blockquote> | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |  |  | * 方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 | ^^ |  |  |  |  | \
@@ -55,7 +55,7 @@ Seedream 5.5 在 Seedream 5.0 pro / flash 的图片生成和图层拆分能力�
 <span id="basic-usage"></span>
 ## 基础使用
 
-Seedream 5.5 的文生图、单张图生图、多参考图生图和交互编辑调用方式与 Seedream 5.0 pro / flash 一致。调用时，将请求中的 `model` 设置为 Seedream 5.5 的 Model ID：`doubao-seedream-5-5-261028`。
+Seedream-5.5 的文生图、单张图生图、多参考图生图和交互编辑调用方式与 Seedream-5.0-pro / flash 一致。调用时，将请求中的 `model` 设置为 Seedream-5.5 的 Model ID（例如 `doubao-seedream-5-5-261028`），或设置为推理接入点 ID（例如 `ep-...`）。
 
 通用调用步骤和代码示例请参见：
 
@@ -67,7 +67,7 @@ Seedream 5.5 的文生图、单张图生图、多参考图生图和交互编辑�
 <span id="consistent-editing"></span>
 ## 多轮编辑一致性
 
-Seedream 5.5 支持对同一图片进行连续编辑，并增强多轮编辑中主体特征、构图和未编辑区域的一致性。每轮编辑时，将上一轮生成结果作为输入，并通过提示词明确本轮需要修改和保持不变的内容。
+Seedream-5.5 支持对同一图片进行连续编辑，并增强多轮编辑中主体特征、构图和未编辑区域的一致性。每轮编辑时，将上一轮生成结果作为输入，并通过提示词明确本轮需要修改和保持不变的内容。
 
 > **说明**
 >
@@ -239,9 +239,9 @@ for item in response.data:
 <span id="native-rgba"></span>
 ## 原生 RGBA 图片
 
-Seedream 5.5 支持通过文生图和图生图直接生成带透明通道的 RGBA 图片。与 Seedream 5.0 pro / flash 相比，Seedream 5.5 扩展了透明背景图片的生成场景和输入范围：
+Seedream-5.5 支持通过文生图和图生图直接生成带透明通道的 RGBA 图片。与 Seedream-5.0-pro / flash 相比，Seedream-5.5 扩展了透明背景图片的生成场景和输入范围：
 
-| 对比项 | Seedream 5.5 | Seedream 5.0 pro / flash |
+| 对比项 | Seedream-5.5 | Seedream-5.0-pro / flash |
 | --- | --- | --- |
 | 文生 RGBA 图片 | 支持 | 不支持 |
 | 图生 RGBA 图片 | 支持<blockquote>最多输入 10 张参考图</blockquote> | 支持<blockquote>仅支持输入 1 张参考图</blockquote> |
@@ -588,7 +588,7 @@ for item in response.data:
 <span id="fine-layer-decomposition"></span>
 ## 更精细的图层拆分
 
-Seedream 5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream 5.0 pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#layer_decomposition)。本节仅介绍 Seedream 5.5 的升级能力。
+Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream-5.0-pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#layer_decomposition)。本节仅介绍 Seedream-5.5 的升级能力。
 
 | 升级能力 | 说明 |
 | --- | --- |
@@ -813,9 +813,9 @@ for item in response.data:
 <span id="rich-text-ocr"></span>
 ## 提取文字图层的内容和样式（富文本 OCR）
 
-Seedream 5.5 支持在图层拆分时，为规整文字图层返回富文本 OCR 结果，包括文字内容、逐行位置和近似视觉样式。这些信息可与拆分后的图层结合，供设计工具或应用实现文字修改、本地化和模板复用。文字编辑与图层合成由工具或应用完成。
+Seedream-5.5 支持在图层拆分时，为规整文字图层返回富文本 OCR 结果，包括文字内容、逐行位置和近似视觉样式。这些信息可与拆分后的图层结合，供设计工具或应用实现文字修改、本地化和模板复用。文字编辑与图层合成由工具或应用完成。
 
-![Seedream 5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具进行文字二次编辑](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview.svg)
+![Seedream-5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具进行文字二次编辑](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview.svg)
 
 ### 效果示例
 
@@ -865,7 +865,7 @@ Seedream 5.5 支持在图层拆分时，为规整文字图层返回富文本 OCR
 
 ### 开启 OCR 识别
 
-使用 Seedream 5.5 进行图层拆分时，需配置以下参数：
+使用 Seedream-5.5 进行图层拆分时，需配置以下参数：
 
 - **图层拆分**：将 `layer_decomposition` 设置为 `true`，开启图层拆分模式。
 - **文字识别**：将 `layer_decomposition_options.text_recognition` 设置为 `true`，获取规整文字图层的 OCR 结果。
@@ -1157,7 +1157,7 @@ for item in response.data:
 
 ### 使用限制
 
-- **识别范围**：仅规整文字图层返回 OCR 结果,支持字体范围详见 [Seedream 5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。底图、非文字图层，以及艺术字、手写体等非规整文字图层不返回 `text_recognition`。
+- **识别范围**：仅规整文字图层返回 OCR 结果,支持字体范围详见 [Seedream-5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。底图、非文字图层，以及艺术字、手写体等非规整文字图层不返回 `text_recognition`。
 - **字体识别**：模型通过 `similar_font_family` 返回相似字体，不保证与原字体完全一致。无法识别或置信度不足时返回 `unknown`。
 - **样式识别**：样式信息为近似识别结果，可能与原文字图层中的精确属性有偏差。布尔字段为 `false` 表示模型未识别到对应样式。
 
@@ -1275,7 +1275,7 @@ for item in response.data:
 
   示例：`https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-transparent-input.png`
 
-* Base64 编码：请遵循格式 `data:image/<图片格式>;base64,<Base64 编码>`。注意：`<图片格式>` 必须采用小写字母，例如 `data:image/png;base64,<base64_image>`。
+* Base64 编码：请遵循格式 `data:image/<IMAGE_FORMAT>;base64,<BASE64_ENCODING>`。将 `<IMAGE_FORMAT>` 替换为小写图片格式（如 `png`），例如 `data:image/png;base64,<BASE64_IMAGE>`。
 
 不同场景对输入图片的约束不同，详见下表：
 
