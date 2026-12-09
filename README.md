@@ -5,7 +5,7 @@
 从 [ARK-MA-Best-Practise](https://github.com/FeiZhuNiU-INFJA/ARK-MA-Best-Practise) 的
 `common/docs/` 拆出；其他项目可通过 Git submodule 引用。
 
-> **2026-12-09 核对：** 补齐 [Seedance 视频任务 API](seedance/README.md) 4 页、[Seedream 图片 API](seedream/README.md) 2 页。调用方需留意[豆包语音的首包延迟与标签开关](doubao-voice/README.md)，以及 [MA 独立沙箱的资源挂载规则](MA/README.md)。
+> **2026-12-09 核对：** 补齐 [Seedance 视频任务 API](seedance/README.md) 4 页、[Seedream 图片 API](seedream/README.md) 2 页。调用方需留意[豆包语音的首包延迟与标签开关](doubao-tts/README.md)，以及 [MA 独立沙箱的资源挂载规则](MA/README.md)。
 
 本次比对仓库收录的 178 页官方快照：MA API 119 页、MA 使用指南 19 页、Channel SDK 11 页、Seed 与豆包语音公开文档 28 页，以及 Seed3D 提前接入 API 1 页。Channel SDK 和 Seed3D 提前接入原文（版本 936）无变化。另对照飞书原文版本 680 更新 BYOK 用量统计说明。
 
@@ -15,7 +15,10 @@
 | Seedance | 视频任务 API、2.5 系列教程与提示词指南 | [seedance/](seedance/README.md) |
 | Seedream | 图片生成 API、流式响应事件、5.5 教程 | [seedream/](seedream/README.md) |
 | Seed3D | [3.0 HTTP API 参数、示例与计费](seed3D/seed3d-3-0-api.md)、模型卡与 Studio CLI 多视角生成示例 | [seed3D/](seed3D/README.md) |
-| 豆包语音 | 语音合成 3.0（HTTP / 双向 WebSocket）、声音复刻、音色设计、音频生成 1.5 | [doubao-voice/](doubao-voice/README.md) |
+| 豆包音频生成 | 音频生成 1.5、音效配乐、音频分轨、视频翻配 | [doubao-audio/](doubao-audio/README.md) |
+| 豆包语音合成 | 语音合成 3.0（HTTP / 双向 WebSocket）、声音复刻、音色设计 | [doubao-tts/](doubao-tts/README.md) |
+
+每个工具目录下的 `skill.md` 是 Agent 的操作入口：[Seedance 生成视频](seedance/skill.md)、[Seedream 生成或编辑图片](seedream/skill.md)、[TTS 按讲稿朗读](doubao-tts/skill.md)、[Audio 创作音效、配乐或分轨](doubao-audio/skill.md)、[Seed3D 从参考图建模](seed3D/skill.md)。国内接入时，TTS 单独使用 `DOUBAO_VOICE_API_KEY` 和已授权音色，其余四项使用 `ARK_API_KEY` 和相应模型权限。
 
 2026-12-02 全库核对记录：
 
@@ -38,11 +41,12 @@ Seedance、Seedream、Seed3D、豆包语音的来源配置见 [sources.json](sou
 # 同步 sources.json 登记的全部页面
 python3 scripts/sync_seed_docs.py
 
-# 只同步一个分类；也可选择 seedream、seed3D、doubao-voice
+# 只同步一个分类；也可选择 seedream、seed3D
 python3 scripts/sync_seed_docs.py --category seedance
 
-# 只同步豆包语音合成 3.0、音频生成 1.5 与配套文档
-python3 scripts/sync_seed_docs.py --category doubao-voice
+# 分别同步音频生成 1.5、语音合成 3.0
+python3 scripts/sync_seed_docs.py --category doubao-audio
+python3 scripts/sync_seed_docs.py --category doubao-tts
 
 # 只抓取检查，不写文件
 python3 scripts/sync_seed_docs.py --dry-run
