@@ -30,6 +30,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -102,15 +103,44 @@ def peek_doc(doc_id: int, timeout: int = 10) -> dict | None:
 
 # --- 内容归一化 -------------------------------------------------------------
 
+_DOC_LINK_START = r"\]\((?P<angle><)?https://(?:docs|www)\.volcengine\.com/docs/\d+/"
+_WRAPPED_DOC_LINK = re.compile(
+    _DOC_LINK_START
+    + r"(?:%5B|\[)[^<>\s\[\]()]*?(?:%5D|\])(?:\(|%28)"
+    + r"(?P<url>https?://[^/\s<>(){}\[\]?#]+[^\s<>{}\[\]]*?)"
+    + r"(?:\)|%29)(?:%7B|\{)target(?:=|%3D)(?:%22|\")[\w-]+(?:%22|\")(?:%7D|\})"
+    + r"(?(angle)>)\)",
+    re.IGNORECASE,
+)
+_SUSPECT_DOC_LINK = re.compile(
+    _DOC_LINK_START + r"(?:%5B|%255B|\[)", re.IGNORECASE
+)
 
-def normalize_body(md: str) -> str:
+
+def repair_exported_links(md: str, doc_id: int) -> str:
+    """还原被误当作文档路径的嵌套链接，保留内层 URL 的转义。"""
+    lines = []
+    for line_no, line in enumerate(md.splitlines(keepends=True), 1):
+        line = _WRAPPED_DOC_LINK.sub(r"](<\g<url>>)", line)
+        if _SUSPECT_DOC_LINK.search(line):
+            print(
+                f"[warn] 文档 {doc_id} 原文第 {line_no} 行："
+                "疑似嵌套链接，无法可靠提取目标，已保留原文。",
+                file=sys.stderr,
+            )
+        lines.append(line)
+    return "".join(lines)
+
+
+def normalize_body(md: str, doc_id: int) -> str:
     """对正文做与既有合集一致的链接归一化。
 
     既有合集里正文中的文档链接统一用 www.volcengine.com（对外规范域名），
     只有「来源」行保留 docs.volcengine.com。这里把正文里的
     docs.volcengine.com/docs 全部换成 www.volcengine.com/docs。
     """
-    body = md.replace("docs.volcengine.com/docs", "www.volcengine.com/docs")
+    body = repair_exported_links(md, doc_id)
+    body = body.replace("docs.volcengine.com/docs", "www.volcengine.com/docs")
     return body.strip()
 
 
@@ -130,7 +160,7 @@ def build_section(doc_id: int, title: str, md: str) -> str:
         "",
         source_line(doc_id),
         "",
-        normalize_body(md),
+        normalize_body(md, doc_id),
     ]
     return "\n".join(parts)
 
@@ -420,7 +450,7 @@ def sync_api_reference(out: str, dry_run: bool) -> int:
         doc = fetch_doc(row["DocumentID"])
         if any(doc.get(k) != row[k] for k in ("DocumentID", "DocumentCode", "ParentID", "Title")) or not doc["MDContent"].strip():
             raise ValueError(f"详情与目录不符或正文为空：{row['DocumentID']}")
-        return doc["MDContent"].strip()
+        return repair_exported_links(doc["MDContent"], row["DocumentID"]).strip()
 
     groups = defaultdict(list)
     for path, row in pages:

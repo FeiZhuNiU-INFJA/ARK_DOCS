@@ -2477,7 +2477,7 @@ Managed Agents 的运行方式分云托管和自托管两种：本页只介绍�
 
 ## 创建自定义环境
 
-可以通过控制台或 [创建 Environment API](<https://www.volcengine.com/docs/82379/%5B%E5%88%9B%E5%BB%BA%E7%8E%AF%E5%A2%83%5D(https://ark.volcengine.com/region:cn-beijing/docs/create-environment-api)%7Btarget=%22_self%22%7D>) 创建自定义环境。创建时按需配置以下内容：
+可以通过控制台或 [创建 Environment API](https://ark.volcengine.com/region:cn-beijing/docs/create-environment-api) 创建自定义环境。创建时按需配置以下内容：
 
 - **运行方式**：选择云托管环境。
 
