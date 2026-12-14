@@ -1,5 +1,7 @@
 # ARK_DOCS · 方舟文档
 
+![ARK_DOCS 项目横幅：纸页折成方舟，代表可接入 Agent 的文档与五类生成工具](assets/ark-docs-cover.svg)
+
 [![GitHub Stars](https://img.shields.io/github/stars/FeiZhuNiU-INFJA/ARK_DOCS?style=flat&label=Stars)](https://github.com/FeiZhuNiU-INFJA/ARK_DOCS/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/FeiZhuNiU-INFJA/ARK_DOCS?style=flat&label=Forks)](https://github.com/FeiZhuNiU-INFJA/ARK_DOCS/forks)
 
