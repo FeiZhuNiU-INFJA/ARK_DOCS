@@ -1,7 +1,7 @@
 # 火山 Managed Agent BYOK 模型接入指南（对客版）
 
 > 更新依据：[火山 Managed Agent BYOK 模型接入指南（ 对客版）](https://bytedance.larkoffice.com/docx/D1z0dMXr8o77DSxr4tKc6wWln4g)。
-> 飞书原文核对日期：2026-12-09（版本 680）。BYOK 的 Provider 注册、Direct 模型字段与凭证透传规则以该文档为依据，具体可用范围以接入阶段约定为准。
+> 飞书原文核对日期：2026-12-14（版本 680）。BYOK 的 Provider 注册、Direct 模型字段与凭证透传规则以该文档为依据，具体可用范围以接入阶段约定为准。
 > Agent / Session 通用流程于 2026-12-02 重新对照公开 API 核对，保留校正与补充，相关来源见第 4 节。
 
 ## 1. 需要准备什么

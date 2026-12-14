@@ -32,15 +32,15 @@ Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力�
 | 模型名称 || [Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) | [Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) | [Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 | --- | --- | --- | --- | --- |
 | Model ID || doubao-seedream-5-5-261028 | doubao-seedream-5-0-pro-260628 | doubao-seedream-5-0-flash-260915 |
-| [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195) || ⬤ | ⬤ | ⬤ |
-| [单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063) || ⬤ | ⬤ | ⬤ |
-| [多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f) || ⬤，最多输入 10 张参考图 | ⬤，最多输入 10 张参考图 | ⬤，最多输入 10 张参考图 |
-| 图层拆分|| ⬤，1 张底图 + 最多 99 个图层 | ⬤，1 张底图 + 最多 16 个图层 | ⬤，1 张底图 + 最多 16 个图层 |
-| [原生 RGBA 图片](#native-rgba) | 文生图 | ⬤ | — | — |
+| [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195) || ◉ | ◉ | ◉ |
+| [单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063) || ◉ | ◉ | ◉ |
+| [多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f) || ◉，最多输入 10 张参考图 | ◉，最多输入 10 张参考图 | ◉，最多输入 10 张参考图 |
+| 图层拆分|| ◉，1 张底图 + 最多 99 个图层 | ◉，1 张底图 + 最多 16 个图层 | ◉，1 张底图 + 最多 16 个图层 |
+| [原生 RGBA 图片](#native-rgba) | 文生图 | ◉ | ◯ | ◯ |
 | ^^ |  |  |  |  | \
-|  | 图生图 | ⬤，最多输入 10 张参考图，输入图无需带透明通道 | ⬤，仅支持输入 1 张带透明通道的 PNG 参考图 | ⬤，仅支持输入 1 张带透明通道的 PNG 参考图 |
-| 设置最大输出图片数<blockquote>图层拆分</blockquote> || ⬤，支持指定 2–100 张，包含底图和图层 | — | — |
-| [富文本 OCR](#rich-text-ocr) || ⬤ | — | — |
+|  | 图生图 | ◉，最多输入 10 张参考图，输入图无需带透明通道 | ◉，仅支持输入 1 张带透明通道的 PNG 参考图 | ◉，仅支持输入 1 张带透明通道的 PNG 参考图 |
+| 设置最大输出图片数<blockquote>图层拆分</blockquote> || ◉，支持指定 2–100 张，包含底图和图层 | ◯ | ◯ |
+| [富文本 OCR](#rich-text-ocr) || ◉ | ◯ | ◯ |
 | 模型参数 | 分辨率<blockquote>图片生成</blockquote> | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |  |  | * 方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 | ^^ |  |  |  |  | \
@@ -813,55 +813,126 @@ for item in response.data:
 <span id="rich-text-ocr"></span>
 ## 提取文字图层的内容和样式（富文本 OCR）
 
-Seedream-5.5 支持在图层拆分时，为规整文字图层返回富文本 OCR 结果，包括文字内容、逐行位置和近似视觉样式。这些信息可与拆分后的图层结合，供设计工具或应用实现文字修改、本地化和模板复用。文字编辑与图层合成由工具或应用完成。
+Seedream 5.5 支持在图层拆分时，为规整文字图层提供文字内容、位置、文本行旋转角，以及相似字体、文字重建字号、附加字符间距等富文本 OCR 信息。这些信息可与拆分后的图层结合，供设计工具或应用实现文字修改、本地化和模板复用。
 
-![Seedream-5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具进行文字二次编辑](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview.svg)
+![Seedream 5.5 拆分原图，返回底图、独立图层和规整文字的 OCR 结果，供应用或设计工具编辑文字并重新合成图层](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-workflow-overview-v2.svg)
 
 ### 效果示例
 
-以下示例将一张海报拆分为独立图层，并获取文字图层的 OCR 结果。请求设置 `max_images: 15`，实际返回 13 张图片，包括 1 张底图和 12 个图层。其中，9 个文字图层返回了 OCR 结果。
+以下示例将一张包含倾斜文字的海报拆分为独立图层，并获取文字图层的 OCR 结果。调用示例设置 `max_images: 15`，实际返回 13 张图片，包括 1 张底图和 12 个图层。其中，9 个文字图层返回了 OCR 结果。
 
-> **说明：体验文字图层编辑**
->
-> 下载 [完整示例包（ZIP，约 6.7 MB）](https://arkdocs.tos-cn-beijing.volces.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261104-v3.zip)，体验文字编辑和图层还原。包内包含输入海报、底图、全部图层、OCR 数据及交互页面。
->
-> - **打开示例**：解压后，用浏览器打开 `seedream-55-ocr-preview.html`，保持解压后的目录结构不变。
-> - **查看与编辑**：选择文字图层，查看逐行文字、坐标和样式，修改文字、颜色和粗体，实时预览效果。
-> - **显示与隐藏**：勾选或取消勾选图层，查看其在海报中的叠加效果。
->
-> 编辑由浏览器完成，字体与字号为近似还原。刷新或关闭页面后，编辑结果不保留。
+以 `SO MUCH!` 文字图层（`z_index: 5`）为例，OCR 结果同时提供文字内容、文本行边界框（轴对齐）、文本行未旋转边界框、文本行旋转角，以及相似字体、文字重建字号和附加字符间距等信息。
 
 | 输入图 | 文字图层 | OCR 识别结果 |
 | --- | --- | --- |
-| ![待拆分和识别文字的海报](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png) | ![包含 Presented By 和姓名的文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-regular-text-layer-20261103.png) | **文字**：<ul><li>第一行：<code>Presented By :</code></li><li>第二行：<code>Anna Katrina Marchesi</code></li></ul>**位置（绝对像素坐标）**：<ul><li>第一行：<code>[1196, 629, 1358, 658]</code></li><li>第二行：<code>[1195, 651, 1427, 681]</code></li></ul>**相似字体**：两行均为 Helvetica Neue<br>**颜色**：<ul><li>第一行：<code>#193366</code></li><li>第二行：<code>#46597E</code></li></ul>**粗体**：<ul><li>第一行：<code>true</code></li><li>第二行：<code>false</code></li></ul> |
+| ![包含倾斜的 THANK YOU 和 SO MUCH! 文字的输入海报](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png) | ![SO MUCH! 文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) | **文字**：<code>SO MUCH!</code><br>**文本行边界框（轴对齐）**：<code>[138, 688, 783, 883]</code><br>**文本行未旋转边界框**：<code>[149, 719, 771, 826]</code><br>**文本行旋转角**：<code>-6.5°</code>（逆时针）<br>**相似字体**：Barlow<br>**文字重建字号**：<code>142.9 px</code><br>**附加字符间距**：<code>0 px</code><br>**文字颜色**：<code>#1B3B8F</code><br>**粗体 / 斜体**：<code>true / false</code> |
 
-**查看全部拆分结果**
+**文字图层响应示例**
 
+以下示例对应上方效果示例中的 `SO MUCH!` 文字图层（`z_index: 5`），展示该图层的完整 `data[]` 元素。
+
+```json
+{
+  "url": "<IMAGE_URL>",
+  "size": "1517x691",
+  "output_format": "png",
+  "z_index": 5,
+  "bounding_box": {
+    "absolute": [28, 580, 897, 976],
+    "normalized": [14, 504, 438, 848]
+  },
+  "name": "大号深蓝色粗体文字“SO MUCH!”",
+  "description": "大号深蓝色粗体文字“SO MUCH!”",
+  "text_recognition": {
+    "text": "SO MUCH!",
+    "lines": [
+      {
+        "bounding_box": {
+          "absolute": [138, 688, 783, 883],
+          "normalized": [67, 598, 382, 767]
+        },
+        "unrotated_bounding_box": {
+          "absolute": [149, 719, 771, 826],
+          "normalized": [73, 625, 376, 718]
+        },
+        "rotation_angle": -6.5,
+        "runs": [
+          {
+            "text": "SO MUCH!",
+            "style": {
+              "similar_font_family": "Barlow",
+              "font_size": 142.9,
+              "letter_spacing": 0,
+              "foreground_color": "#1B3B8F",
+              "bold": true,
+              "italic": false,
+              "underline": false,
+              "strikethrough": false,
+              "shadow": false,
+              "translucent": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "background": "transparent"
+}
+```
+
+**查看完整拆分结果**
+
+以下编号对应本次响应中的 `z_index`。
 **输出底图**
 
-![海报拆分后生成的底图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-base-20261103.png)
+![海报拆分后生成的底图](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-base-20261202.png)
 
 **返回 OCR 结果的图层**
 
-以下编号对应本次响应中的 `z_index`。
-
-| 图层 2：日期 | 图层 3：标题文字“THANK YOU” | 图层 5：标题文字“SO MUCH!” |
+| 图层 2：日期 | 图层 4：标题文字“THANK YOU” | 图层 5：标题文字“SO MUCH!” |
 | --- | --- | --- |
-| ![日期图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-date-layer-20261103.png) | ![返回 OCR 结果的 THANK YOU 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-thank-you-layer-20261103.png) | ![返回 OCR 结果的 SO MUCH 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-so-much-layer-20261103.png) |
+| ![日期图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-date-20261202.png) | ![返回 OCR 结果的 THANK YOU 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-thank-you-20261202.png) | ![返回 OCR 结果的 SO MUCH 标题文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-so-much-20261202.png) |
 
-| 图层 6：演示者 | 图层 8：获赠者 | 图层 9：邮箱 |
+| 图层 6：演示者 | 图层 7：获赠者 | 图层 9：邮箱 |
 | --- | --- | --- |
-| ![演示者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-regular-text-layer-20261103.png) | ![获赠者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-presented-to-layer-20261103.png) | ![邮箱文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-email-layer-20261103.png) |
+| ![演示者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-by-20261202.png) | ![获赠者文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-presented-to-20261202.png) | ![邮箱文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-email-20261202.png) |
 
 | 图层 10：社交媒体 | 图层 11：电话号码 | 图层 12：网站 |
 | --- | --- | --- |
-| ![社交媒体文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-social-media-layer-20261103.png) | ![电话号码文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-phone-number-layer-20261103.png) | ![网站文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-website-layer-20261103.png) |
+| ![社交媒体文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-social-media-20261202.png) | ![电话号码文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-phone-number-20261202.png) | ![网站文字图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-website-20261202.png) |
 
 **未返回 OCR 结果的图层**
 
-| 图层 1：品牌标识 | 图层 4：建筑主体 | 图层 7：箭头 |
+| 图层 1：品牌标识 | 图层 3：建筑主体 | 图层 8：箭头 |
 | --- | --- | --- |
-| ![品牌标识图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-brand-layer-20261103.png) | ![建筑主体图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-big-ben-layer-20261103.png) | ![箭头图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-arrow-layer-20261103.png) |
+| ![品牌标识图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-brand-20261202.png) | ![建筑主体图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-big-ben-20261202.png) | ![箭头图层](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/seedream-5-5-ocr-rotated-arrow-20261202.png) |
+
+<!--
+
+<collapse type="section" status="fold">
+
+**基础文字编辑示例**
+
+<Tip title="体验文字编辑与倾斜文字重建">
+
+以下示例包使用本节的海报和 OCR 数据，默认选中文字图层“SO MUCH!”，用于体验文字编辑、倾斜文字重建和图层合成。
+
+下载 [完整示例包（ZIP，约 8.6 MB）](https://arkdocs.tos-cn-beijing.volces.com/files/image-generation/seedream-5-5-ocr-interactive-example-20261202-v4.zip)。包内包含输入海报、底图、12 个非水印图层、OCR 数据、离线字体及交互页面。
+
+- **打开示例**：解压后，用浏览器打开 `seedream-55-ocr-preview.html`，保持解压后的目录结构不变。
+- **查看参数**：选择文字图层和文字行，查看 `bounding_box`、`unrotated_bounding_box`、`rotation_angle` 及 10 项样式，并切换文字框以对照几何信息。
+- **体验重建与编辑**：点击“应用 OCR 重建”，使用 `font_size`、`letter_spacing`、未旋转文字框和旋转角度绘制文字。修改文案、颜色、样式、字号、字间距、角度或未旋转文字框坐标，实时预览效果；点击“恢复 PNG”可对照模型输出。
+- **显示与隐藏**：勾选或取消勾选图层，查看其在海报中的叠加效果。
+
+模型未识别到某行的未旋转文字框、旋转角度或有效字号时，示例保留该图层的原始 PNG，不进行文字重建。
+
+编辑与合成由浏览器完成，字体和视觉效果可能与原图有差异。刷新或关闭页面后，编辑结果不保留；可通过“下载当前数据”保存编辑后的 JSON。
+
+</Tip>
+
+</collapse>
+
+-->
 
 ### 开启 OCR 识别
 
@@ -879,7 +950,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -d '{
     "model": "doubao-seedream-5-5-261028",
     "prompt": "将图片中的元素拆分成独立图层",
-    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png",
+    "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
     "layer_decomposition": true,
     "layer_decomposition_options": {
       "max_images": 15,
@@ -908,7 +979,7 @@ client = Ark(
 response = client.images.generate(
     model="doubao-seedream-5-5-261028",
     prompt="将图片中的元素拆分成独立图层",
-    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png",
+    image="https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
     layer_decomposition=True,
     layer_decomposition_options={
         "max_images": 15,
@@ -950,7 +1021,7 @@ public class ImageGenerationsExample {
         CreateImageGenerationRequest request = CreateImageGenerationRequest.builder()
                 .model("doubao-seedream-5-5-261028")
                 .prompt("将图片中的元素拆分成独立图层")
-                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png"))
+                .image(CreateImageGenerationRequestImage.ofString("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png"))
                 .layerDecomposition(true)
                 .layerDecompositionOptions(LayerDecompositionOptions.builder()
                         .maxImages(15)
@@ -1000,7 +1071,7 @@ func main() {
 	request := &model.CreateImageGenerationRequest{
 		Model:              "doubao-seedream-5-5-261028",
 		Prompt:             model.NewOptString("将图片中的元素拆分成独立图层"),
-		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png")),
+		Image:              model.NewOptCreateImageGenerationRequestImage(model.NewStringCreateImageGenerationRequestImage("https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png")),
 		LayerDecomposition: model.NewOptBool(true),
 		LayerDecompositionOptions: model.NewOptLayerDecompositionOptions(model.LayerDecompositionOptions{
 			MaxImages:       model.NewOptInt32(15),
@@ -1049,7 +1120,7 @@ response = client.images.generate(
     output_format="png",
     response_format="url",
     extra_body={
-        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-test2.png",
+        "image": "https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/ocr-xuanzhaun2.png",
         "layer_decomposition": True,
         "layer_decomposition_options": {
             "max_images": 15,
@@ -1068,98 +1139,91 @@ for item in response.data:
 
 ### OCR 识别结果说明
 
-模型通过 `data[].text_recognition` 返回当前文字图层的 OCR 结果，包括完整纯文本，以及按文字行和样式片段组织的位置、文字和样式信息。下表说明各字段的层级及含义。
+模型通过 `data[].text_recognition` 提供当前文字图层的 OCR 结果。一个文字图层包含一个或多个文本行（`lines[]`），每行可按样式划分为一个或多个文本片段（`runs[]`）。行对象不单独返回 `text` 字段，行文本由各 `runs[].text` 按顺序拼接得到。
 
-> 完整字段定义、坐标规则和返回结构请参见 [图片生成 API](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api)。
+图层的 `data[].bounding_box` 用于定位图层图片，文本行的 `data[].text_recognition.lines[].bounding_box` 用于定位文本行。可根据用途选择对应信息：
+
+| 用途 | 主要字段 | 使用说明 |
+| --- | --- | --- |
+| 读取完整文案 | `text_recognition.text` | 当前文字图层的完整纯文本，行间以 `\n` 分隔。 |
+| 定位、框定文字范围 | `lines[].bounding_box` | 文本行边界框（轴对齐），用于定位文字在底图中的覆盖范围。 |
+| 确定文字排版位置和方向 | `lines[].bounding_box`、`lines[].unrotated_bounding_box`、`lines[].rotation_angle` | 文字与底图水平轴平行时，以文本行边界框作为位置和尺寸参考；文字与底图水平轴存在旋转角度时，结合文本行未旋转边界框与文本行旋转角确定位置、尺寸和方向。 |
+| 设置文字内容与样式 | `runs[].text`、`runs[].style` | 按文本片段组织文字内容，并提供相似字体、文字重建字号、附加字符间距、文字颜色及粗体等样式信息。 |
+
+**查看字段层级与说明**
+
+完整字段定义、坐标规则和返回结构请参见 [图片生成](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api)。
 
 | 响应层级 | 字段名 | 含义 |
 | --- | --- | --- |
-| ![cengji.png](https://arkdocs.tos-cn-beijing.volces.com/images/image-generation/cengji.png) | `text_recognition` | 当前文字图层的富文本 OCR 结果。 |
+| ![富文本 OCR 字段层级：文本行包含文本行边界框（轴对齐）、文本行未旋转边界框、文本行旋转角和文本片段；片段样式包含相似字体、文字重建字号、附加字符间距、文字颜色及布尔样式字段](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-field-hierarchy-v1.svg) | `text_recognition` | 当前文字图层的富文本 OCR 结果。 |
 | ^^ | `text_recognition.text` | 当前图层的完整纯文本，按从上到下、从左到右的顺序排列，行间以 `\n` 分隔。 |
-| ^^ | `text_recognition.lines[]` | 按顺序排列的文字行列表，每个元素对应一行文字，包含位置和样式片段。 |
-| ^^ | `lines[].bounding_box` | 文字行在输出底图坐标系中的边界框信息，包含绝对坐标 `absolute` 和归一化坐标 `normalized`。用于将文字还原至底图或目标画布中的边界框区域。坐标换算方法参见 [还原与重组图层](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#layer_reconstruction)。 |
-| ^^ | `bounding_box.absolute` | 文字行边界框在输出底图坐标系中的绝对像素坐标，格式为 `[left, top, right, bottom]`。输出底图左上角为 `(0, 0)`，可用于还原文字行在底图中的位置。 |
-| ^^ | `bounding_box.normalized` | 文字行边界框按输出底图宽高换算至 `[0, 1000]` 区间的归一化整数坐标，格式为 `[left, top, right, bottom]`，可用于换算文字行在目标画布中的位置。 |
-| ^^ | `lines[].runs[]` | 当前文字行的样式片段列表，每个片段内的样式一致。整行样式一致时仅包含一个片段；字体、颜色、粗体等样式变化时，包含多个片段。 |
-| ^^ | `runs[].text` | 当前片段的文字内容，不包含换行符，可用于定位和替换文案。 |
-| ^^ | `runs[].style` | 当前文字片段的近似视觉样式，包含以下 8 个字段。样式由模型自动识别，可能与原文字图层中的精确属性有偏差。 |
+| ^^ | `text_recognition.lines[]` | 按顺序排列的文本行列表，每个元素对应一个文本行，包含位置和按样式划分的文本片段。 |
+| ^^ | `lines[].bounding_box` | 文本行边界框（轴对齐），用于定位文本行在底图中的覆盖范围。包含绝对坐标 `absolute` 和归一化坐标 `normalized`。 |
+| ^^ | `lines[].bounding_box.absolute` | 文本行边界框（轴对齐）在返回底图坐标系中的绝对像素坐标，格式为 `[left, top, right, bottom]`。返回底图左上角为 `(0, 0)`。 |
+| ^^ | `lines[].bounding_box.normalized` | 文本行边界框（轴对齐）按返回底图宽高换算至 `[0, 1000]` 区间的归一化整数坐标，格式为 `[left, top, right, bottom]`。 |
+| ^^ | `lines[].unrotated_bounding_box` | 文本行未旋转边界框，坐标结构与 `lines[].bounding_box` 相同，作为文字重建时的位置、尺寸和旋转中心参考。 |
+| ^^ | `lines[].rotation_angle` | 文本行旋转角。顺时针为正，逆时针为负。 |
+| ^^ | `lines[].runs[]` | 当前文本行中按样式划分的文本片段列表，每个文本片段内的样式一致。整行样式一致时仅包含一个文本片段；字体、颜色、粗体等样式变化时，包含多个文本片段。 |
+| ^^ | `runs[].text` | 当前文本片段的内容，不包含换行符。 |
+| ^^ | `runs[].style` | 当前文本片段的近似视觉样式和文字重建参数，包含以下 10 个字段。相关信息由模型自动识别，可能与原文字图层中的精确属性有偏差。 |
 | ^^ | `style.similar_font_family` | 模型根据文字外观匹配出的最相似字体名称，不保证与原字体完全一致。无法识别或置信度不足时返回 `unknown`。 |
-| ^^ | `style.foreground_color` | 当前文字片段的颜色，使用大写十六进制 `#RRGGBB` 格式，不包含 Alpha（透明度）通道。 |
-| ^^ | `style.bold` | 是否识别到当前文字片段使用粗体样式。 |
-| ^^ | `style.italic` | 是否识别到当前文字片段使用斜体样式。仅字形本身向右倾斜时返回 `true`；图层整体旋转或透视倾斜不视为斜体。 |
-| ^^ | `style.underline` | 是否识别到当前文字片段带有文字下划线。独立的分割线、表格线或装饰横线不视为下划线。 |
-| ^^ | `style.strikethrough` | 是否识别到当前文字片段带有删除线。 |
-| ^^ | `style.shadow` | 是否识别到当前文字片段带有明显的外投影、阴影或发光偏移。文字边缘的常规抗锯齿过渡不视为阴影。 |
+| ^^ | `style.font_size` | 当前文本片段的文字重建字号，单位为返回底图像素（px）。模型无法估算字号时，不返回该字段。 |
+| ^^ | `style.letter_spacing` | 当前文本片段的附加字符间距，单位为返回底图像素（px）。`0` 表示不增加额外间距。模型无法估算附加字符间距时，不返回该字段。 |
+| ^^ | `style.foreground_color` | 当前文本片段的颜色，使用大写十六进制 `#RRGGBB` 格式，不包含 Alpha（透明度）通道。 |
+| ^^ | `style.bold` | 是否识别到当前文本片段使用粗体样式。 |
+| ^^ | `style.italic` | 是否识别到当前文本片段使用斜体样式。仅字形本身向右倾斜时返回 `true`；图层整体旋转或透视倾斜不视为斜体。 |
+| ^^ | `style.underline` | 是否识别到当前文本片段带有文字下划线。独立的分割线、表格线或装饰横线不视为下划线。 |
+| ^^ | `style.strikethrough` | 是否识别到当前文本片段带有删除线。 |
+| ^^ | `style.shadow` | 是否识别到当前文本片段带有明显的外投影、阴影或发光偏移。文字边缘的常规抗锯齿过渡不视为阴影。 |
 | ^^ | `style.translucent` | 是否识别到文字墨迹本身明显半透明，并能透出下方背景纹理或底色。实心的浅灰色、浅蓝色等浅色文字不视为半透明。 |
 
-**文字图层响应示例**
+<span id="ocr-text-positioning"></span>
+### 使用 OCR 结果重建文字图层
 
-以下示例对应上方“效果示例”中包含 `Presented By :` 和 `Anna Katrina Marchesi` 的文字图层（`z_index: 6`）。示例展示该图层 `data[]` 项的部分字段，其中 `text_recognition` 为完整的 OCR 结果，可与表中的字段层级对应查看。
+文字重建是指应用或设计工具依据 OCR 信息，将文字图层中的文字重新排版为可编辑文本。文本行的几何信息与片段样式共同决定文字的位置、方向和外观，应用可据此呈现与原图近似的文字效果。
 
-```json
-{
-  "size": "1166x899",
-  "z_index": 6,
-  "bounding_box": {
-    "absolute": [1142, 528, 1474, 784],
-    "normalized": [643, 529, 830, 786]
-  },
-  "text_recognition": {
-    "text": "Presented By : \nAnna Katrina Marchesi",
-    "lines": [
-      {
-        "bounding_box": {
-          "absolute": [1196, 629, 1358, 658],
-          "normalized": [673, 630, 765, 659]
-        },
-        "runs": [
-          {
-            "text": "Presented By : ",
-            "style": {
-              "similar_font_family": "Helvetica Neue",
-              "foreground_color": "#193366",
-              "bold": true,
-              "italic": false,
-              "underline": false,
-              "strikethrough": false,
-              "shadow": false,
-              "translucent": false
-            }
-          }
-        ]
-      },
-      {
-        "bounding_box": {
-          "absolute": [1195, 651, 1427, 681],
-          "normalized": [673, 652, 803, 682]
-        },
-        "runs": [
-          {
-            "text": "Anna Katrina Marchesi",
-            "style": {
-              "similar_font_family": "Helvetica Neue",
-              "foreground_color": "#46597E",
-              "bold": false,
-              "italic": false,
-              "underline": false,
-              "strikethrough": false,
-              "shadow": false,
-              "translucent": false
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "background": "transparent"
-}
-```
+> **注意**
+>
+> 各文本行的绝对坐标、边界框尺寸、文字重建字号和附加字符间距以返回底图为统一尺度，与单个图层的尺寸无关。
+
+**重建文字图层的位置与方向**
+
+在应用或设计工具中，可根据文字图层中的文字相对于返回底图水平轴的方向，使用相应的几何信息重建文字：
+
+- **文字与底图水平轴平行时**：直接以 `bounding_box` 作为文本行的位置和尺寸参考。
+- **文字与底图水平轴存在旋转角度时**：应结合 `unrotated_bounding_box` 和 `rotation_angle`，以未旋转边界框作为位置和尺寸参考，绕该框的中心按旋转角旋转整行文字。
+
+下图以与底图水平轴存在旋转角度的 `SO MUCH!` 的实际 OCR 结果为例，展示三个几何信息参数的区别及使用方式：
+
+![SO MUCH! 的三栏几何示意：左栏虚线框为 bounding_box，框定文字覆盖范围，倾斜实线框为文本行未旋转边界框旋转后的位置，非 bounding_box；unrotated_bounding_box 提供未旋转的位置和尺寸参考；rotation_angle 为 -6.5°，表示绕文本行未旋转边界框的中心逆时针旋转整行文字；图中的坐标为绝对坐标值](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/image-generation/seedream-5-5-ocr-so-much-geometry-v2.svg)
+
+- **左图**：虚线框 `[138, 688, 783, 883]` 是 `bounding_box` 标示的文字覆盖范围；倾斜实线框是文本行未旋转边界框旋转后的位置，两者表示的范围不同。
+- **中图**：实线框 `[149, 719, 771, 826]` 是 `unrotated_bounding_box` 标示的文本行未旋转时的边界范围，可作为重建文本行的位置与尺寸参考。
+- **右图**：以 中图 的文本行未旋转边界框 `[149, 719, 771, 826]` 的中心 `(460, 772.5)` 为旋转中心，按 `rotation_angle: -6.5` 将整行文字逆时针旋转，可将文本行近似还原至原始的旋转方向。
+
+  > 旋转中心为文本行未旋转边界框的中心，计算方式为 `((left + right) / 2, (top + bottom) / 2)`
+
+> **注意**
+>
+> - **在原始输入图或等比缩放后的底图上重建文字时**，绝对坐标和边界框尺寸应按目标图像相对于返回底图的尺寸比例换算，旋转角保持不变。
+> - **当模型无法识别有效的文本排版几何信息时**，不返回 `unrotated_bounding_box` 和 `rotation_angle`。
+
+**重建文字图层的样式**
+
+重建文字图层的样式时，应用或设计工具可将各 `runs[].text` 按顺序拼接为行文本，并依据各文本片段的 `runs[].style` 信息设置相似字体、文字重建字号、附加字符间距、文字颜色，以及粗体、斜体、下划线、删除线、阴影和半透明等样式。
+
+> **说明**
+>
+> - 目标图像等比缩放时，文字重建字号和附加字符间距应与绝对坐标、边界框尺寸按相同倍率缩放，相似字体名称、文字颜色及粗体、斜体等样式保持不变。
+>
+> - 例如，缩放至原尺寸的 50% 时，本例文字重建字号调整为 `71.45 px`，附加字符间距仍为 `0 px`。
 
 ### 使用限制
 
-- **识别范围**：仅规整文字图层返回 OCR 结果,支持字体范围详见 [Seedream-5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。底图、非文字图层，以及艺术字、手写体等非规整文字图层不返回 `text_recognition`。
+- **识别范围**：仅规整文字图层返回 OCR 结果。支持字体范围详见 [Seedream-5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。底图、非文字图层，以及艺术字、手写体等非规整文字图层不返回 `text_recognition`。
 - **字体识别**：模型通过 `similar_font_family` 返回相似字体，不保证与原字体完全一致。无法识别或置信度不足时返回 `unknown`。
-- **样式识别**：样式信息为近似识别结果，可能与原文字图层中的精确属性有偏差。布尔字段为 `false` 表示模型未识别到对应样式。
+- **排版和样式识别**：文字重建字号、附加字符间距和样式信息均为近似识别结果，可能与原文字图层中的精确属性有偏差。布尔字段为 `false` 表示模型未识别到对应样式。
 
 <span id="output-specifications"></span>
 ## 自定义图片输出规格

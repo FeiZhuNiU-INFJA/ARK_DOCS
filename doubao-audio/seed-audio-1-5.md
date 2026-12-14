@@ -4,7 +4,7 @@
 > 原文：[https://docs.volcengine.com/docs/zh/ark/seed-audio-1-5.md](https://docs.volcengine.com/docs/zh/ark/seed-audio-1-5.md)
 > 本地快照由 `scripts/sync_seed_docs.py` 生成；正文保留官方原文，仅修正网页相对链接。
 
-Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成模型。可基于自然语言 Prompt、参考音频、参考视频或图片输入，端到端生成包含角色对白、情绪表达、环境音、音效与配乐的完整音频内容；支持文生音频、参考音频生音频、参考视频生音频、参考音视频生音频能力，并支持独立的分轨生成和视频翻配能力；覆盖广播剧、有声书、播客、品牌音频、影视短剧、漫剧等多类创作场景。本文介绍 Seed\-Audio\-1.5 的模型能力与使用方法，帮助您快速实现 [音频生成 API](https://ark.volcengine.com/region:cn-beijing/docs/generate-audio-api) 调用。
+Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成模型。可基于自然语言 Prompt、参考音频、参考视频或图片输入，端到端生成包含角色对白、情绪表达、环境音、音效与配乐的完整音频内容；支持文生音频、参考音频生音频、参考视频生音频、参考音视频生音频能力，并支持独立的分轨生成和视频翻配能力；覆盖广播剧、有声书、播客、品牌音频、影视短剧、漫剧等多类创作场景。本文介绍 Seed\-Audio\-1.5 的模型能力与使用方法，帮助您快速实现 [音频生成](https://ark.volcengine.com/region:cn-beijing/docs/generate-audio-api) 调用。
 
 > **说明**
 
@@ -167,10 +167,10 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 |模型名称 | |Seed\-Audio\-1.5 |
 |---|---|---|
 |Model ID | |doubao\-seed\-audio\-1\-5\-261128 |
-|**任务类型** |[文生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#text-to-audio) |⬤ |
+|**任务类型** |[文生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#text-to-audio) |◉ |
 ||[多模态参考生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#omni-reference-to-audio) |\* 音频参考（**TA2A**）：文本 + 音频<br><br>\* 图片参考（**TI2A**）：文本 + 图片<br><br>\* 视频参考（**TV2A**）：文本 + 视频<br><br>\* 音视频参考（**TAV2A**）：文本 + 音频 + 视频 |
-||[音频分轨](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#separate-audio) |⬤ |
-||[视频翻配](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#dubbing-video) |⬤ |
+||[音频分轨](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#separate-audio) |◉ |
+||[视频翻配](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#dubbing-video) |◉ |
 |**语种与音色** |生成场景语种 |21 种（覆盖中 / 英 / 日 / 韩 / 泰 / 阿等主流海外市场） |
 ||视频翻配语种 |30 种（源语言：中 / 英） |
 ||方言口音 |支持英音 / 美音 / 印度英语等主流海外口音；不支持纯方言 |
@@ -181,7 +181,7 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 |**输出规格** |输出音频时长 |单次 ≤ 6 min<br><br>（音频分轨：单条音轨 ≤ 6 min，多条音轨累计 ≤ 36 min） |
 ||[输出音频格式](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#output-config) |wav / mp3 / pcm / ogg_opus |
 ||[字幕产物](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#subtitles) |srt / jsonl |
-||[水印](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#watermark) |⬤ |
+||[水印](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#watermark) |◉ |
 |**参考素材数量上限** | |图片 ≤ 1 张，视频 ≤ 1 段，音频 ≤ 6 段 |
 
 # 任务类型速查
@@ -203,13 +203,11 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
 ## 文生音频
 
+通过提示词描述目标内容，生成一段包含人声、背景音乐、音效与环境声的完整音频。适合旁白、广告、广播剧等从零创作场景。也可以单独生成纯音乐或环境音效。
+
 > **注意**
 
-* > 暂不支持生成纯音乐，必须在提示词中指定具体台词，否则请求会报错。
-
-* > 模型仅按提示词中指定的台词生成人声，不会自动补写或增加台词。
-
-通过提示词描述目标内容，生成一段包含人声、背景音乐、音效与环境声的完整音频。适合旁白、广告、广播剧等从零创作场景。
+> 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
 * 提示词支持多语种，完整清单详见 [多语种支持](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#language-support)。
 
@@ -252,9 +250,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 > **注意**
 
-* > 暂不支持生成纯音乐，必须在提示词中指定具体台词，否则请求会报错。
-
-* > 模型仅按提示词中指定的台词生成人声，不会自动补写或增加台词。
+> 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
 在提示词之外追加图片 / 视频 / 音频作为参考素材，让生成音频继承素材的音色、画面或节奏。适合复用现有素材、保持风格一致的创作场景。按素材组合分为以下 4 种子任务：
 
@@ -764,9 +760,7 @@ Seed\-Audio\-1.5 覆盖多语种的生成与翻配。**生成场景**（文生�
 
 > **注意**
 
-* > 暂不支持生成纯音乐，必须在提示词中指定具体台词，否则请求会报错。
-
-* > 模型仅按提示词中指定的台词生成人声，不会自动补写或增加台词。
+> 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
 **音频要求**
 

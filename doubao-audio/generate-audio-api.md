@@ -137,7 +137,9 @@
 
 * **speaker ID**：平台预置的精品音色，详情参考 [豆包语音合成模型 2.0 音色列表](https://docs.volcengine.com/docs/DoubaoVoice/Tonelist-1?lang=zh)。需遵循格式 `speaker://<SPEAKER_ID>`，如 `speaker://zh_female_tianmeitaozi_uranus_bigtts`。
 
-* **file ID**：通过 Files API 注册的自有音色，注册方式请参考 [Seed-Audio-1.5 教程](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5)。需遵循格式 `file://<FILE_ID>`，如 `file://file-v-20260825114827-6zgrb`。
+* **file ID**：通过 Files API 注册的自有音色。需遵循格式 `file://<FILE_ID>`，如 `file://file-v-20260825114827-6zgrb`。
+
+   注册方式请参考 [Seed-Audio-1.5 教程](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5)。
 
 > **传入单个音频要求**
 
@@ -253,9 +255,9 @@
 
 * **HTTP(S) URL**：公网可直接访问的文件 URL。
 
-* **TOS URI**：对象存储 TOS 专属的资源定位标识。格式为 `tos://<bucket>/<prefix>/<file_name>`。文件需提前存储到同账号、同 project 下完成授权的 TOS Bucket 内，授权操作具体参考
+* **TOS URI**：对象存储 TOS 专属的资源定位标识。格式为 `tos://<bucket>/<prefix>/<file_name>`。文件需提前存储到同账号、同 project 下完成授权的 TOS Bucket 内。
 
-   [TOS 授权说明](https://ark.volcengine.com/region:cn-beijing/docs/file-api#tos-authorization)。
+   授权操作具体参考 [TOS 授权说明](https://ark.volcengine.com/region:cn-beijing/docs/file-api#tos-authorization)。
 
 > **传入单个视频要求**
 
@@ -401,9 +403,9 @@
 
 * **HTTP(S) URL**：公网可直接访问的文件 URL。
 
-* **TOS URI**：对象存储 TOS 专属的资源定位标识。格式为 `tos://<bucket>/<prefix>/<file_name>`。文件需提前存储到同账号、同 project 下完成授权的 TOS Bucket 内，授权操作具体参考
+* **TOS URI**：对象存储 TOS 专属的资源定位标识。格式为 `tos://<bucket>/<prefix>/<file_name>`。文件需提前存储到同账号、同 project 下完成授权的 TOS Bucket 内。
 
-   [TOS 授权说明](https://ark.volcengine.com/region:cn-beijing/docs/file-api#tos-authorization)。
+   授权操作具体参考 [TOS 授权说明](https://ark.volcengine.com/region:cn-beijing/docs/file-api#tos-authorization)。
 
 **dialogue_enhancement** `string` `默认值 off`  |  人声增强
 

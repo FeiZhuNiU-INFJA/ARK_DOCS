@@ -231,28 +231,28 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 |模型名称 | |[Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5&projectName=default) |[Seedance-2.5-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash&projectName=default) |[Seedance-2.0](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0&projectName=default) |[Seedance-2.0-fast](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-fast&projectName=default) |[Seedance-2.0-mini](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-0-mini&projectName=default) |
 |---|---|---|---|---|---|---|
 |Model ID | |doubao-seedance-2-5-260628 |doubao-seedance-2-5-flash-261115 |doubao-seedance-2-0-260128 |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 |
-|[文生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#4e74bcee) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[首帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#979b2d28) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[首尾帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#0d55ca07) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[全模态参考](#2.5_50_reference) |图片参考 |⬤ |⬤ |⬤ |⬤ |⬤ |
+|[文生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#4e74bcee) | |◉ |◉ |◉ |◉ |◉ |
+|[首帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#979b2d28) | |◉ |◉ |◉ |◉ |◉ |
+|[首尾帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#0d55ca07) | |◉ |◉ |◉ |◉ |◉ |
+|[全模态参考](#2.5_50_reference) |图片参考 |◉ |◉ |◉ |◉ |◉ |
 |^^| | | | | | | \
-| |视频参考 |⬤ |⬤ |⬤ |⬤ |⬤ |
+| |视频参考 |◉ |◉ |◉ |◉ |◉ |
 |^^| | | | | | | \
-| |音频参考 |⬤ |⬤ |◯（需搭配图片/视频） |◯（需搭配图片/视频） |◯（需搭配图片/视频） |
+| |音频参考 |◉ |◉ |◐（需搭配图片/视频） |◐（需搭配图片/视频） |◐（需搭配图片/视频） |
 |^^| | | | | | | \
-| |组合参考 |⬤ |⬤ |⬤ |⬤ |⬤ | \
+| |组合参考 |◉ |◉ |◉ |◉ |◉ | \
 | | | | | | | | \
 | |* 图片 + 音频 | | | | | | \
 | |* 图片 + 视频 | | | | | | \
 | |* 视频 + 音频 | | | | | | \
 | |* 图片 + 视频 + 音频 | | | | | |
-|[编辑视频](#2.5_edit) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[延长视频](#2.5_extend) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[生成有声视频](#2.5_multi_language) | |⬤ |⬤ |⬤ |⬤ |⬤ |
+|[编辑视频](#2.5_edit) | |◉ |◉ |◉ |◉ |◉ |
+|[延长视频](#2.5_extend) | |◉ |◉ |◉ |◉ |◉ |
+|[生成有声视频](#2.5_multi_language) | |◉ |◉ |◉ |◉ |◉ |
 |参考素材数量上限 | |50（30张图+10个视频+10个音频） |20（10张图+5个视频+5个音频） |15（9张图+3个视频+3个音频） |15（9张图+3个视频+3个音频） |15（9张图+3个视频+3个音频） |
-|[联网搜索工具](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0#c40ed3ef) | |⬤ |⬤ |⬤ |⬤ |⬤ |
-|[样片模式](#2.5_draft_mode) | |⬤ |— |— |— |— |
-|[返回尾帧](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#141cf7fa) | |⬤ |⬤ |⬤ |⬤ |⬤ |
+|[联网搜索工具](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0#c40ed3ef) | |◉ |◉ |◉ |◉ |◉ |
+|[样片模式](#2.5_draft_mode) | |◉ |◯ |◯ |◯ |◯ |
+|[返回尾帧](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#141cf7fa) | |◉ |◉ |◉ |◉ |◉ |
 |[输出视频规格](#2.5_video_output_specs) |[输出分辨率](#2.5_resolution) |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） | \
 | | |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） | \
 | | |* 1080p（10bit 位深） | |* 1080p（8bit 位深） | | | \
@@ -261,7 +261,7 @@ Seedance-2.5 系列模型存在以下两种参数校验与报错机制。
 | | | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive |
 |^^ |[输出时长](#2.5_duration) |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |
 |^^ |[输出视频格式](#2.5_output_format) |mp4, mov |mp4, mov |mp4 |mp4 |mp4 |
-|离线推理 | |— |— |— |— |— |
+|离线推理 | |◯ |◯ |◯ |◯ |◯ |
 
 <span id="2.5_featured_capabilities"></span>
 # 特色能力
@@ -3540,10 +3540,10 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 >
 > | 播放器 | macOS | Windows |
 > | --- | --- | --- |
-> | IINA | ⬤ | — |
-> | VLC | ⬤ | ⬤ |
-> | mpv | ⬤ | ⬤ |
-> | ffplay | ⬤ | ⬤ |
+> | IINA | ◉ | — |
+> | VLC | ◉ | ◉ |
+> | mpv | ◉ | ◉ |
+> | ffplay | ◉ | ◉ |
 
 <span id="2.5_watermark"></span>
 

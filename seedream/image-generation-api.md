@@ -839,7 +839,9 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 `data.text_recognition`
 
-当前规整文字图层的富文本 OCR 结果，包含完整文本、逐行位置和各文字片段的视觉样式。
+当前规整文字图层的富文本 OCR 结果，包含完整文本、文本行的几何信息，以及各文本片段的内容和样式。
+
+可用于读取文字内容，根据这些信息在应用或设计工具中对文字进行重新排版或二次编辑。相关说明见 [使用 OCR 结果重建文字图层](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#ocr-text-positioning)。
 
 > **返回条件**
 
@@ -863,71 +865,147 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 当前文字图层的完整纯文本。按从上到下、从左到右的顺序排列，行间以换行符 `\n` 分隔。
 
-**lines** `object[]`  |  文字行
+**lines** `object[]`  |  文本行
 
 `data.text_recognition.lines`
 
-按顺序排列的文字行数组。
+按从上到下、从左到右的视觉顺序排列的文本行数组，每个元素对应一个文本行。
 
 > **说明**
 
-* > 若当前文字图层包含多行文字，`lines[]` 中会包含多个元素，每个元素对应一行文字。
+* > `bounding_box` 描述该行在底图中的覆盖范围。
 
-* > 每个元素包含该行在底图中的位置（`bounding_box`）和样式片段列表（`runs[]`）。
+* > `unrotated_bounding_box` 和 `rotation_angle` 描述该行的排版位置、尺寸和旋转角。
 
-**bounding_box** `object`  |  文字行边界框
+* > `runs[]` 提供该行内按样式划分的文本片段。行对象不单独返回 `text` 字段，行文本由各 `runs[].text` 按顺序拼接得到。
+
+> **文本行的坐标与尺寸换算**
+
+* > 坐标格式及换算规则与 `data.bounding_box` 的对应字段一致。
+
+* > 边界框的绝对坐标（`absolute`）、字号（`font_size`）和附加字符间距（`letter_spacing`）统一以返回底图尺寸为基准，与单个图层输出图的像素尺寸无关。
+
+* > 在重新排版文字时，应按目标图像相对于返回底图的尺寸比例，同比缩放边界框的绝对坐标和尺寸、字号及附加字符间距。目标图像可以是等比缩放后的返回底图，也可以是原始输入图。
+
+**bounding_box** `object`  |  文本行边界框（轴对齐）
 
 `data.text_recognition.lines.bounding_box`
 
-当前文字行在输出底图坐标系中的边界框信息，包含绝对坐标和归一化坐标。坐标格式及换算规则与 `data.bounding_box` 的对应字段一致。
+当前文本行在返回底图中的轴对齐边界框，用于定位文本行的覆盖范围。
+
+边界框各边与底图坐标轴平行；文本行倾斜时，边界框覆盖旋转后的文字。
 
 **absolute** `array`  |  绝对坐标
 
 `data.text_recognition.lines.bounding_box.absolute`
 
-文字行边界框在输出底图坐标系中的绝对像素坐标（单位：像素），输出底图左上角坐标为 `(0, 0)`。格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
+文本行边界框（轴对齐）在返回底图坐标系中的绝对像素坐标，单位为像素（px）。返回底图左上角坐标为 `(0, 0)`。
 
-* `left`：文字行左边界到输出底图左边界的水平距离。
+格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
 
-* `top`：文字行上边界到输出底图上边界的垂直距离。
+* `left`：边界框左边界到返回底图左边界的水平距离。
 
-* `right`：文字行右边界到输出底图左边界的水平距离。
+* `top`：边界框上边界到返回底图上边界的垂直距离。
 
-* `bottom`：文字行下边界到输出底图上边界的垂直距离。
+* `right`：边界框右边界到返回底图左边界的水平距离。
+
+* `bottom`：边界框下边界到返回底图上边界的垂直距离。
 
 **normalized** `array`  |  归一化坐标
 
 `data.text_recognition.lines.bounding_box.normalized`
 
-文字行边界框在输出底图坐标系中的归一化坐标，由绝对坐标按输出底图宽高换算至 `[0, 1000]` 的离散整数区间得到。格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
+文本行边界框（轴对齐）的千分位量化坐标，由绝对坐标按返回底图宽高换算至 `[0, 1000]` 的离散整数区间得到。
 
-* `left`、`right`：文字行左右边界在底图宽度方向上的相对位置。`0` 表示底图最左侧，`1000` 表示底图最右侧。
+格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
 
-* `top`、`bottom`：文字行上下边界在底图高度方向上的相对位置。`0` 表示底图最上方，`1000` 表示底图最下方。
+* `left`、`right`：文本行左右边界在底图宽度方向上的相对位置。`0` 表示底图最左侧，`1000` 表示底图最右侧。
 
-**runs** `object[]`  |  样式片段
+* `top`、`bottom`：文本行上下边界在底图高度方向上的相对位置。`0` 表示底图最上方，`1000` 表示底图最下方。
 
-`data.text_recognition.lines.runs`
+**unrotated_bounding_boxnew** `object`  |  文本行未旋转边界框
 
-当前文字行的样式片段数组。
+`data.text_recognition.lines.unrotated_bounding_box`
+
+当前文本行在未旋转状态下的边界框，用于确定排版位置、尺寸和旋转中心。
+
+> **使用说明**
+
+* > 重新排版文字时，如需近似还原文本行的旋转方向，可将 `unrotated_bounding_box` 的中心作为旋转中心，并按 `rotation_angle` 旋转文本行。
+
+* > 旋转中心由 `unrotated_bounding_box.absolute` 计算：`[(left + right) / 2, (top + bottom) / 2]`。
+
+* > 当模型无法识别有效的文本排版几何信息时，不返回 `unrotated_bounding_box` 和 `rotation_angle`。
+
+**absolute** `array`  |  绝对坐标
+
+`data.text_recognition.lines.unrotated_bounding_box.absolute`
+
+文本行未旋转边界框在返回底图坐标系中的绝对像素坐标，单位为像素（px）。返回底图左上角坐标为 `(0, 0)`。
+
+格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
+
+* `left`：未旋转边界框左边界到返回底图左边界的水平距离。
+
+* `top`：未旋转边界框上边界到返回底图上边界的垂直距离。
+
+* `right`：未旋转边界框右边界到返回底图左边界的水平距离。
+
+* `bottom`：未旋转边界框下边界到返回底图上边界的垂直距离。
+
+**normalized** `array`  |  归一化坐标
+
+`data.text_recognition.lines.unrotated_bounding_box.normalized`
+
+文本行未旋转边界框的千分位量化坐标，由绝对坐标按返回底图宽高换算至 `[0, 1000]` 的离散整数区间得到。
+
+格式为由 4 个整数构成的数组：`[left, top, right, bottom]`。
+
+* `left`、`right`：未旋转边界框左右边界在底图宽度方向上的相对位置。`0` 表示底图最左侧，`1000` 表示底图最右侧。
+
+* `top`、`bottom`：未旋转边界框上下边界在底图高度方向上的相对位置。`0` 表示底图最上方，`1000` 表示底图最下方。
+
+**rotation_anglenew** `number`  |  文本行旋转角
+
+`data.text_recognition.lines.rotation_angle`
+
+当前文本行相对于返回底图水平轴的估计旋转角，单位为度（°）。
+
+**取值范围**：`[-90, 90]`，顺时针为正，逆时针为负，`0` 表示文本行方向与返回底图的水平轴平行。最多保留 1 位小数。
 
 > **说明**
 
-* > 整行文字样式一致时，`runs[]` 仅包含一个元素。
+* > 该参数描述整行文字的旋转角度，不表示斜体字形的倾斜，也不用于判断文字正向或倒置。
 
-* > 同一行文字的字体、颜色、粗体等样式发生变化时，`runs[]` 中会包含多个元素。
+* > 模型无法识别有效的文本排版几何信息时，不返回该字段与 `unrotated_bounding_box`。
+
+**runs** `object[]`  |  文本片段
+
+`data.text_recognition.lines.runs`
+
+当前文本行中按样式划分的文本片段数组，按文本顺序排列。
+
+> **说明**
+
+* > 整个文本行的样式一致时，`runs[]` 仅包含一个元素。
+
+* > 同一文本行的字体、颜色、粗体等样式发生变化时，`runs[]` 中会包含多个元素。
 
 **text** `string`  |  片段文本
 
 `data.text_recognition.lines.runs.text`
 
-当前元素对应的文字片段，不包含换行符。
+当前文本片段的内容，不包含换行符。
 
 **style** `object`  |  视觉样式
 
 `data.text_recognition.lines.runs.style`
 
-当前文字片段的近似视觉样式，包括相似字体、文字颜色、粗体、斜体、下划线、删除线、阴影和半透明。
+当前文本片段的近似视觉样式和排版参数。
+
+* 字体与排版：相似字体、文字重建字号和附加字符间距。
+
+* 视觉样式：文字颜色、粗体、斜体、下划线、删除线、阴影和半透明。
 
 > **说明**
 
@@ -947,17 +1025,51 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 * > 支持识别的字体范围，详见 [Seedream\-5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。
 
+**font_sizenew** `number`  |  文字重建字号
+
+`data.text_recognition.lines.runs.style.font_size`
+
+当前文本片段的估算字号，单位为像素（px），以返回底图尺寸为基准。
+
+取值大于 `0`，最多保留 1 位小数。
+
+> **说明**
+
+* > 该字号由模型根据匹配出的相似字体（`similar_font_family`）和文本行的尺寸估算，应与该字体配合使用。
+
+* > 该值不代表文字实际显示的高度，也不保证与原始设计使用的字号一致。
+
+* > 模型无法估算文字重建字号时，不返回 `font_size` 字段。
+
+**letter_spacingnew** `number`  |  附加字符间距
+
+`data.text_recognition.lines.runs.style.letter_spacing`
+
+当前文本片段中以字体自身的正常字符间距为基础，相邻字符之间额外增加的间距。单位为像素（px），以返回底图尺寸为基准。
+
+取值大于或等于 `0`，最多保留 1 位小数。
+
+> **说明**
+
+* > `0`：不增加额外间距，保留字体自身的正常字符间距，不表示字符之间的间距为零。
+
+* > **正值**：在字体正常字符间距的基础上增加间距。例如，`2` 表示额外增加 `2 px`，不表示字符之间的总间距为 `2 px`。
+
+* > **不返回负值**，若模型估算出需要缩小字体正常字符间距，则该字段返回 `0`。
+
+* > 模型无法估算附加字符间距时，不返回 `letter_spacing` 字段。
+
 **foreground_color** `string`  |  文字颜色
 
 `data.text_recognition.lines.runs.style.foreground_color`
 
-当前文字片段的颜色，使用大写十六进制 `#RRGGBB` 格式，不包含 Alpha（透明度）通道。
+当前文本片段的颜色，使用大写十六进制 `#RRGGBB` 格式，不包含 Alpha（透明度）通道。
 
 **bold** `boolean`  |  粗体
 
 `data.text_recognition.lines.runs.style.bold`
 
-模型是否识别到当前文字片段使用粗体样式。
+模型是否识别到当前文本片段使用粗体样式。
 
 * `true`：模型识别到粗体样式。
 
@@ -967,7 +1079,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 `data.text_recognition.lines.runs.style.italic`
 
-模型是否识别到当前文字片段使用斜体样式。仅字形本身向右倾斜时返回 `true`；文字所在图层整体旋转或因透视产生倾斜，不视为斜体。
+模型是否识别到当前文本片段使用斜体样式。仅字形本身向右倾斜时返回 `true`；文字所在图层整体旋转或因透视产生倾斜，不视为斜体。
 
 * `true`：模型识别到斜体样式。
 
@@ -977,7 +1089,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 `data.text_recognition.lines.runs.style.underline`
 
-模型是否识别到当前文字片段带有文字下划线。独立的分割线、表格线或装饰横线不视为文字下划线。
+模型是否识别到当前文本片段带有文字下划线。独立的分割线、表格线或装饰横线不视为文字下划线。
 
 * `true`：模型识别到下划线样式。
 
@@ -987,7 +1099,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 `data.text_recognition.lines.runs.style.strikethrough`
 
-模型是否识别到当前文字片段带有删除线。
+模型是否识别到当前文本片段带有删除线。
 
 * `true`：模型识别到删除线样式。
 
@@ -997,7 +1109,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 `data.text_recognition.lines.runs.style.shadow`
 
-模型是否识别到当前文字片段带有明显的外投影、阴影或发光偏移。文字边缘的常规抗锯齿过渡不视为阴影。
+模型是否识别到当前文本片段带有明显的外投影、阴影或发光偏移。文字边缘的常规抗锯齿过渡不视为阴影。
 
 * `true`：模型识别到阴影样式。
 

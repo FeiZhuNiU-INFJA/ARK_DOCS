@@ -4,6 +4,7 @@
 从火山方舟文档中心的内部接口 `getDocDetail` 拉取每个页面自带的
 「复制 Markdown」原文 (MDContent 字段)，做统一的链接归一化后拼接为一个
 Markdown 合集文件，并用 Prettier 统一格式（表格对齐 / 锚点空行 / CJK 强调间距）。
+默认按官方使用指南目录发现页面；`--api-reference` 同步独立的 API 参考目录。
 
 用法::
 
@@ -165,7 +166,7 @@ def build_section(doc_id: int, title: str, md: str) -> str:
     return "\n".join(parts)
 
 
-def build_header(docs: list[tuple[int, str]], start: int, end: int) -> str:
+def build_header(docs: list[tuple[int, str]], source: str) -> str:
     toc_lines = [
         f"- [{title}](#doc-{doc_id}) · `{doc_id}`" for doc_id, title in docs
     ]
@@ -173,7 +174,7 @@ def build_header(docs: list[tuple[int, str]], start: int, end: int) -> str:
         [
             TITLE,
             "",
-            f"> 来源：`docs.volcengine.com/docs/{LIBRARY_ID}/{{{start}..{end}}}?lang=zh`",
+            f"> 来源：{source}",
             "> 由页面自带的「复制 Markdown」原文拼接而成，未做二次改写。",
             "",
             "## 目录",
@@ -183,9 +184,9 @@ def build_header(docs: list[tuple[int, str]], start: int, end: int) -> str:
     )
 
 
-def assemble(docs: list[tuple[int, str, str]], start: int, end: int) -> str:
+def assemble(docs: list[tuple[int, str, str]], source: str) -> str:
     """docs: list of (doc_id, title, md). 返回整篇未格式化的 Markdown。"""
-    header = build_header([(d, t) for d, t, _ in docs], start, end)
+    header = build_header([(d, t) for d, t, _ in docs], source)
     sections = [build_section(d, t, md) for d, t, md in docs]
     return header + "\n\n" + "\n\n".join(sections) + "\n"
 
@@ -269,8 +270,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="同步火山方舟 Managed Agents 文档合集"
     )
-    parser.add_argument("--start", type=int, default=DEFAULT_START, help="起始 DocumentID（闭区间）")
-    parser.add_argument("--end", type=int, default=DEFAULT_END, help="结束 DocumentID（闭区间）")
+    parser.add_argument("--start", type=int, help="手动指定起始 DocumentID（闭区间）")
+    parser.add_argument("--end", type=int, help="手动指定结束 DocumentID（闭区间）")
     parser.add_argument("--api-reference", action="store_true", help="按官方目录同步独立的 API 参考合集")
     parser.add_argument("--out", help="输出 Markdown 文件路径（默认按合集选择）")
     parser.add_argument("--no-format", action="store_true", help="跳过 Prettier 格式化")
@@ -280,18 +281,29 @@ def main(argv: list[str] | None = None) -> int:
         "--probe-radius",
         type=int,
         default=5,
-        help="在 [start-N, end+N] 两侧探测本库未纳入的页面；0 表示跳过",
+        help="手动指定编号时在区间两侧探测本库未纳入的页面；0 表示跳过",
     )
     args = parser.parse_args(argv)
 
     if args.api_reference:
         return sync_api_reference(args.out or os.path.join(os.path.dirname(DEFAULT_OUT), "ManagedAgents_API参考.md"), args.dry_run)
     args.out = args.out or DEFAULT_OUT
-    if args.end < args.start:
-        parser.error("--end 不能小于 --start")
-
-    ids = list(range(args.start, args.end + 1))
-    print(f"拉取 {len(ids)} 个页面：{args.start}..{args.end}")
+    use_catalog = args.start is None and args.end is None
+    expected = {}
+    if use_catalog:
+        root, pages = catalog_pages("managed-agents", "")
+        expected = {row["DocumentID"]: row for _, row in pages}
+        ids = list(expected)
+        root_id = root["DocumentID"]
+        source = f"[Managed Agents 官方目录](https://docs.volcengine.com/docs/{LIBRARY_ID}/{root_id}?lang=zh)"
+    else:
+        args.start = DEFAULT_START if args.start is None else args.start
+        args.end = DEFAULT_END if args.end is None else args.end
+        if args.end < args.start:
+            parser.error("--end 不能小于 --start")
+        ids = list(range(args.start, args.end + 1))
+        source = f"`docs.volcengine.com/docs/{LIBRARY_ID}/{{{args.start}..{args.end}}}?lang=zh`"
+    print(f"拉取 {len(ids)} 个页面：{source}")
 
     docs: list[tuple[int, str, str]] = []
     updated_times: list[tuple[int, str, str]] = []  # (doc_id, title, UpdatedTime)
@@ -300,6 +312,8 @@ def main(argv: list[str] | None = None) -> int:
         result = fetch_doc(doc_id)
         title = result["Title"]
         md = result.get("MDContent") or ""
+        if use_catalog:
+            validate_page(result, expected[doc_id])
         updated = result.get("UpdatedTime", "?")
         parent_code = result.get("ParentCode")
         if parent_code:
@@ -310,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.sleep and i < len(ids) - 1:
             time.sleep(args.sleep)
 
-    text = assemble(docs, args.start, args.end)
+    text = assemble(docs, source)
 
     if not args.no_format:
         raw = text
@@ -324,7 +338,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print(f"\n[dry-run] 已生成 {len(text)} 字符，未写入。目标路径：{args.out}")
         _print_atlas_hint(args.out, updated_times)
-        _probe_boundary(args.start, args.end, args.probe_radius, parent_codes, args.sleep)
+        if not use_catalog:
+            _probe_boundary(args.start, args.end, args.probe_radius, parent_codes, args.sleep)
         return 0
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -333,7 +348,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n已写入：{args.out}（{len(text)} 字符）")
 
     _print_atlas_hint(args.out, updated_times)
-    _probe_boundary(args.start, args.end, args.probe_radius, parent_codes, args.sleep)
+    if not use_catalog:
+        _probe_boundary(args.start, args.end, args.probe_radius, parent_codes, args.sleep)
     return 0
 
 
@@ -415,12 +431,12 @@ def _print_atlas_hint(
         print("  所有页面均不晚于 atlas，无需同步。")
 
 
-def sync_api_reference(out: str, dry_run: bool) -> int:
-    """从实时目录发现叶子页；全部核对成功后才替换快照。"""
+def catalog_pages(document_code: str, parent_code: str):
+    """按官方顺序遍历指定目录，返回目录节点和所有正文页。"""
     url = f"https://docs.volcengine.com/api/doc/getDocList?LibraryID={LIBRARY_ID}&lang=zh"
     with urllib.request.urlopen(url, timeout=30) as resp:
         rows = json.load(resp)["Result"]
-    root, = (r for r in rows if r["DocumentCode"] == "managed-agents-api" and r["ParentCode"] == "api-reference")
+    root, = (r for r in rows if r["DocumentCode"] == document_code and r["ParentCode"] == parent_code)
     children = defaultdict(list)
     for r in sorted(rows, key=lambda r: (r["Index"], r["DocumentID"])):
         children[r["ParentID"]].append(r)
@@ -444,12 +460,22 @@ def sync_api_reference(out: str, dry_run: bool) -> int:
                 raise ValueError(f"未知目录结构：{r['Title']} ({doc_id})")
 
     walk(root["DocumentID"], ())
+    return root, pages
+
+
+def validate_page(doc: dict, row: dict) -> None:
+    if any(doc.get(k) != row[k] for k in ("DocumentID", "DocumentCode", "ParentID", "Title")) or not (doc.get("MDContent") or "").strip():
+        raise ValueError(f"详情与目录不符或正文为空：{row['DocumentID']}")
+
+
+def sync_api_reference(out: str, dry_run: bool) -> int:
+    """从实时目录发现叶子页；全部核对成功后才替换快照。"""
+    _, pages = catalog_pages("managed-agents-api", "api-reference")
 
     def body(item):
         _, row = item
         doc = fetch_doc(row["DocumentID"])
-        if any(doc.get(k) != row[k] for k in ("DocumentID", "DocumentCode", "ParentID", "Title")) or not doc["MDContent"].strip():
-            raise ValueError(f"详情与目录不符或正文为空：{row['DocumentID']}")
+        validate_page(doc, row)
         return repair_exported_links(doc["MDContent"], row["DocumentID"]).strip()
 
     groups = defaultdict(list)

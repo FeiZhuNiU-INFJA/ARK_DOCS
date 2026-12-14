@@ -2,7 +2,7 @@
 
 > 看接入流程，读[使用指南](火山方舟_ManagedAgents_docs.md)；查接口参数、响应和示例，读 [API 参考](ManagedAgents_API参考.md)。
 
-2026-12-09 核对：刷新 MA 使用指南 19 页和 API 参考 119 页；Channel SDK 的 11 页与官方源码一致。BYOK 原文已到版本 680，补充了模型用量归属与 Trace 的透传说明。
+2026-12-14 核对：使用指南按官方目录补齐到 50 页，新增收录自托管环境、沙箱实例、Webhook、实践教程等；API 参考增至 141 页，其中新增 22 页 CUA 桌面操作接口。Channel SDK 仍为 11 页，BYOK 原文仍为版本 680。
 
 **沙箱调用有两处要区分。** 创建独立快照时，传 `environment_id` 从环境构建，或传 `sandbox_instance_id` 保存现有实例，两者选一。创建 Session 并绑定独立实例时，`resources` 可传 `file`、`memory_store`；TOS 目录要在创建实例时通过 `config_overrides.mounts` 挂载。升级已绑定的 Session 时，传 `sandbox` 仍不能同时传 `resources`。
 

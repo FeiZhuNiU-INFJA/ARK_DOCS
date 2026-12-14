@@ -1,6 +1,6 @@
 # 火山方舟 · Managed Agents API 参考
 
-> 按官方目录收录 9 个资源组、119 页。点击接口名查看原文，每页附官方来源。
+> 按官方目录收录 9 个资源组、141 页。点击接口名查看原文，每页附官方来源。
 
 ## 目录
 
@@ -14,7 +14,7 @@
 - [归档智能体](#doc-2798352)
 - [删除智能体](#doc-2555918)
 
-### Environments（31 页）
+### Environments（53 页）
 
 - [创建环境](#doc-2555922)
 - [查询环境列表](#doc-2555924)
@@ -22,6 +22,37 @@
 - [更新环境](#doc-2555928)
 - [归档环境](#doc-2798353)
 - [删除环境](#doc-2555930)
+- [沙箱实例 / 创建独立沙箱实例](#doc-2856956)
+- [沙箱实例 / 查询沙箱实例列表](#doc-2856957)
+- [沙箱实例 / 查询沙箱实例详情](#doc-2856958)
+- [沙箱实例 / 更新沙箱实例](#doc-2856959)
+- [沙箱实例 / 删除沙箱实例](#doc-2856960)
+- [沙箱实例 / 暂停沙箱实例](#doc-2856961)
+- [沙箱实例 / 恢复沙箱实例](#doc-2856962)
+- [沙箱实例 / 获取沙箱终端](#doc-2856963)
+- [沙箱实例 / 查询沙箱实例事件](#doc-2856964)
+- [沙箱实例 / CUA 桌面操作 / CUA 调用 / 提交 CUA 调用](#doc-2880665)
+- [沙箱实例 / CUA 桌面操作 / CUA 调用 / 回答 CUA 调用](#doc-2880667)
+- [沙箱实例 / CUA 桌面操作 / CUA 调用 / 查询 CUA 调用](#doc-2880666)
+- [沙箱实例 / CUA 桌面操作 / CUA 调用 / 取消 CUA 调用](#doc-2880668)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 创建 CUA 上下文](#doc-2880659)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文列表](#doc-2880660)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文详情](#doc-2880661)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 添加 CUA 上下文备注](#doc-2880662)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文时间线](#doc-2880663)
+- [沙箱实例 / CUA 桌面操作 / CUA 上下文 / 在上下文中提交 CUA 任务](#doc-2880664)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 提交 CUA 任务](#doc-2880651)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 查询 CUA 任务](#doc-2880652)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 等待 CUA 任务](#doc-2880653)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 取消 CUA 任务](#doc-2880655)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 回答 CUA 任务](#doc-2880654)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 查询 CUA 任务产物列表](#doc-2880657)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 获取 CUA 任务结果](#doc-2880656)
+- [沙箱实例 / CUA 桌面操作 / CUA 任务 / 下载 CUA 任务产物](#doc-2880658)
+- [沙箱实例 / CUA 桌面操作 / 桌面 MCP / 调用桌面 MCP](#doc-2880669)
+- [沙箱实例 / CUA 桌面操作 / 桌面 MCP / 订阅桌面 MCP 事件](#doc-2880670)
+- [沙箱实例 / CUA 桌面操作 / 桌面 MCP / 关闭桌面 MCP 会话](#doc-2880671)
+- [沙箱实例 / CUA 桌面操作 / 查询 CUA 可用模型列表](#doc-2880650)
 - [沙箱实例 / 沙箱快照 / 创建沙箱快照](#doc-2856965)
 - [沙箱实例 / 沙箱快照 / 查询沙箱快照列表](#doc-2856966)
 - [沙箱实例 / 沙箱快照 / 删除沙箱快照](#doc-2856968)
@@ -29,15 +60,6 @@
 - [沙箱实例 / 沙箱快照 / 从沙箱快照恢复实例](#doc-2856969)
 - [沙箱实例 / 沙箱指标 / 批量查询沙箱最新指标](#doc-2856970)
 - [沙箱实例 / 沙箱指标 / 查询沙箱实例的历史指标](#doc-2856971)
-- [沙箱实例 / 创建独立沙箱实例](#doc-2856956)
-- [沙箱实例 / 更新沙箱实例](#doc-2856959)
-- [沙箱实例 / 查询沙箱实例列表](#doc-2856957)
-- [沙箱实例 / 查询沙箱实例详情](#doc-2856958)
-- [沙箱实例 / 删除沙箱实例](#doc-2856960)
-- [沙箱实例 / 暂停沙箱实例](#doc-2856961)
-- [沙箱实例 / 恢复沙箱实例](#doc-2856962)
-- [沙箱实例 / 查询沙箱实例事件](#doc-2856964)
-- [沙箱实例 / 获取沙箱终端](#doc-2856963)
 - [环境构建 / 构建环境](#doc-2856976)
 - [环境构建 / 查询环境构建历史](#doc-2856977)
 - [自建 Worker / 长轮询拉取待执行 Work](#doc-2650665)
@@ -204,13 +226,27 @@
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
@@ -218,11 +254,25 @@
 
 模型使用的推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **name** `string` `必选`  |  智能体名称
 
@@ -258,7 +308,11 @@
 
 `context_management.compact_threshold`
 
-用户配置的自动压缩触发阈值，单位为 token。省略或传 `null` 时不保存自定义阈值，由运行时使用默认行为。
+自动压缩触发阈值，单位为 token。
+
+> **说明**
+
+> 省略或传 `null` 时使用平台默认策略。显式阈值必须不超过模型上下文窗口的 80%，超过上限时请求返回 400 `InvalidParameter`。
 
 **最小值**：`50000`
 
@@ -266,7 +320,11 @@
 
 `context_management.instructions`
 
-生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。
+生成压缩摘要时使用的自定义指令。
+
+> **说明**
+
+> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。
 
 **description** `string`  |  智能体描述
 
@@ -292,7 +350,11 @@ MCP 服务的接入方式。
 
 `mcp_servers.url`
 
-MCP 服务的访问地址。同一智能体内不能配置重复的 MCP 服务地址。
+MCP 服务的访问地址。同一智能体内不能配置重复的地址。
+
+> **说明**
+
+> 地址必须是完整的 `https://` URL（例如 `https://mcp.example.com/mcp`），长度不超过 512 字节；不能包含空格、换行等空白或不可见字符；不能包含用户名或密码，也不能包含 `#` 及其后的片段；不能填写 localhost、127.0.0.1、内网地址或 `0.0.0.0` 等本机或保留地址。
 
 **name** `string`  |  MCP 服务名称
 
@@ -322,33 +384,25 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self（`type` 为 `self`）和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self（`type` 为 `self`）；预定义 Agent 按叶子 Agent 处理。
+* `coordinator`：使用 `agents` 配置预定义 Agent；预定义 Agent 按叶子 Agent 处理。
 
 **agents** `object[]`  |  子智能体列表
 
 `multiagent.agents`
 
-`coordinator` 使用该字段配置子智能体列表，支持预定义 Agent 和 Self，最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+`coordinator` 使用该字段配置子智能体列表，仅支持预定义 Agent（`type` 为 `agent`），最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+
+**id** `string` `必选`  |  智能体 ID
+
+`multiagent.agents.id`
+
+被引用智能体的 ID。用于指定参与协作的已有智能体，必须填写。
 
 **type** `string` `必选`  |  子智能体来源
 
 `multiagent.agents.type`
 
-子智能体来源：
-
-* `agent`：引用已存在的智能体。
-
-   * 用于 `multiagent_20261001.predefined_agents` 时，被引用智能体也使用 `multiagent_20261001`，才能在 Session 深度限制内继续展开其成员配置。
-
-   * 被引用智能体使用 `coordinator` 时，按叶子成员处理。
-
-* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`。
-
-**id** `string`  |  智能体 ID
-
-`multiagent.agents.id`
-
-被引用智能体的 ID。`type` 为 `agent` 时，用于指定参与协作的已有智能体，必须填写；`type` 为 `self` 时，当前智能体使用自身配置参与协作，不填写该字段。
+子智能体来源。`agent` 表示引用已存在的智能体。
 
 **version** `integer`  |  智能体版本
 
@@ -356,7 +410,11 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 被引用智能体的版本号。省略时使用最新版本。
 
-**subagents** `object`  |  Subagent 配置
+> **说明**
+
+> 省略时固定使用创建时的子 Agent 版本；后续升级子 Agent 不会自动生效。
+
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -378,7 +436,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -398,7 +462,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
    * 被引用智能体使用 `coordinator` 时，按叶子成员处理。
 
-* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`。
+* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。仅可用于 `multiagent_20261001.predefined_agents`。
 
 **id** `string`  |  智能体 ID
 
@@ -410,7 +474,11 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `multiagent.subagents.predefined_agents.version`
 
-被引用智能体的版本号。省略时使用最新版本。
+被引用智能体的版本号。
+
+> **说明**
+
+> 省略时固定使用创建时的子 Agent 版本；后续升级子 Agent 不会自动生效。
 
 **scene** `string` `默认值 default`  |  场景标记
 
@@ -496,6 +564,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -503,8 +573,6 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -722,9 +790,13 @@ MCP 工具所属的 MCP 服务名称。
 
 **base_agent** `string`  |  基础 Agent 类型
 
-智能体使用的基础 Agent 类型。 Seedance Managed Agent 返回 `ultra_vision_agent_preview`。
+智能体使用的基础 Agent 类型。
 
-可选值：`ark_agent_preview`、`ultra_vision_agent_preview`。
+取值说明：
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -800,13 +872,27 @@ MCP 服务的访问地址。
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
@@ -814,11 +900,25 @@ MCP 服务的访问地址。
 
 模型使用的推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -832,7 +932,7 @@ MCP 服务的访问地址。
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self（`type` 为 `self`）和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self（`type` 为 `self`）。
+* `coordinator`：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
@@ -844,7 +944,7 @@ MCP 服务的访问地址。
 
 `multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **id** `string`  |  智能体 ID
 
@@ -858,7 +958,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -868,7 +968,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -880,7 +986,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -892,7 +1004,7 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不填写 `id` 和 `version`。
 
 **id** `string`  |  智能体 ID
 
@@ -976,7 +1088,9 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 `tools.type`
 
-工具类型。各取值含义如下：
+工具类型。
+
+取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
@@ -985,8 +1099,6 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -1194,7 +1306,13 @@ MCP 工具所属的 MCP 服务名称。
 
 按业务场景过滤，只返回指定场景的智能体。省略或传空值时不过滤。
 
-常用值为 `default` 和 `dreams`。传入其他值不会报错，但会返回空列表。
+传入其他值不会报错，但会返回空列表。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 ## 响应参数
 
@@ -1250,9 +1368,13 @@ MCP 工具所属的 MCP 服务名称。
 
 `data.base_agent`
 
-智能体创建时确定的基础 Agent 类型。 Seedance Managed Agent 返回 `ultra_vision_agent_preview`。
+智能体创建时确定的基础 Agent 类型。
 
-可选值：`ark_agent_preview`、`ultra_vision_agent_preview`。
+取值说明：
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -1340,25 +1462,53 @@ MCP 服务的访问地址。
 
 `data.model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `data.model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `data.model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `data.model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -1374,7 +1524,7 @@ MCP 服务的访问地址。
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self 和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self。
+* `coordinator`：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
@@ -1386,7 +1536,7 @@ MCP 服务的访问地址。
 
 `data.multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -1406,7 +1556,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `data.multiagent.subagents`
 
@@ -1416,7 +1566,13 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -1428,7 +1584,13 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -1440,7 +1602,7 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不返回 `id` 和 `version`。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -1542,6 +1704,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -1549,8 +1713,6 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -1766,9 +1928,13 @@ MCP 工具所属的 MCP 服务名称。
 
 **base_agent** `string`  |  基础 Agent 类型
 
-智能体创建时确定的基础 Agent 类型。 Seedance Managed Agent 返回 `ultra_vision_agent_preview`。
+智能体创建时确定的基础 Agent 类型。
 
-可选值：`ark_agent_preview`、`ultra_vision_agent_preview`。
+取值说明：
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -1844,25 +2010,53 @@ MCP 服务的访问地址。
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -1876,7 +2070,7 @@ MCP 服务的访问地址。
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self 和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self。
+* `coordinator`：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
@@ -1888,7 +2082,7 @@ MCP 服务的访问地址。
 
 `multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -1908,7 +2102,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -1918,7 +2112,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -1930,7 +2130,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -1942,7 +2148,7 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不返回 `id` 和 `version`。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -2034,6 +2240,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -2041,8 +2249,6 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -2252,7 +2458,11 @@ MCP 工具所属的 MCP 服务名称。
 
 `context_management.compact_threshold`
 
-用户配置的自动压缩触发阈值，单位为 token。省略或传 `null` 时不保存自定义阈值，由运行时使用默认行为。
+自动压缩触发阈值，单位为 token。
+
+> **说明**
+
+> 省略或传 `null` 时使用平台默认策略。显式阈值必须不超过模型上下文窗口的 80%，超过上限时请求返回 400 `InvalidParameter`。
 
 **最小值**：`50000`
 
@@ -2260,7 +2470,11 @@ MCP 工具所属的 MCP 服务名称。
 
 `context_management.instructions`
 
-生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。
+生成压缩摘要时使用的自定义指令。
+
+> **说明**
+
+> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。
 
 **description** `string`  |  智能体描述
 
@@ -2292,7 +2506,11 @@ MCP 服务的接入方式。
 
 `mcp_servers.url`
 
-MCP 服务的访问地址。同一智能体内不能配置重复的 MCP 服务地址。
+MCP 服务的访问地址。同一智能体内不能配置重复的地址。
+
+> **说明**
+
+> 地址必须是完整的 `https://` URL（例如 `https://mcp.example.com/mcp`），长度不超过 512 字节；不能包含空格、换行等空白或不可见字符；不能包含用户名或密码，也不能包含 `#` 及其后的片段；不能填写 localhost、127.0.0.1、内网地址或 `0.0.0.0` 等本机或保留地址。
 
 **name** `string`  |  MCP 服务名称
 
@@ -2348,25 +2566,53 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -2382,33 +2628,25 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self 和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self；预定义 Agent 按叶子 Agent 处理。
+* `coordinator`：使用 `agents` 配置预定义 Agent；预定义 Agent 按叶子 Agent 处理。
 
 **agents** `object[]`  |  子智能体列表
 
 `multiagent.agents`
 
-`coordinator` 使用该字段配置子智能体列表，支持预定义 Agent 和 Self，最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+`coordinator` 使用该字段配置子智能体列表，仅支持预定义 Agent（`type` 为 `agent`），最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+
+**id** `string` `必选`  |  智能体 ID
+
+`multiagent.agents.id`
+
+被引用智能体的 ID。用于指定参与协作的已有智能体，必须填写。
 
 **type** `string` `必选`  |  子智能体来源
 
 `multiagent.agents.type`
 
-子智能体来源：
-
-* `agent`：引用已存在的智能体。
-
-   * 用于 `multiagent_20261001.predefined_agents` 时，被引用智能体也使用 `multiagent_20261001`，才能在 Session 深度限制内继续展开其成员配置。
-
-   * 被引用智能体使用 `coordinator` 时，按叶子成员处理。
-
-* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`。
-
-**id** `string`  |  智能体 ID
-
-`multiagent.agents.id`
-
-被引用智能体的 ID。`type` 为 `agent` 时，用于指定参与协作的已有智能体，必须填写；`type` 为 `self` 时，当前智能体使用自身配置参与协作，不填写该字段。
+子智能体来源。`agent` 表示引用已存在的智能体。
 
 **version** `integer`  |  智能体版本
 
@@ -2416,7 +2654,11 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 被引用智能体的版本号。省略时使用最新版本。
 
-**subagents** `object`  |  Subagent 配置
+> **说明**
+
+> 省略时固定使用创建时的子 Agent 版本；后续升级子 Agent 不会自动生效。
+
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -2438,7 +2680,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -2458,7 +2706,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
    * 被引用智能体使用 `coordinator` 时，按叶子成员处理。
 
-* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`。
+* `self`：复用拥有当前成员列表的智能体配置，但不继承其成员列表。仅可用于 `multiagent_20261001.predefined_agents`。
 
 **id** `string`  |  智能体 ID
 
@@ -2470,7 +2718,11 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `multiagent.subagents.predefined_agents.version`
 
-被引用智能体的版本号。省略时使用最新版本。
+被引用智能体的版本号。
+
+> **说明**
+
+> 省略时固定使用创建时的子 Agent 版本；后续升级子 Agent 不会自动生效。
 
 **name** `string`  |  智能体名称
 
@@ -2566,6 +2818,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -2573,8 +2827,6 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -2762,7 +3014,7 @@ MCP 工具所属的 MCP 服务名称。
 
 **created_at** `string`  |  创建时间
 
-智能体创建时间。
+智能体创建时间，采用 RFC 3339 UTC 格式。
 
 **id** `string`  |  智能体 ID
 
@@ -2780,7 +3032,7 @@ MCP 工具所属的 MCP 服务名称。
 
 **updated_at** `string`  |  更新时间
 
-智能体最后更新时间。
+智能体最后更新时间，采用 RFC 3339 UTC 格式。
 
 **version** `integer`  |  版本号
 
@@ -2792,9 +3044,13 @@ MCP 工具所属的 MCP 服务名称。
 
 **base_agent** `string`  |  基础 Agent 类型
 
-智能体创建时确定的基础 Agent 类型。该字段不能通过更新接口修改。 Seedance Managed Agent 返回 `ultra_vision_agent_preview`。
+智能体创建时确定的基础 Agent 类型。该字段不能通过更新接口修改。
 
-可选值：`ark_agent_preview`、`ultra_vision_agent_preview`。
+取值说明：
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -2870,25 +3126,53 @@ MCP 服务的访问地址。
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -2902,7 +3186,7 @@ MCP 服务的访问地址。
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self 和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self。
+* `coordinator`：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
@@ -2914,7 +3198,7 @@ MCP 服务的访问地址。
 
 `multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -2934,7 +3218,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -2944,7 +3228,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -2956,7 +3246,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -2968,7 +3264,7 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不填写 `id` 和 `version`。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -3060,6 +3356,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -3067,8 +3365,6 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -3208,10 +3504,6 @@ MCP 工具所属的 MCP 服务名称。
 
 自定义工具的名称。
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"更新智能体\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/agents/<AGENT_ID>\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"version\\\": 1,\\n  \\\"system\\\": \\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\"\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\",\\n  \\\"type\\\": \\\"agent\\\",\\n  \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"model\\\": {\\n    \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n  },\\n  \\\"system\\\": \\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\",\\n  \\\"version\\\": 2,\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"dpXRfhPX\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nagent = client.agents.update(\\n    \\\"<AGENT_ID>\\\",\\n    version=1,\\n    system=\\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\",\\n)\\nprint(agent)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\",\\n  \\\"type\\\": \\\"agent\\\",\\n  \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"model\\\": {\\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"},\\n  \\\"system\\\": \\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\",\\n  \\\"version\\\": 2,\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"yJqvRSVW\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.agent.Agent;\\nimport com.volcengine.ark.runtime.models.agent.UpdateAgentRequest;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        Agent agent = service.updateAgent(\\n                \\\"<AGENT_ID>\\\",\\n                UpdateAgentRequest.builder()\\n                        .version(1)\\n                        .system(\\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\")\\n                        .build());\\n        System.out.println(agent);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\",\\n  \\\"type\\\": \\\"agent\\\",\\n  \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"model\\\": {\\n    \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n  },\\n  \\\"system\\\": \\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\",\\n  \\\"version\\\": 2,\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"UcvysTtH\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tagentmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/agent\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tagent, err := client.UpdateAgent(ctx, \\\"<AGENT_ID>\\\", &agentmodel.UpdateAgentRequest{\\n\\t\\tVersion: 1,\\n\\t\\tSystem:  agentmodel.NewOptString(\\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\"),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(agent)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\",\\n  \\\"type\\\": \\\"agent\\\",\\n  \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"model\\\": {\\n    \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n  },\\n  \\\"system\\\": \\\"你是一个专注于代码审查的助手，请以简洁、专业的语气回复。\\\",\\n  \\\"version\\\": 2,\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"XYcV3llx\"}],\"key\":\"zWLXH4cW\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555920"></a>
@@ -3318,9 +3610,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `data.base_agent`
 
-该历史版本保存的基础 Agent 类型。 Seedance Managed Agent 返回 `ultra_vision_agent_preview`。
+该历史版本保存的基础 Agent 类型。
 
-可选值：`ark_agent_preview`、`ultra_vision_agent_preview`。
+取值说明：
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -3408,25 +3704,53 @@ MCP 服务的访问地址。
 
 `data.model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `data.model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `data.model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `data.model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -3442,7 +3766,7 @@ MCP 服务的访问地址。
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self 和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self。
+* `coordinator`：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
@@ -3454,7 +3778,7 @@ MCP 服务的访问地址。
 
 `data.multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **id** `string`  |  智能体 ID
 
@@ -3468,7 +3792,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `data.multiagent.subagents`
 
@@ -3478,7 +3802,13 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -3490,7 +3820,13 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -3502,7 +3838,7 @@ MCP 服务的访问地址。
 
 `data.multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不返回 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不返回 `id` 和 `version`。
 
 **id** `string`  |  智能体 ID
 
@@ -3580,6 +3916,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -3587,8 +3925,6 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -3731,10 +4067,6 @@ MCP 工具所属的 MCP 服务名称。
 **next_page** `string`  |  下一页标识
 
 下一页标识。将该值原样作为下一次请求的 `page` 参数；已到最后一页时不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询智能体版本列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/agents/<AGENT_ID>/versions?limit=20\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"system\\\": \\\"你是一个乐于助人的智能助手。\\\",\\n      \\\"version\\\": 2,\\n      \\\"created_at\\\": \\\"2026-07-15T09:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"version\\\": 1,\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"3OWh4j2R\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\npage = client.agents.list_versions(\\\"<AGENT_ID>\\\", limit=20)\\nprint(page)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"},\\n      \\\"system\\\": \\\"你是一个乐于助人的智能助手。\\\",\\n      \\\"version\\\": 2,\\n      \\\"created_at\\\": \\\"2026-07-15T09:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"},\\n      \\\"version\\\": 1,\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"pMKOWBdl\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.agent.ListAgentsResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ListAgentsResponse page = service.listAgentVersions(\\\"<AGENT_ID>\\\", 20, null);\\n        System.out.println(page);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"system\\\": \\\"你是一个乐于助人的智能助手。\\\",\\n      \\\"version\\\": 2,\\n      \\\"created_at\\\": \\\"2026-07-15T09:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"version\\\": 1,\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"sieQiwjf\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tagentmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/agent\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresp, err := client.ListAgentVersions(ctx, \\\"<AGENT_ID>\\\", &agentmodel.AgentsListVersionsParams{\\n\\t\\tLimit: agentmodel.NewOptInt32(20),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"system\\\": \\\"你是一个乐于助人的智能助手。\\\",\\n      \\\"version\\\": 2,\\n      \\\"created_at\\\": \\\"2026-07-15T09:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"<AGENT_ID>\\\",\\n      \\\"type\\\": \\\"agent\\\",\\n      \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"model\\\": {\\n        \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n      },\\n      \\\"version\\\": 1,\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"5bRW80Xr\"}],\"key\":\"K6MGqHoh\"}]}"} />);
-```
 
 ---
 
@@ -3884,25 +4216,53 @@ MCP 服务的访问地址。
 
 `model.reasoning_effort`
 
-模型在深度思考时使用的推理投入档位。可选值：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`。
+模型在深度思考时使用的推理投入档位。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `model.service_tier`
 
-模型调用使用的推理服务档位。可选值：`auto`、`default`、`fast`。
+模型调用使用的推理服务档位。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度档位
 
 `model.speed`
 
-模型使用的推理速度档位。可选值：`standard`、`fast`。
+模型使用的推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  深度思考
 
 `model.thinking`
 
-模型的深度思考模式。`auto` 表示由模型决定是否启用深度思考。取值：`enabled` / `disabled` / `auto`。
+模型的深度思考模式。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型决定是否启用深度思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -3916,19 +4276,19 @@ MCP 服务的访问地址。
 
 * **`multiagent_20261001`**：使用 `subagents` 配置预定义 Agent、Self（`type` 为 `self`）和 Inline Agent。
 
-* **`coordinator`**：使用 `agents` 配置预定义 Agent 或 Self（`type` 为 `self`）。
+* **`coordinator`**：使用 `agents` 配置预定义 Agent。
 
 **agents** `object[]`  |  子智能体列表
 
 `multiagent.agents`
 
-当 `type` 为 `coordinator` 时，返回可调用的预定义 Agent 或 Self 列表。其他协作模式不返回或返回空数组。
+当 `type` 为 `coordinator` 时，返回可调用的预定义 Agent 列表。其他协作模式不返回或返回空数组。
 
 **type** `string`  |  子智能体来源
 
 `multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的智能体；`self` 表示复用当前智能体配置作为子智能体参与协作。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **display_name** `string`  |  成员智能体展示名称
 
@@ -3948,7 +4308,7 @@ MCP 服务的访问地址。
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `multiagent.subagents`
 
@@ -3958,7 +4318,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.type`
 
-当前 Agent 是否可以创建 Subagent。可选值：`enabled`、`disabled`。
+当前 Agent 是否可以创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -3970,7 +4336,13 @@ MCP 服务的访问地址。
 
 `multiagent.subagents.inline_agents.type`
 
-当前 Agent 是否可以根据任务需要，按名称和系统提示词创建 Inline Agent。可选值：`enabled`、`disabled`。
+当前 Agent 是否可以根据任务需要，按名称和系统提示词创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -4222,10 +4594,6 @@ MCP 工具所属的 MCP 服务名称。
 
 自定义工具的名称。
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"归档智能体\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/agents/<AGENT_ID>/archive\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{}'\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\",\\n  \\\"type\\\": \\\"agent\\\",\\n  \\\"name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"model\\\": {\\n    \\\"id\\\": \\\"doubao-seed-2-1-pro-260915\\\"\\n  },\\n  \\\"version\\\": 3,\\n  \\\"created_at\\\": \\\"2026-10-20T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-26T09:15:00Z\\\",\\n  \\\"archived_at\\\": \\\"2026-10-26T09:15:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"CsUc3QKI\"}],\"key\":\"wB5XNiAz\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555918"></a>
@@ -4242,7 +4610,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * `archived_at` 已有值（已归档）的智能体仍可删除；删除后不再保留归档查询能力。
 
-* 重复删除、智能体不存在或调用方无权访问时，返回 404 `InvalidAgent`。
+* 重复删除、智能体不存在或调用方无权访问时，返回 404 `InvalidAgent.NotFound`。
 
 ## 鉴权
 
@@ -4265,10 +4633,6 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 **id** `string`  |  智能体 ID
 
 被删除的智能体 ID，以 `agent-` 开头，与请求中的 `agent_id` 相同。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"删除智能体\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X DELETE \\\"https://ark.cn-beijing.volces.com/api/v3/agents/<AGENT_ID>\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"m1e3HG52\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nresponse = client.agents.delete(\\\"<AGENT_ID>\\\")\\nprint(response)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"9vdyryAs\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        Object response = service.deleteAgent(\\\"<AGENT_ID>\\\");\\n        System.out.println(response);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"iH13GwqG\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresponse, err := client.DeleteAgent(ctx, \\\"<AGENT_ID>\\\")\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(response)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<AGENT_ID>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"570QWp9t\"}],\"key\":\"Mfx1RyAb\"}]}"} />);
-```
 
 ---
 
@@ -4302,9 +4666,9 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * > 创建 `cloud` 环境时，需提供 `config.networking`，并在 `config.networking.type` 中选择 `unrestricted` 或 `limited`。
 
-* > 创建 `cloud` 环境时，可以配置环境模板、资源规格、依赖包、预构建脚本、环境变量、启动脚本和产物存储。
+* > 创建 `cloud` 环境时，可以配置环境模板、资源规格、依赖包、预构建脚本、环境变量和产物存储。
 
-* > 创建 `self_hosted` 环境时，`config` 内只需提供 `type`，不要配置 `networking`、`template_id`、`spec`、`packages`、`build_script`、`env`、`setup_script` 或 `tos` 等云沙箱字段。
+* > 创建 `self_hosted` 环境时，`config` 内只需提供 `type`，不要配置 `networking`、`template_id`、`spec`、`packages`、`build_script`、`env` 或 `tos` 等云沙箱字段。
 
 * > 服务端会校验完整 `config` 的大小。超过当前上限时，返回 HTTP 400 `InvalidParameter`，错误信息中会给出允许的最大字节数。
 
@@ -4344,7 +4708,13 @@ Environment 的出网配置。创建 `cloud` 环境时必填；创建 `self_host
 
 `config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -4362,9 +4732,7 @@ Environment 的出网方式。可选值：`unrestricted`、`limited`。
 
 > **说明**
 
-> 开启后，平台会在 `limited` 出网规则中追加包管理器软件源域名，用于安装 `apt`、`cargo`、`gem`、`go`、`npm`、`pip` 依赖。关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
-
-> 如果平台侧未配置包管理器软件源域名，开启该字段会导致请求失败。
+> 开启后，`apt`、`cargo`、`gem`、`go`、`npm`、`pip` 等包管理器可访问软件源安装依赖；关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
 
 **allowed_hosts** `string[]`  |  主机白名单
 
@@ -4433,12 +4801,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 依赖包配置的类型标识。
 
 取值固定为 `packages`。
-
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-每个 Session 沙箱启动阶段执行的初始化脚本，用于准备本次运行所需的目录、短期数据或运行时配置。需要读取环境变量、Session 文件或其他运行时资源的初始化逻辑应放在该脚本中。
 
 **spec** `string` `默认值 1x`  |  资源规格
 
@@ -4510,7 +4872,13 @@ Environment 的名称，用于在当前项目中识别和管理该环境。
 
 **scene** `string` `默认值 default`  |  场景标记
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 ## 响应参数
 
@@ -4570,7 +4938,13 @@ Environment 当前生效的出网配置。对于 `self_hosted` Environment，服
 
 `config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -4588,9 +4962,7 @@ Environment 的出网方式。可选值：`unrestricted`、`limited`。
 
 > **说明**
 
-> 开启后，平台会在 `limited` 出网规则中追加包管理器软件源域名，用于安装 `apt`、`cargo`、`gem`、`go`、`npm`、`pip` 依赖。关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
-
-> 如果平台侧未配置包管理器软件源域名，开启该字段会导致请求失败。
+> 开启后，`apt`、`cargo`、`gem`、`go`、`npm`、`pip` 等包管理器可访问软件源安装依赖；关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
 
 **allowed_hosts** `string[]`  |  主机白名单
 
@@ -4656,12 +5028,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 取值固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-Environment 配置的启动脚本，每个 Session 沙箱启动时执行。
-
 **spec** `string`  |  资源规格
 
 `config.spec`
@@ -4708,7 +5074,13 @@ Environment 的自定义业务属性，以字符串键值对形式返回。
 
 **scene** `string`  |  场景标记
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  资源来源
 
@@ -4764,7 +5136,13 @@ Environment 来源为模板时的模板版本号；普通 Environment 不返回�
 
 **scene** `string`  |  场景标记
 
-按 Environment 所属的业务场景筛选结果。可选值：`default`、`dreams`。
+按 Environment 所属的业务场景筛选结果。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  来源筛选
 
@@ -4850,7 +5228,13 @@ Environment 当前生效的出网配置。对于 `self_hosted` Environment，服
 
 `data.config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -4930,12 +5314,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 取值固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`data.config.setup_script`
-
-Environment 配置的启动脚本，每个 Session 沙箱启动时执行。
-
 **spec** `string`  |  资源规格
 
 `data.config.spec`
@@ -4988,7 +5366,13 @@ Environment 的自定义业务属性，以字符串键值对形式返回。
 
 `data.scene`
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  资源来源
 
@@ -5096,7 +5480,13 @@ Environment 当前生效的出网配置。对于 `self_hosted` Environment，服
 
 `config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -5176,12 +5566,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 取值固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-Environment 配置的启动脚本，每个 Session 沙箱启动时执行。
-
 **spec** `string`  |  资源规格
 
 `config.spec`
@@ -5228,7 +5612,13 @@ Environment 的自定义业务属性，以字符串键值对形式返回。
 
 **scene** `string`  |  场景标记
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  资源来源
 
@@ -5278,7 +5668,7 @@ Environment 来源为模板时的模板版本号；普通 Environment 不返回�
 
 * > 省略整个 `config` 或传 `null` 时，不修改 Environment 的运行配置。
 
-* > 仅云托管环境支持更新环境模板、资源规格、依赖包、预构建脚本、环境变量、启动脚本和产物存储；自托管环境不支持修改运行配置。
+* > 仅云托管环境支持更新环境模板、资源规格、依赖包、预构建脚本、环境变量和产物存储；自托管环境不支持修改运行配置。
 
 * > 服务端会校验合并后的完整配置。超过当前上限时，返回 HTTP 400 `InvalidParameter`，错误信息中会给出允许的最大字节数。
 
@@ -5320,7 +5710,13 @@ Environment 的出网配置。
 
 `config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -5338,9 +5734,7 @@ Environment 的出网方式。可选值：`unrestricted`、`limited`。
 
 > **说明**
 
-> 开启后，平台会在 `limited` 出网规则中追加包管理器软件源域名，用于安装 `apt`、`cargo`、`gem`、`go`、`npm`、`pip` 依赖。关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
-
-> 如果平台侧未配置包管理器软件源域名，开启该字段会导致请求失败。
+> 开启后，`apt`、`cargo`、`gem`、`go`、`npm`、`pip` 等包管理器可访问软件源安装依赖；关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
 
 **allowed_hosts** `string[]`  |  主机白名单
 
@@ -5413,16 +5807,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 依赖包配置的类型标识。
 
 取值固定为 `packages`。
-
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-每个 Session 沙箱启动阶段执行的初始化脚本，用于准备本次运行所需的目录、短期数据或运行时配置。需要读取环境变量、Session 文件或其他运行时资源的初始化逻辑应放在该脚本中。
-
-> **说明**
-
-> 省略或传 `null` 时保留原有启动脚本；传入字符串时替换原值，传入空字符串 `""` 时清空。
 
 **spec** `string`  |  资源规格
 
@@ -5576,7 +5960,13 @@ Environment 当前生效的出网配置。对于 `self_hosted` Environment，服
 
 `config.networking.type`
 
-Environment 的出网方式。可选值：`unrestricted`、`limited`。
+Environment 的出网方式。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -5594,9 +5984,7 @@ Environment 的出网方式。可选值：`unrestricted`、`limited`。
 
 > **说明**
 
-> 开启后，平台会在 `limited` 出网规则中追加包管理器软件源域名，用于安装 `apt`、`cargo`、`gem`、`go`、`npm`、`pip` 依赖。关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
-
-> 如果平台侧未配置包管理器软件源域名，开启该字段会导致请求失败。
+> 开启后，`apt`、`cargo`、`gem`、`go`、`npm`、`pip` 等包管理器可访问软件源安装依赖；关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
 
 **allowed_hosts** `string[]`  |  主机白名单
 
@@ -5662,12 +6050,6 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 取值固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-Environment 配置的启动脚本，每个 Session 沙箱启动时执行。
-
 **spec** `string`  |  资源规格
 
 `config.spec`
@@ -5714,7 +6096,13 @@ Environment 的自定义业务属性，以字符串键值对形式返回。
 
 **scene** `string`  |  场景标记
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  资源来源
 
@@ -5812,7 +6200,13 @@ Environment 当前生效的出网配置。对于 `self_hosted` Environment，服
 
 `config.networking.type`
 
-Environment 的出网策略。可选值：`unrestricted`、`limited`。
+Environment 的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -5890,12 +6284,6 @@ Environment 启动时通过 pip 预装的 Python 包。
 
 取值固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`config.setup_script`
-
-每个 Session 沙箱启动时执行的脚本。
-
 **spec** `string`  |  资源规格
 
 `config.spec`
@@ -5938,7 +6326,13 @@ Environment 的自定义业务属性，以字符串键值对形式返回。
 
 **scene** `string`  |  场景标记
 
-Environment 所属的业务场景。可选值：`default`、`dreams`。
+Environment 所属的业务场景。
+
+取值说明：
+
+* `default`：普通场景。
+
+* `dreams`：Dream 记忆整理任务场景。
 
 **tag** `string`  |  资源来源
 
@@ -5998,1706 +6392,6 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 ---
 
-<a id="doc-2856965"></a>
-
-## Environments / 沙箱实例 / 沙箱快照 / 创建沙箱快照
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856965?lang=zh](https://docs.volcengine.com/docs/82379/2856965?lang=zh)
-
-`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots`
-
-创建独立快照。从沙箱实例创建时，保存实例磁盘和平台 uploads/outputs 内容；传入环境配置 ID 时，平台按该环境配置构建快照。快照是独立资源，不依赖业务 Session，可通过 [从快照恢复实例](https://ark.volcengine.com/region:cn-beijing/docs/restore-sandbox-snapshot-api) 创建新实例。
-
-> **说明**
-
-* > `sandbox_instance_id` 和 `environment_id` 二选一，必须且只能提供一个。
-
-* > 外部 TOS 内容不复制，只冻结挂载声明，恢复时重新授权。
-
-* > 业务进程和网络连接不属于恢复保证。
-
-* > 即使模板没有安装包也会创建真实快照。
-
-* > `Idempotency-Key` 保证幂等；相同幂等键和参数重试不会重复创建快照。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Header 参数
-
-> 在 HTTP 请求头中传入。
-
-**Idempotency\-Key** `string` `必选`  |  幂等键
-
-幂等键，保证重复请求不会创建多个快照。键长度 1～128 个字符，仅允许 ASCII 可打印字符。
-
-### Body 参数
-
-**name** `string` `必选`  |  快照名称
-
-快照名称，创建时指定，用于识别快照。长度 1～64 个字符。
-
-**environment_id** `string`  |  环境配置来源
-
-环境配置来源的自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。与 `sandbox_instance_id` 二选一。
-
-**sandbox_instance_id** `string`  |  沙箱实例 ID
-
-现有沙箱实例 ID，如 `sbi-` 开头。与 `environment_id` 二选一。
-
-## 响应参数
-
-**config_snapshot** `object`  |  配置快照
-
-快照冻结的配置快照。
-
-**type** `string`  |  环境类型
-
-`config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-快照创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**expires_at** `string`  |  到期时间
-
-快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
-
-**id** `string`  |  快照 ID
-
-快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
-
-**name** `string`  |  快照名称
-
-快照名称，创建时指定，用于识别快照。
-
-**status** `string`  |  快照状态
-
-快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
-
-**type** `string`  |  资源类型
-
-资源类型，固定为 `sandbox_snapshot`。
-
-**updated_at** `string`  |  更新时间
-
-快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境配置来源
-
-环境配置来源的自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。与 `sandbox_instance_id` 二选一。
-
-**error** `object`  |  错误信息
-
-快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
-
-**code** `string`  |  错误码
-
-`error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`error.message`
-
-错误详情描述。
-
-**sandbox_instance_id** `string`  |  沙箱实例 ID
-
-快照来源的沙箱实例 ID。与 `environment_id` 二选一。
-
----
-
-<a id="doc-2856966"></a>
-
-## Environments / 沙箱实例 / 沙箱快照 / 查询沙箱快照列表
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856966?lang=zh](https://docs.volcengine.com/docs/82379/2856966?lang=zh)
-
-`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots`
-
-列出当前账号和项目下的独立快照，支持按状态、环境配置或沙箱实例筛选，按创建时间倒序排列。
-
-> **说明**
-
-* > `environment_id` 和 `sandbox_instance_id` 可分别用于筛选环境配置来源或实例来源。
-
-* > 分页使用服务端返回的 `next_page` 游标，后续页需保持相同筛选条件。
-
-* > 无快照时返回空数组。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Query 参数
-
-> 在 URL Query String 中传入。
-
-**environment_id** `string`  |  Environment ID
-
-按环境配置来源筛选。
-
-**limit** `integer` `默认值 20`  |  每页条数
-
-每页条数。范围 1～100，省略时使用。
-
-**取值范围**：`[1, 100]`
-
-**page** `string`  |  分页游标
-
-分页游标。首次查询时省略；后续查询将上一页响应中的 `next_page` 原样传入，不要解析或修改。`next_page` 为空字符串时表示没有更多结果。
-
-**sandbox_instance_id** `string`  |  沙箱实例 ID
-
-按快照来源的沙箱实例 ID 筛选，如 `sbi-` 开头。
-
-**status** `string`  |  快照状态
-
-按快照状态筛选：`creating`、`ready`、`failed`、`deleting`、`expired`、`deleted`。省略时列出所有可见状态。
-
-## 响应参数
-
-**data** `object[]`  |  快照列表
-
-当前页的快照列表。无结果时为空数组。
-
-**config_snapshot** `object`  |  配置快照
-
-`data.config_snapshot`
-
-快照冻结的配置快照。
-
-**type** `string`  |  环境类型
-
-`data.config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`data.config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`data.config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`data.config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`data.config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`data.config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`data.config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`data.config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`data.config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`data.config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`data.config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`data.config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`data.config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`data.config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`data.config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`data.config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`data.config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`data.config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`data.config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`data.config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`data.config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`data.config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`data.config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`data.config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`data.config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`data.config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`data.config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`data.config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`data.config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-`data.created_at`
-
-快照创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**expires_at** `string`  |  到期时间
-
-`data.expires_at`
-
-快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
-
-**id** `string`  |  快照 ID
-
-`data.id`
-
-快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
-
-**name** `string`  |  快照名称
-
-`data.name`
-
-快照名称，创建时指定，用于识别快照。
-
-**status** `string`  |  快照状态
-
-`data.status`
-
-快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
-
-**type** `string`  |  资源类型
-
-`data.type`
-
-资源类型，固定为 `sandbox_snapshot`。
-
-**updated_at** `string`  |  更新时间
-
-`data.updated_at`
-
-快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境配置来源
-
-`data.environment_id`
-
-环境配置来源的自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。与 `sandbox_instance_id` 二选一。
-
-**error** `object`  |  错误信息
-
-`data.error`
-
-快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
-
-**code** `string`  |  错误码
-
-`data.error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`data.error.message`
-
-错误详情描述。
-
-**sandbox_instance_id** `string`  |  实例来源
-
-`data.sandbox_instance_id`
-
-快照来源的沙箱实例 ID。与 `environment_id` 二选一。
-
-**next_page** `string`  |  下一页游标
-
-下一页游标。空字符串表示没有更多结果。
-
----
-
-<a id="doc-2856968"></a>
-
-## Environments / 沙箱实例 / 沙箱快照 / 删除沙箱快照
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856968?lang=zh](https://docs.volcengine.com/docs/82379/2856968?lang=zh)
-
-`DELETE https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}`
-
-删除指定独立快照。删除是不可逆操作，快照删除后无法再用于恢复实例。
-
-> **说明**
-
-* > 删除快照不影响正在运行的沙箱实例。
-
-* > 需要保留快照内容时，先确认不再需要恢复再删除。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**id** `string` `必选`  |  快照 ID
-
-快照 ID，可从创建快照或快照列表的响应中获取。
-
-## 响应参数
-
-**config_snapshot** `object`  |  配置快照
-
-快照冻结的配置快照。
-
-**type** `string`  |  环境类型
-
-`config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-快照创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**expires_at** `string`  |  到期时间
-
-快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
-
-**id** `string`  |  快照 ID
-
-快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
-
-**name** `string`  |  快照名称
-
-快照名称，创建时指定，用于识别快照。
-
-**status** `string`  |  快照状态
-
-快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
-
-**type** `string`  |  资源类型
-
-资源类型，固定为 `sandbox_snapshot`。
-
-**updated_at** `string`  |  更新时间
-
-快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境配置来源
-
-环境配置来源的自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。与 `sandbox_instance_id` 二选一。
-
-**error** `object`  |  错误信息
-
-快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
-
-**code** `string`  |  错误码
-
-`error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`error.message`
-
-错误详情描述。
-
-**sandbox_instance_id** `string`  |  实例来源
-
-快照来源的沙箱实例 ID。与 `environment_id` 二选一。
-
----
-
-<a id="doc-2856967"></a>
-
-## Environments / 沙箱实例 / 沙箱快照 / 查询沙箱快照详情
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856967?lang=zh](https://docs.volcengine.com/docs/82379/2856967?lang=zh)
-
-`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}`
-
-按快照 ID 查询单个独立快照的详细信息，包括状态、来源、配置快照和到期时间。快照 ID 可从创建快照或快照列表的响应中获取。
-
-> **说明**
-
-* > 快照默认从创建起保留 180 天，可通过响应中的 `expires_at` 确认到期时间。
-
-* > 快照不依赖业务 Session，Session 归档或删除不会影响快照。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**id** `string` `必选`  |  快照 ID
-
-快照 ID，可从创建快照或快照列表的响应中获取。
-
-## 响应参数
-
-**config_snapshot** `object`  |  配置快照
-
-快照冻结的配置快照。
-
-**type** `string`  |  环境类型
-
-`config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-快照创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**expires_at** `string`  |  到期时间
-
-快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
-
-**id** `string`  |  快照 ID
-
-快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
-
-**name** `string`  |  快照名称
-
-快照名称，创建时指定，用于识别快照。
-
-**status** `string`  |  快照状态
-
-快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
-
-**type** `string`  |  资源类型
-
-资源类型，固定为 `sandbox_snapshot`。
-
-**updated_at** `string`  |  更新时间
-
-快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境配置来源
-
-环境配置来源的自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。与 `sandbox_instance_id` 二选一。
-
-**error** `object`  |  错误信息
-
-快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
-
-**code** `string`  |  错误码
-
-`error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`error.message`
-
-错误详情描述。
-
-**sandbox_instance_id** `string`  |  实例来源
-
-快照来源的沙箱实例 ID。与 `environment_id` 二选一。
-
----
-
-<a id="doc-2856969"></a>
-
-## Environments / 沙箱实例 / 沙箱快照 / 从沙箱快照恢复实例
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856969?lang=zh](https://docs.volcengine.com/docs/82379/2856969?lang=zh)
-
-`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}/restore`
-
-基于指定快照创建新的独立沙箱实例。恢复始终产生新实例，不修改快照来源的旧实例。
-
-> **说明**
-
-* > 新实例不继承旧实例的业务 Session、Vault 或已签发凭据。
-
-* > 外部 TOS 内容不复制，恢复时按挂载声明重新授权。
-
-* > 业务进程和网络连接不恢复。
-
-* > `Idempotency-Key` 保证幂等；相同幂等键和参数重试不会创建多个实例。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**id** `string` `必选`  |  快照 ID
-
-快照 ID，可从创建快照或快照列表的响应中获取。
-
-### Header 参数
-
-> 在 HTTP 请求头中传入。
-
-**Idempotency\-Key** `string` `必选`  |  幂等键
-
-幂等键，保证重复请求不会创建多个实例。键长度 1～128 个字符，仅允许 ASCII 可打印字符。
-
-### Body 参数
-
-**name** `string` `必选`  |  实例名称
-
-新实例名称。长度 1～64 个字符。
-
-**description** `string`  |  实例说明
-
-新实例的说明信息。
-
-**metadata** `object`  |  元数据
-
-新实例的自定义键值对，值类型为字符串。
-
-**ttl_seconds** `integer` `默认值 86400`  |  静默超时
-
-新实例无活跃会话时连续空闲的秒数。范围 60～604800，省略时使用。
-
-**取值范围**：`[60, 604800]`
-
-## 响应参数
-
-**config_snapshot** `object`  |  配置快照
-
-创建时冻结的配置快照。后续模板变更不影响已有实例。
-
-**type** `string`  |  环境类型
-
-`config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-实例创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境 ID
-
-来源 Environment ID。从 Environment 创建时填写对应 ID；从模板创建时为空字符串。
-
-**expires_at** `string`  |  过期时间
-
-实例过期时间，采用 RFC 3339 格式的 UTC 时间。到期后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
-
-**id** `string`  |  实例 ID
-
-实例 ID，格式为 `sbi-` 开头的字符串。
-
-**max_expires_at** `string`  |  最长过期时间
-
-实例最长可延期的时间，采用 RFC 3339 格式的 UTC 时间。
-
-**name** `string`  |  实例名称
-
-实例名称，创建时指定，在账号下唯一。
-
-**runtime_status** `string`  |  运行状态
-
-物理运行状态。可能的值：
-
-* `initializing`：实例正在初始化，尚未就绪。
-
-* `running`：实例正常运行中。
-
-* `pausing`：正在执行暂停操作。
-
-* `paused`：已暂停，不占用运行资源。
-
-* `resuming`：正在执行恢复操作。
-
-* `failed`：运行异常。
-
-* `deleting`：正在执行删除操作。
-
-* `deleted`：已删除。
-
-**status** `string`  |  生命周期状态
-
-实例生命周期状态。`restoring` 表示从快照恢复中，`creating` 表示创建中，`ready` 表示就绪，`error` 表示失败，`deleting` 表示删除中，`deleted` 表示已删除。
-
-**ttl_seconds** `integer`  |  静默超时
-
-无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
-
-**type** `string`  |  对象类型
-
-响应对象的类型标识，固定为 `sandbox_instance`。
-
-**updated_at** `string`  |  更新时间
-
-实例最后更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**description** `string`  |  实例描述
-
-实例的用途说明。
-
-**error** `object`  |  错误信息
-
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
-
-**code** `string`  |  错误码
-
-`error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`error.message`
-
-错误详情描述。
-
-**expiration_policy** `string`  |  到期策略
-
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
-
-**metadata** `object`  |  自定义元数据
-
-自定义元数据，以字符串键值对形式返回。
-
-**pause_reason** `string`  |  暂停原因
-
-暂停原因。仅暂停中或已暂停时返回。可能的值：`manual`（手动暂停）、`ttl`（超时自动暂停）、`platform`（平台触发）。
-
-**runtime** `string`  |  运行时类型
-
-沙箱运行时类型。`loop` 为默认运行时；旧实例未记录运行时类型时，该字段可能不返回。
-
-**template_id** `string`  |  模板 ID
-
-来源模板 ID。从模板创建时返回对应 ID。
-
-**template_version** `string`  |  模板版本
-
-冻结的模板版本号。
-
----
-
-<a id="doc-2856970"></a>
-
-## Environments / 沙箱实例 / 沙箱指标 / 批量查询沙箱最新指标
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856970?lang=zh](https://docs.volcengine.com/docs/82379/2856970?lang=zh)
-
-`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/metrics`
-
-按实例 ID 批量查询独立沙箱实例的最新资源采样，返回每个实例的 CPU、内存和磁盘指标。
-
-> **说明**
-
-* > 一次最多查询 100 个实例，ID 不能重复。
-
-* > 没有可用样本的实例不会返回指标数据。
-
-* > 已暂停的实例可能没有最新采样。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Query 参数
-
-> 在 URL Query String 中传入。
-
-**ids** `string[]` `必选`  |  实例 ID 列表
-
-沙箱实例 ID 列表，如 `sbi-` 开头。数量 1～100，ID 不能重复。
-
-每个实例 ID 单独传一个 `ids` 参数，例如 `?ids=sbi-xxxx&ids=sbi-yyyy`；不要用逗号把多个 ID 拼成一个参数。
-
-## 响应参数
-
-**data** `object`  |  指标结果
-
-以实例 ID 为键的指标对象。每个值为一次资源采样；没有可用样本的实例不出现。
-
-**cpu_count** `number`  |  CPU 核数
-
-`data.cpu_count`
-
-CPU 核数，单位为核心。
-
-**cpu_used_pct** `number`  |  CPU 使用率
-
-`data.cpu_used_pct`
-
-CPU 使用率百分比。
-
-**disk_total** `number`  |  总磁盘
-
-`data.disk_total`
-
-总磁盘空间，单位字节。
-
-**disk_used** `number`  |  已用磁盘
-
-`data.disk_used`
-
-已用磁盘空间，单位字节。
-
-**mem_cache** `number`  |  缓存内存
-
-`data.mem_cache`
-
-缓存内存，单位字节。
-
-**mem_total** `number`  |  总内存
-
-`data.mem_total`
-
-总内存，单位字节。
-
-**mem_used** `number`  |  已用内存
-
-`data.mem_used`
-
-已用内存，单位字节。
-
-**timestamp** `string`  |  采样时间
-
-`data.timestamp`
-
-采样时间，采用 RFC 3339 格式的 UTC 时间。
-
-**timestamp_unix** `number`  |  采样时间戳
-
-`data.timestamp_unix`
-
-采样时间，Unix 时间戳（秒）。
-
----
-
-<a id="doc-2856971"></a>
-
-## Environments / 沙箱实例 / 沙箱指标 / 查询沙箱实例的历史指标
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856971?lang=zh](https://docs.volcengine.com/docs/82379/2856971?lang=zh)
-
-`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/metrics`
-
-查询单个独立沙箱实例的资源采样时间序列，可按时间范围过滤。返回按采样时间排列的 CPU、内存和磁盘指标。
-
-> **说明**
-
-* > `start` 和 `end` 为 Unix 时间戳，单位为秒，与响应中的 `timestamp_unix` 一致。
-
-* > 省略时间范围时返回服务端默认窗口内的采样。
-
-* > 没有可用样本时返回空数组。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**id** `string` `必选`  |  实例 ID
-
-沙箱实例 ID，如 `sbi-` 开头。
-
-### Query 参数
-
-> 在 URL Query String 中传入。
-
-**end** `integer`  |  结束时间
-
-结束时间，Unix 时间戳，单位为秒。
-
-**最小值**：`0`
-
-**start** `integer`  |  起始时间
-
-起始时间，Unix 时间戳，单位为秒。
-
-**最小值**：`0`
-
-## 响应参数
-
-**data** `object[]`  |  指标采样
-
-指标采样数组，按采样时间排列。没有可用样本时为空数组。
-
-**cpu_count** `number`  |  CPU 核数
-
-`data.cpu_count`
-
-CPU 核数，单位为核心。
-
-**cpu_used_pct** `number`  |  CPU 使用率
-
-`data.cpu_used_pct`
-
-CPU 使用率百分比。
-
-**disk_total** `number`  |  总磁盘
-
-`data.disk_total`
-
-总磁盘空间，单位字节。
-
-**disk_used** `number`  |  已用磁盘
-
-`data.disk_used`
-
-已用磁盘空间，单位字节。
-
-**mem_cache** `number`  |  缓存内存
-
-`data.mem_cache`
-
-缓存内存，单位字节。
-
-**mem_total** `number`  |  总内存
-
-`data.mem_total`
-
-总内存，单位字节。
-
-**mem_used** `number`  |  已用内存
-
-`data.mem_used`
-
-已用内存，单位字节。
-
-**timestamp** `string`  |  采样时间
-
-`data.timestamp`
-
-采样时间，采用 RFC 3339 格式的 UTC 时间。
-
-**timestamp_unix** `number`  |  采样时间戳
-
-`data.timestamp_unix`
-
-采样时间，Unix 时间戳（秒）。
-
----
-
 <a id="doc-2856956"></a>
 
 ## Environments / 沙箱实例 / 创建独立沙箱实例
@@ -7708,7 +6402,7 @@ CPU 使用率百分比。
 
 从 Environment 创建独立的沙箱实例。每个实例拥有独立的运行环境、文件系统和生命周期，不依赖于业务 Session。创建成功后返回实例 ID（`sbi-` 开头），可用于将 Session 绑定到该沙箱实例。
 
-独立沙箱实例的生命周期由 `ttl_seconds` 和 `expiration_policy` 控制：无活跃会话后连续静默达到指定时长时，`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。业务可通过 [更新会话绑定](https://ark.volcengine.com/region:cn-beijing/docs/update-session-api) 将已有会话切换到独立沙箱实例。
+独立沙箱实例的生命周期由 `ttl_seconds` 和 `expiration_policy` 控制：无活跃会话后连续静默达到指定时长时，`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
 
 > **说明**
 
@@ -7717,6 +6411,8 @@ CPU 使用率百分比。
 * > 新增接入建议使用 `environment_id`。预置环境的 ID 可从控制台环境页面的环境配置 \> 预置环境页签查看。
 
 * > 通过 `config_overrides` 可在创建时覆盖来源 Environment 的环境变量、网络策略、运行规格和挂载配置。
+
+* > 沙箱绑定在会话创建时固定，已有会话不能切换到其他沙箱实例；如需绑定，请在创建会话时指定。
 
 * > 创建请求的 `Idempotency-Key` 保证幂等。重复使用同一个幂等键会返回首次创建的实例，不会重复创建。使用同一个幂等键但传入不同的请求参数时，服务端返回 409 `Conflict`。
 
@@ -7782,7 +6478,7 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_overrides.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **region** `string` `必选`  |  区域
 
@@ -7794,7 +6490,7 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `config_overrides.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。省略时挂载 Bucket 根目录。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。省略时挂载 Bucket 根目录。未以 `/` 结尾时服务端自动补齐。
 
 **type** `string`  |  挂载类型
 
@@ -7814,6 +6510,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
 
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
 **allow_package_managers** `boolean`  |  允许包管理器
 
 `config_overrides.networking.allow_package_managers`
@@ -7824,13 +6526,21 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `config_overrides.networking.allowed_hosts`
 
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
 
 **spec** `string`  |  规格覆盖
 
 `config_overrides.spec`
 
 运行规格覆盖。可选 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **description** `string`  |  实例描述
 
@@ -7842,7 +6552,13 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 **expiration_policy** `string` `默认值 pause`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。通过 `template_id` 创建的共享沙箱实例只支持 `pause`。
+业务 TTL 到期后的处理方式。通过 `template_id` 创建的共享沙箱实例只支持 `pause`。
+
+取值说明：
+
+* `pause`（默认）：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -7918,7 +6634,7 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **region** `string`  |  区域
 
@@ -7930,7 +6646,7 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。省略时挂载 Bucket 根目录。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。省略时挂载 Bucket 根目录。未以 `/` 结尾时服务端自动补齐。
 
 **type** `string`  |  挂载类型
 
@@ -7950,6 +6666,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
 
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
 **allow_package_managers** `boolean`  |  允许包管理器
 
 `config_snapshot.networking.allow_package_managers`
@@ -7960,7 +6682,11 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `config_snapshot.networking.allowed_hosts`
 
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
 
 **packages** `object`  |  依赖包
 
@@ -8010,17 +6736,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -8068,7 +6792,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **name** `string`  |  实例名称
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -8112,7 +6836,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error** `object`  |  错误信息
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -8128,7 +6852,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **expiration_policy** `string` `默认值 pause`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`（默认）：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -8144,383 +6874,11 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **template_id** `string`  |  模板 ID
 
-来源模板 ID。使用 `template_id` 创建时返回对应 ID；使用 `environment_id` 引用预置环境创建实例时，可能返回内部冻结的来源模板 ID。
+来源模板 ID。使用 `template_id` 创建时返回对应 ID；使用 `environment_id` 引用预置环境创建实例时，返回对应的来源模板 ID。
 
 **template_version** `string`  |  模板版本
 
-冻结的模板版本号。使用 `environment_id` 引用预置环境创建实例时，返回内部冻结的版本。
-
----
-
-<a id="doc-2856959"></a>
-
-## Environments / 沙箱实例 / 更新沙箱实例
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856959?lang=zh](https://docs.volcengine.com/docs/82379/2856959?lang=zh)
-
-`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}`
-
-更新指定独立沙箱实例的可变字段。省略的字段保留原值。
-
-> **说明**
-
-* > `ttl_seconds` 与 `expires_at` 互斥，只能提供其一。
-
-* > 调整到期策略或 TTL 不会唤醒已暂停的实例。
-
-* > 更新网络策略不会重建运行进程；暂停实例保存策略且不唤醒。
-
-* > 已开始删除的实例不可修改。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**id** `string` `必选`  |  沙箱实例 ID
-
-沙箱实例 ID，如 `sbi-` 开头。
-
-### Body 参数
-
-**description** `string`  |  实例描述
-
-实例用途说明。
-
-**expiration_policy** `string`  |  到期策略
-
-更新业务到期策略；省略保留当前值，不重置空闲计时、不唤醒暂停实例。已开始删除的实例不可修改。可选值：`pause`、`delete`。
-
-**expires_at** `string`  |  过期时间
-
-实例过期时间，RFC 3339 格式的 UTC 时间。与 `ttl_seconds` 互斥，只能提供其一。
-
-**metadata** `object`  |  自定义元数据
-
-自定义元数据，以字符串键值对形式返回。
-
-**name** `string`  |  实例名称
-
-新的实例名称。
-
-**networking** `object`  |  网络策略
-
-更新实例网络策略，不重建运行进程；暂停实例保存策略且不唤醒。
-
-**type** `string` `必选`  |  出网策略类型
-
-`networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**ttl_seconds** `integer`  |  静默超时
-
-无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。与 `expires_at` 互斥，只能提供其一。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。
-
-**取值范围**：`[60, 604800]`
-
-## 响应参数
-
-**config_snapshot** `object`  |  配置快照
-
-创建时冻结的配置快照。后续模板变更不影响已有实例。
-
-**type** `string`  |  环境类型
-
-`config_snapshot.type`
-
-运行环境类型。沙箱实例固定为 `cloud`。
-
-**build_script** `string`  |  构建脚本
-
-`config_snapshot.build_script`
-
-在依赖包安装后执行的构建脚本。空字符串表示清空。
-
-**env** `object`  |  环境变量
-
-`config_snapshot.env`
-
-容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
-
-**mounts** `object[]`  |  挂载配置
-
-`config_snapshot.mounts`
-
-独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
-
-**access** `string`  |  访问权限
-
-`config_snapshot.mounts.access`
-
-挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.mounts.bucket`
-
-TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
-
-**mount_id** `string`  |  挂载 ID
-
-`config_snapshot.mounts.mount_id`
-
-挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
-
-**mount_path** `string`  |  挂载路径
-
-`config_snapshot.mounts.mount_path`
-
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.mounts.prefix`
-
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
-
-**region** `string`  |  区域
-
-`config_snapshot.mounts.region`
-
-TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
-
-**type** `string`  |  挂载类型
-
-`config_snapshot.mounts.type`
-
-挂载类型。固定为 `tos`，可省略。
-
-**networking** `object`  |  出网策略
-
-`config_snapshot.networking`
-
-出网策略配置。
-
-**type** `string`  |  出网策略类型
-
-`config_snapshot.networking.type`
-
-出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`config_snapshot.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
-
-**allowed_hosts** `string[]`  |  放行域名
-
-`config_snapshot.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
-
-**packages** `object`  |  依赖包
-
-`config_snapshot.packages`
-
-启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
-
-**apt** `string[]`  |  apt 包
-
-`config_snapshot.packages.apt`
-
-通过 apt 安装的系统包列表。
-
-**cargo** `string[]`  |  cargo 包
-
-`config_snapshot.packages.cargo`
-
-通过 cargo 安装的 Rust 包列表。
-
-**gem** `string[]`  |  gem 包
-
-`config_snapshot.packages.gem`
-
-通过 gem 安装的 Ruby 包列表。
-
-**go** `string[]`  |  go 包
-
-`config_snapshot.packages.go`
-
-通过 go install 安装的 Go 包列表。
-
-**npm** `string[]`  |  npm 包
-
-`config_snapshot.packages.npm`
-
-通过 npm 安装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`config_snapshot.packages.pip`
-
-通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
-
-**type** `string`  |  配置类型
-
-`config_snapshot.packages.type`
-
-固定为 `packages`，表示依赖包配置。
-
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
-**spec** `string`  |  运行规格
-
-`config_snapshot.spec`
-
-冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
-
-**template_id** `string`  |  模板 ID
-
-`config_snapshot.template_id`
-
-镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
-
-**tos** `object`  |  产物存储
-
-`config_snapshot.tos`
-
-产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
-
-**bucket** `string`  |  Bucket
-
-`config_snapshot.tos.bucket`
-
-TOS Bucket 名称，长度不超过 63 个字符。
-
-**prefix** `string`  |  前缀
-
-`config_snapshot.tos.prefix`
-
-对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
-
-**created_at** `string`  |  创建时间
-
-实例创建时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment_id** `string`  |  环境 ID
-
-来源 Environment ID。从 Environment 创建时填写对应 ID；从模板创建时为空字符串。
-
-**expires_at** `string`  |  过期时间
-
-实例过期时间，采用 RFC 3339 格式的 UTC 时间。到期后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
-
-**id** `string`  |  实例 ID
-
-实例 ID，格式为 `sbi-` 开头的字符串。
-
-**max_expires_at** `string`  |  最长过期时间
-
-实例最长可延期的时间，采用 RFC 3339 格式的 UTC 时间。
-
-**name** `string`  |  实例名称
-
-实例名称，创建时指定，在账号下唯一。
-
-**runtime_status** `string`  |  运行状态
-
-物理运行状态。可能的值：
-
-* `initializing`：实例正在初始化，尚未就绪。
-
-* `running`：实例正常运行中。
-
-* `pausing`：正在执行暂停操作。
-
-* `paused`：已暂停，不占用运行资源。
-
-* `resuming`：正在执行恢复操作。
-
-* `failed`：运行异常。
-
-* `deleting`：正在执行删除操作。
-
-* `deleted`：已删除。
-
-**status** `string`  |  生命周期状态
-
-实例生命周期状态。`restoring` 表示从快照恢复中，`creating` 表示创建中，`ready` 表示就绪，`error` 表示失败，`deleting` 表示删除中，`deleted` 表示已删除。
-
-**ttl_seconds** `integer`  |  静默超时
-
-无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
-
-**type** `string`  |  对象类型
-
-响应对象的类型标识，固定为 `sandbox_instance`。
-
-**updated_at** `string`  |  更新时间
-
-实例最后更新时间，采用 RFC 3339 格式的 UTC 时间。
-
-**description** `string`  |  实例描述
-
-实例的用途说明。
-
-**error** `object`  |  错误信息
-
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
-
-**code** `string`  |  错误码
-
-`error.code`
-
-错误码，标识失败原因，例如 `InternalServiceError`。
-
-**message** `string`  |  错误信息
-
-`error.message`
-
-错误详情描述。
-
-**expiration_policy** `string`  |  到期策略
-
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
-
-**metadata** `object`  |  自定义元数据
-
-自定义元数据，以字符串键值对形式返回。
-
-**pause_reason** `string`  |  暂停原因
-
-暂停原因。仅暂停中或已暂停时返回。可能的值：`manual`（手动暂停）、`ttl`（超时自动暂停）、`platform`（平台触发）。
-
-**runtime** `string`  |  运行时类型
-
-沙箱运行时类型。`loop` 为默认运行时；旧实例未记录运行时类型时，该字段可能不返回。
-
-**template_id** `string`  |  模板 ID
-
-来源模板 ID。从模板创建时返回对应 ID。
-
-**template_version** `string`  |  模板版本
-
-冻结的模板版本号。
+模板版本号。使用 `environment_id` 引用预置环境创建实例时，返回对应的模板版本。
 
 ---
 
@@ -8532,7 +6890,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances`
 
-列出当前账号、项目内的独立沙箱实例。支持按状态过滤和分页查询。查询操作不会影响实例运行状态，已暂停的实例仍出现在列表中。
+列出当前账号、项目内的独立沙箱实例，结果按创建时间倒序排列。支持按状态过滤和分页查询。查询操作不会影响实例运行状态，已暂停的实例仍出现在列表中。
 
 > **说明**
 
@@ -8562,7 +6920,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **limit** `integer` `默认值 20`  |  每页条数
 
-每页条数。范围 1～100，省略使用。
+分页查询时每页返回的条数。
 
 **取值范围**：`[1, 100]`
 
@@ -8577,6 +6935,20 @@ TOS Bucket 名称，长度不超过 63 个字符。
 **status** `string`  |  生命周期状态
 
 按生命周期状态过滤。支持的值：`restoring`、`creating`、`ready`、`error`、`deleting`、`deleted`。空值表示返回全部。
+
+取值说明：
+
+* `restoring`：恢复中。
+
+* `creating`：创建中。
+
+* `ready`：可用。
+
+* `error`：错误。
+
+* `deleting`：删除中。
+
+* `deleted`：已删除。
 
 ## 响应参数
 
@@ -8636,13 +7008,13 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `data.config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **prefix** `string`  |  前缀
 
 `data.config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
 
 **region** `string`  |  区域
 
@@ -8668,6 +7040,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
 
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
 **allow_package_managers** `boolean`  |  允许包管理器
 
 `data.config_snapshot.networking.allow_package_managers`
@@ -8678,7 +7056,11 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `data.config_snapshot.networking.allowed_hosts`
 
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
 
 **packages** `object`  |  依赖包
 
@@ -8728,17 +7110,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`data.config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `data.config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -8798,7 +7178,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `data.name`
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -8856,7 +7236,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `data.error`
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -8874,7 +7254,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `data.expiration_policy`
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -8996,13 +7382,13 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **prefix** `string`  |  前缀
 
 `config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
 
 **region** `string`  |  区域
 
@@ -9028,6 +7414,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
 
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
 **allow_package_managers** `boolean`  |  允许包管理器
 
 `config_snapshot.networking.allow_package_managers`
@@ -9038,7 +7430,11 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 `config_snapshot.networking.allowed_hosts`
 
-限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
 
 **packages** `object`  |  依赖包
 
@@ -9088,17 +7484,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -9146,7 +7540,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **name** `string`  |  实例名称
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -9190,7 +7584,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error** `object`  |  错误信息
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -9206,7 +7600,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **expiration_policy** `string`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -9230,21 +7630,31 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 ---
 
-<a id="doc-2856960"></a>
+<a id="doc-2856959"></a>
 
-## Environments / 沙箱实例 / 删除沙箱实例
+## Environments / 沙箱实例 / 更新沙箱实例
 
-> 来源：[https://docs.volcengine.com/docs/82379/2856960?lang=zh](https://docs.volcengine.com/docs/82379/2856960?lang=zh)
+> 来源：[https://docs.volcengine.com/docs/82379/2856959?lang=zh](https://docs.volcengine.com/docs/82379/2856959?lang=zh)
 
-`DELETE https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}`
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}`
 
-请求回收指定实例及其托管文件。仍在释放时返回 202 和实例对象，可查询回收进度；已释放时返回 204，无响应体。删除是不可逆操作，请确认实例不再需要。
+更新指定独立沙箱实例的可变字段。省略的字段保留原值。
 
 > **说明**
 
-* > 可选 `force` 参数强制执行删除。
+* > `ttl_seconds` 与 `expires_at` 互斥，只能提供其一。
 
-* > 删除成功后实例状态变为 `deleted`。
+* > 请求体至少需要提供一个可更新字段，空对象或空请求体返回 400 `InvalidParameter`。
+
+* > `expires_at` 必须在未来，且不超过当前时间后 23.5 小时。
+
+* > `metadata` 为全量覆盖：传入的键值对会替换现有元数据，传入 `{}` 清空全部元数据。
+
+* > 调整到期策略或 TTL 不会唤醒已暂停的实例。
+
+* > 更新网络策略不会重建运行进程；暂停实例保存策略且不唤醒。
+
+* > 已开始删除的实例不可修改。
 
 ## 鉴权
 
@@ -9262,13 +7672,71 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 沙箱实例 ID，如 `sbi-` 开头。
 
-### Query 参数
+### Body 参数
 
-> 在 URL Query String 中传入。
+**description** `string`  |  实例描述
 
-**force** `boolean` `默认值 false`  |  强制删除
+实例用途说明。
 
-是否强制删除。为 `true` 时跳过安全确认，直接回收实例及托管文件。
+**expiration_policy** `string`  |  到期策略
+
+更新业务到期策略；省略保留当前值，不重置空闲计时、不唤醒暂停实例。已开始删除的实例不可修改。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
+
+**expires_at** `string`  |  过期时间
+
+实例过期时间，RFC 3339 格式的 UTC 时间。与 `ttl_seconds` 互斥，只能提供其一。
+
+**metadata** `object`  |  自定义元数据
+
+自定义元数据，以字符串键值对形式传入。传入时整块覆盖现有 metadata；省略时保持不变；传空对象 `{}` 时清空全部键值对。
+
+**name** `string`  |  实例名称
+
+新的实例名称。
+
+**networking** `object`  |  网络策略
+
+更新实例网络策略，不重建运行进程；暂停实例保存策略且不唤醒。
+
+**type** `string` `必选`  |  出网策略类型
+
+`networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
+
+**ttl_seconds** `integer`  |  静默超时
+
+无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。与 `expires_at` 互斥，只能提供其一。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。
+
+**取值范围**：`[60, 604800]`
 
 ## 响应参数
 
@@ -9322,13 +7790,13 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **prefix** `string`  |  前缀
 
 `config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
 
 **region** `string`  |  区域
 
@@ -9353,6 +7821,352 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 `config_snapshot.networking.type`
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
+
+**packages** `object`  |  依赖包
+
+`config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+实例创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境 ID
+
+来源 Environment ID。从 Environment 创建时填写对应 ID；从模板创建时为空字符串。
+
+**expires_at** `string`  |  过期时间
+
+实例过期时间，采用 RFC 3339 格式的 UTC 时间。到期后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
+
+**id** `string`  |  实例 ID
+
+实例 ID，格式为 `sbi-` 开头的字符串。
+
+**max_expires_at** `string`  |  最长过期时间
+
+实例最长可延期的时间，采用 RFC 3339 格式的 UTC 时间。
+
+**name** `string`  |  实例名称
+
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
+
+**runtime_status** `string`  |  运行状态
+
+物理运行状态。可能的值：
+
+* `initializing`：实例正在初始化，尚未就绪。
+
+* `running`：实例正常运行中。
+
+* `pausing`：正在执行暂停操作。
+
+* `paused`：已暂停，不占用运行资源。
+
+* `resuming`：正在执行恢复操作。
+
+* `failed`：运行异常。
+
+* `deleting`：正在执行删除操作。
+
+* `deleted`：已删除。
+
+**status** `string`  |  生命周期状态
+
+实例生命周期状态。`restoring` 表示从快照恢复中，`creating` 表示创建中，`ready` 表示就绪，`error` 表示失败，`deleting` 表示删除中，`deleted` 表示已删除。
+
+**ttl_seconds** `integer`  |  静默超时
+
+无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
+
+**type** `string`  |  对象类型
+
+响应对象的类型标识，固定为 `sandbox_instance`。
+
+**updated_at** `string`  |  更新时间
+
+实例最后更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**description** `string`  |  实例描述
+
+实例的用途说明。
+
+**error** `object`  |  错误信息
+
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
+
+**code** `string`  |  错误码
+
+`error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`error.message`
+
+错误详情描述。
+
+**expiration_policy** `string`  |  到期策略
+
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
+
+**metadata** `object`  |  自定义元数据
+
+自定义元数据，以字符串键值对形式返回。
+
+**pause_reason** `string`  |  暂停原因
+
+暂停原因。仅暂停中或已暂停时返回。可能的值：`manual`（手动暂停）、`ttl`（超时自动暂停）、`platform`（平台触发）。
+
+**runtime** `string`  |  运行时类型
+
+沙箱运行时类型。`loop` 为默认运行时；旧实例未记录运行时类型时，该字段可能不返回。
+
+**template_id** `string`  |  模板 ID
+
+来源模板 ID。从模板创建时返回对应 ID。
+
+**template_version** `string`  |  模板版本
+
+冻结的模板版本号。
+
+---
+
+<a id="doc-2856960"></a>
+
+## Environments / 沙箱实例 / 删除沙箱实例
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856960?lang=zh](https://docs.volcengine.com/docs/82379/2856960?lang=zh)
+
+`DELETE https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}`
+
+请求回收指定实例及其托管文件。仍在释放时返回 202 和实例对象，可查询回收进度；已释放时返回 204，无响应体。删除是不可逆操作，请确认实例不再需要。
+
+> **说明**
+
+* > 可选 `force` 参数跳过运行中/排队中任务的检查；为 `true` 时，即使实例上仍有运行中或排队中的任务也会删除。存在绑定 Session 或正在创建快照时，即使 `force=true` 也会返回 409，需先删除绑定会话或等待任务结束。
+
+* > 删除成功后实例状态变为 `deleted`。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**force** `boolean` `默认值 false`  |  强制删除
+
+是否跳过运行中/排队中任务的检查。为 `true` 时，即使实例上仍有运行中或排队中的任务也会删除；存在绑定 Session 或正在创建快照时仍返回 409。
+
+## 响应参数
+
+**config_snapshot** `object`  |  配置快照
+
+创建时冻结的配置快照。后续模板变更不影响已有实例。
+
+**type** `string`  |  环境类型
+
+`config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -9414,17 +8228,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -9472,7 +8284,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **name** `string`  |  实例名称
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -9516,7 +8328,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error** `object`  |  错误信息
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -9532,7 +8344,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **expiration_policy** `string`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -9573,6 +8391,8 @@ TOS Bucket 名称，长度不超过 63 个字符。
 * > `Idempotency-Key` 保证幂等；相同幂等键重试不会重复暂停。
 
 * > 可选 `force` 请求体参数强制执行暂停。
+
+* > 请求体必须是 JSON 对象；空请求体返回 400 `InvalidParameter`，没有参数时传 `{}`。
 
 ## 鉴权
 
@@ -9656,13 +8476,13 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **prefix** `string`  |  前缀
 
 `config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
 
 **region** `string`  |  区域
 
@@ -9687,6 +8507,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 `config_snapshot.networking.type`
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -9748,17 +8574,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -9806,7 +8630,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **name** `string`  |  实例名称
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -9850,7 +8674,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error** `object`  |  错误信息
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -9866,7 +8690,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **expiration_policy** `string`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -9907,6 +8737,8 @@ TOS Bucket 名称，长度不超过 63 个字符。
 * > `Idempotency-Key` 保证幂等；相同幂等键重试不会重复恢复。
 
 * > 可选 `ttl_seconds` 参数更改恢复后的空闲期限。
+
+* > 请求体必须是 JSON 对象；空请求体返回 400 `InvalidParameter`，没有参数时传 `{}`。
 
 ## 鉴权
 
@@ -9992,13 +8824,13 @@ TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和�
 
 `config_snapshot.mounts.mount_path`
 
-容器内的挂载路径，必须是规范化的绝对目录，例如 `/mnt/data`。不能包含 `..`、`//` 或控制字符。
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
 
 **prefix** `string`  |  前缀
 
 `config_snapshot.mounts.prefix`
 
-挂载对象前缀，必须是相对目录，不能包含反斜杠、控制字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
 
 **region** `string`  |  区域
 
@@ -10023,6 +8855,12 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 `config_snapshot.networking.type`
 
 出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -10084,17 +8922,15 @@ TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
 
 固定为 `packages`，表示依赖包配置。
 
-**setup_script** `string`  |  启动脚本
-
-`config_snapshot.setup_script`
-
-沙箱启动阶段执行的初始化脚本。留空或省略表示不执行。
-
 **spec** `string`  |  运行规格
 
 `config_snapshot.spec`
 
 冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -10142,7 +8978,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **name** `string`  |  实例名称
 
-实例名称，创建时指定，在账号下唯一。
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
 
 **runtime_status** `string`  |  运行状态
 
@@ -10186,7 +9022,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error** `object`  |  错误信息
 
-实例异步创建、运行或回收的失败原因。仅在实例进入 `error` 状态时返回。
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
 
 **code** `string`  |  错误码
 
@@ -10202,7 +9038,13 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **expiration_policy** `string`  |  到期策略
 
-业务 TTL 到期后的处理方式。`pause`（默认）暂停实例，`delete` 删除实例及共享文件。
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
 
 **metadata** `object`  |  自定义元数据
 
@@ -10223,6 +9065,46 @@ TOS Bucket 名称，长度不超过 63 个字符。
 **template_version** `string`  |  模板版本
 
 冻结的模板版本号。
+
+---
+
+<a id="doc-2856963"></a>
+
+## Environments / 沙箱实例 / 获取沙箱终端
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856963?lang=zh](https://docs.volcengine.com/docs/82379/2856963?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/terminal`
+
+为运行中的沙箱实例获取临时 WebSocket 连接地址。访问终端不会恢复已暂停实例或续期。返回值包含一次性访问凭证，请勿记录或缓存。
+
+> **说明**
+
+* > 终端 URL 含临时凭证，不应硬编码或持久存储，每次使用前重新获取。
+
+* > 仅运行中的实例可获取终端。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**url** `string`  |  终端 URL
+
+临时终端 WebSocket 连接地址，含访问凭证，不应持久存储。
 
 ---
 
@@ -10314,21 +9196,2379 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 ---
 
-<a id="doc-2856963"></a>
+<a id="doc-2880665"></a>
 
-## Environments / 沙箱实例 / 获取沙箱终端
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 调用 / 提交 CUA 调用
 
-> 来源：[https://docs.volcengine.com/docs/82379/2856963?lang=zh](https://docs.volcengine.com/docs/82379/2856963?lang=zh)
+> 来源：[https://docs.volcengine.com/docs/82379/2880665?lang=zh](https://docs.volcengine.com/docs/82379/2880665?lang=zh)
 
-`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/terminal`
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/invocations`
 
-为运行中的沙箱实例获取临时 WebSocket 连接地址。访问终端不会恢复已暂停实例或续期。返回值包含一次性访问凭证，请勿记录或缓存。
+提交一次不绑定上下文的调用。参数与提交任务基本一致，但不支持 `context_id` 和 `artifact_checks`。
 
 > **说明**
 
-* > 终端 URL 含临时凭证，不应硬编码或持久存储，每次使用前重新获取。
+* > `Idempotency-Key` 请求头或 body `idempotency_key` 二选一，必须提供其一。
 
-* > 仅运行中的实例可获取终端。
+* > 调用返回的 `invocation_id` 用于调用接口查询、回答和取消；需要连续上下文时使用上下文任务接口。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string`  |  幂等键
+
+幂等键。与 body `idempotency_key` 二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+### Body 参数
+
+**objective** `string` `必选`  |  任务目标
+
+自然语言任务目标。
+
+**disable_ask_user** `boolean`  |  禁止提问
+
+是否禁止调用向用户提问。
+
+**idempotency_key** `string`  |  幂等键
+
+幂等键。与 `Idempotency-Key` 请求头二选一，必须提供其一。
+
+**model_ref** `string`  |  模型引用
+
+CUA 模型引用。省略时使用实例默认模型。
+
+**title** `string`  |  调用标题
+
+调用标题，用于展示和识别。
+
+**wait_ms** `integer`  |  等待时长
+
+本次请求等待任务进展的最长毫秒数。设为 0 时异步受理并立即返回。
+
+**取值范围**：`[0, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880667"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 调用 / 回答 CUA 调用
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880667?lang=zh](https://docs.volcengine.com/docs/82379/2880667?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/invocations/{invocation_id}/answer`
+
+调用 `outcome` 为 `needs_input` 时，回答问题并继续执行。
+
+> **说明**
+
+* > `Idempotency-Key` 请求头或 body `idempotency_key` 二选一，必须提供其一。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**invocation_id** `string` `必选`  |  调用 ID
+
+调用 ID，即提交调用返回的 `invocation_id`。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string`  |  幂等键
+
+幂等键。与 body `idempotency_key` 二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+### Body 参数
+
+**answer** `string` `必选`  |  回答内容
+
+对调用问题的回答。
+
+**idempotency_key** `string`  |  幂等键
+
+幂等键。与 `Idempotency-Key` 请求头二选一，必须提供其一。
+
+**wait_ms** `integer`  |  等待时长
+
+本次请求等待进展的最长毫秒数。设为 0 时立即返回。
+
+**取值范围**：`[0, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880666"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 调用 / 查询 CUA 调用
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880666?lang=zh](https://docs.volcengine.com/docs/82379/2880666?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/invocations/{invocation_id}`
+
+查询调用当前阶段，返回结构与任务查询一致。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**invocation_id** `string` `必选`  |  调用 ID
+
+调用 ID，即提交调用返回的 `invocation_id`。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880668"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 调用 / 取消 CUA 调用
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880668?lang=zh](https://docs.volcengine.com/docs/82379/2880668?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/invocations/{invocation_id}/cancel`
+
+请求取消调用，返回取消受理状态和调用当前阶段。取消不销毁沙箱实例。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**invocation_id** `string` `必选`  |  调用 ID
+
+调用 ID，即提交调用返回的 `invocation_id`。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**agent_hint** `string`  |  取消说明
+
+`data.agent_hint`
+
+取消操作的说明。
+
+**cancel_requested** `boolean`  |  取消受理
+
+`data.cancel_requested`
+
+取消请求是否已受理。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务当前阶段。取消完成后为 `cancelled`。取值：`in_progress` / `needs_input` / `completed` / `failed` / `cancelled`。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880659"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 创建 CUA 上下文
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880659?lang=zh](https://docs.volcengine.com/docs/82379/2880659?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts`
+
+创建连续上下文。后续任务可在同一上下文中执行，共享对话历史和桌面操作记录。上下文固定属于一个沙箱实例，不能跨实例使用。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Body 参数
+
+**title** `string`  |  上下文标题
+
+上下文标题，用于展示和识别。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**context** `object`  |  上下文信息
+
+`data.context`
+
+上下文摘要信息，包含上下文 ID 和标题。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context.context_id`
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**title** `string`  |  上下文标题
+
+`data.context.title`
+
+上下文标题，创建时可指定，用于展示和识别。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+上下文 ID，与 `context.context_id` 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880660"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文列表
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880660?lang=zh](https://docs.volcengine.com/docs/82379/2880660?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts`
+
+列出指定 CUA 沙箱实例中创建的连续上下文。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**contexts** `object[]`  |  上下文列表
+
+`data.contexts`
+
+当前实例中的上下文列表，没有上下文时为空数组。
+
+**context_id** `string`  |  上下文 ID
+
+`data.contexts.context_id`
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**title** `string`  |  上下文标题
+
+`data.contexts.title`
+
+上下文标题，创建时可指定，用于展示和识别。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880661"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文详情
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880661?lang=zh](https://docs.volcengine.com/docs/82379/2880661?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts/{context_id}`
+
+查询指定 CUA 上下文的详细信息。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**context_id** `string` `必选`  |  上下文 ID
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**context** `object`  |  上下文信息
+
+`data.context`
+
+上下文摘要信息，包含上下文 ID 和标题。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context.context_id`
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**title** `string`  |  上下文标题
+
+`data.context.title`
+
+上下文标题，创建时可指定，用于展示和识别。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+上下文 ID，与 `context.context_id` 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880662"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 添加 CUA 上下文备注
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880662?lang=zh](https://docs.volcengine.com/docs/82379/2880662?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts/{context_id}/notes`
+
+向上下文追加一条文本备注，按追加顺序进入上下文时间线，后续任务可以读取。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**context_id** `string` `必选`  |  上下文 ID
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Body 参数
+
+**text** `string` `必选`  |  备注内容
+
+要追加的备注文本，按追加顺序进入上下文时间线。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**note** `object`  |  备注记录
+
+`data.note`
+
+追加的备注记录。结构由平台维护。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880663"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 查询 CUA 上下文时间线
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880663?lang=zh](https://docs.volcengine.com/docs/82379/2880663?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts/{context_id}/timeline`
+
+查询上下文中的交互时序事件，包括任务提交、回答和备注，按发生顺序返回。
+
+> **说明**
+
+* > 时间线有返回条数上限，超出时按平台策略截断。
+
+* > 事件结构由平台维护，不同版本可能扩展。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**context_id** `string` `必选`  |  上下文 ID
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**items** `object[]`  |  时间线事件
+
+`data.items`
+
+时间线事件列表。事件结构由平台维护，按发生顺序返回。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880664"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 上下文 / 在上下文中提交 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880664?lang=zh](https://docs.volcengine.com/docs/82379/2880664?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/contexts/{context_id}/tasks`
+
+在已有连续上下文中提交新任务。新任务使用新的任务 ID 和幂等键，可以读取上下文中的历史交互。
+
+> **说明**
+
+* > `Idempotency-Key` 请求头或 body `idempotency_key` 二选一，必须提供其一。
+
+* > 上下文由路径参数指定，请求体不需要 `context_id`。
+
+* > 任务响应中的 `context_id` 为该上下文 ID。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**context_id** `string` `必选`  |  上下文 ID
+
+上下文 ID，创建上下文时返回，用于定位上下文。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string`  |  幂等键
+
+幂等键。与 body `idempotency_key` 二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+### Body 参数
+
+**objective** `string` `必选`  |  任务目标
+
+自然语言任务目标，例如“打开 /workspace/input.xlsx，汇总各 Sheet 数据并保存为 summary.xlsx”。
+
+**artifact_checks** `object[]`  |  产物校验
+
+产物校验列表。任务完成前按路径校验产物字节的 sha256，摘要不匹配时任务失败，最多 8 项。
+
+**path** `string` `必选`  |  产物路径
+
+`artifact_checks.path`
+
+产物在沙箱中的路径。
+
+**sha256** `string` `必选`  |  sha256 摘要
+
+`artifact_checks.sha256`
+
+产物字节的 sha256 摘要，64 位小写十六进制。
+
+**disable_ask_user** `boolean`  |  禁止提问
+
+是否禁止任务向用户提问。设为 true 后，任务不会进入 `needs_input`。
+
+**idempotency_key** `string`  |  幂等键
+
+幂等键。与 `Idempotency-Key` 请求头二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+**model_ref** `string`  |  模型引用
+
+CUA 模型引用。省略时使用实例默认模型；实例未配置默认模型时使用平台默认模型。可通过[查询 CUA 可用模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-cua-models-api)获取。
+
+**title** `string`  |  任务标题
+
+任务标题，用于展示和识别。
+
+**wait_ms** `integer`  |  等待时长
+
+本次请求等待任务进展的最长毫秒数，取值范围 0～60000。设为 0 时异步受理并立即返回任务；大于 0 时在请求内等待。省略时由服务端处理。
+
+**取值范围**：`[0, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880651"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 提交 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880651?lang=zh](https://docs.volcengine.com/docs/82379/2880651?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks`
+
+提交自然语言目标到 CUA 沙箱实例，平台自动完成截图、模型推理、桌面操作和结果回传循环。
+
+> **说明**
+
+* > `Idempotency-Key` 请求头或 body `idempotency_key` 二选一，必须提供其一。
+
+* > `wait_ms` 设为 0 时异步受理并立即返回任务；提交超时且未拿到任务 ID 时，用同一幂等键重试。
+
+* > `model_ref` 省略时使用实例默认模型。
+
+* > 保存返回的 `invocation_id`，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string`  |  幂等键
+
+幂等键。与 body `idempotency_key` 二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+### Body 参数
+
+**objective** `string` `必选`  |  任务目标
+
+自然语言任务目标，例如“打开 /workspace/input.xlsx，汇总各 Sheet 数据并保存为 summary.xlsx”。
+
+**artifact_checks** `object[]`  |  产物校验
+
+产物校验列表。任务完成前按路径校验产物字节的 sha256，摘要不匹配时任务失败，最多 8 项。
+
+**path** `string` `必选`  |  产物路径
+
+`artifact_checks.path`
+
+产物在沙箱中的路径。
+
+**sha256** `string` `必选`  |  sha256 摘要
+
+`artifact_checks.sha256`
+
+产物字节的 sha256 摘要，64 位小写十六进制。
+
+**context_id** `string`  |  上下文 ID
+
+连续上下文 ID。填写后任务在该上下文中执行，共享对话历史。
+
+**disable_ask_user** `boolean`  |  禁止提问
+
+是否禁止任务向用户提问。设为 true 后，任务不会进入 `needs_input`。
+
+**idempotency_key** `string`  |  幂等键
+
+幂等键。与 `Idempotency-Key` 请求头二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+**model_ref** `string`  |  模型引用
+
+CUA 模型引用。省略时使用实例默认模型；实例未配置默认模型时使用平台默认模型。可通过[查询 CUA 可用模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-cua-models-api)获取。
+
+**title** `string`  |  任务标题
+
+任务标题，用于展示和识别。
+
+**wait_ms** `integer`  |  等待时长
+
+本次请求等待任务进展的最长毫秒数，取值范围 0～60000。设为 0 时异步受理并立即返回任务；大于 0 时在请求内等待。省略时由服务端处理。
+
+**取值范围**：`[0, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880652"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 查询 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880652?lang=zh](https://docs.volcengine.com/docs/82379/2880652?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}`
+
+查询 CUA 任务的当前阶段。通过 `outcome` 判断任务进展：`needs_input` 时回答任务，终态时读取结果。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880653"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 等待 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880653?lang=zh](https://docs.volcengine.com/docs/82379/2880653?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}/watch`
+
+长轮询等待任务阶段变化，最多等待 `wait_ms` 毫秒。
+
+> **说明**
+
+* > `outcome` 为 `in_progress` 时可以继续等待；`needs_input` 时回答任务；终态时直接使用返回结果。
+
+* > `wait_ms` 省略时使用服务端默认等待时长。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+### Body 参数
+
+**wait_ms** `integer`  |  等待时长
+
+本次等待的最长毫秒数，取值范围 1～60000。省略时使用服务端默认等待时长。
+
+**取值范围**：`[1, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880655"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 取消 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880655?lang=zh](https://docs.volcengine.com/docs/82379/2880655?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}/cancel`
+
+请求取消任务，返回取消受理状态和任务当前阶段。取消不销毁沙箱实例。
+
+> **说明**
+
+* > 取消是异步的：`cancel_requested` 表示请求已受理，用查询或等待接口确认任务进入 `cancelled`。
+
+* > 请求不需要请求体。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**agent_hint** `string`  |  取消说明
+
+`data.agent_hint`
+
+取消操作的说明。
+
+**cancel_requested** `boolean`  |  取消受理
+
+`data.cancel_requested`
+
+取消请求是否已受理。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务当前阶段。取消完成后为 `cancelled`。取值：`in_progress` / `needs_input` / `completed` / `failed` / `cancelled`。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880654"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 回答 CUA 任务
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880654?lang=zh](https://docs.volcengine.com/docs/82379/2880654?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}/answer`
+
+任务 `outcome` 为 `needs_input` 时，回答任务提出的问题，任务继续执行。待回答的问题见任务响应的 `input_request`。
+
+> **说明**
+
+* > `Idempotency-Key` 请求头或 body `idempotency_key` 二选一，必须提供其一。
+
+* > `wait_ms` 设为 0 时提交回答后立即返回；省略或大于 0 时等待任务继续执行。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string`  |  幂等键
+
+幂等键。与 body `idempotency_key` 二选一，必须提供其一；两者同时存在时，去除首尾空白后必须一致。
+
+### Body 参数
+
+**answer** `string` `必选`  |  回答内容
+
+对任务问题的回答。
+
+**idempotency_key** `string`  |  幂等键
+
+幂等键。与 `Idempotency-Key` 请求头二选一，必须提供其一。
+
+**wait_ms** `integer`  |  等待时长
+
+本次请求等待任务进展的最长毫秒数。设为 0 时立即返回。
+
+**取值范围**：`[0, 60000]`
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880657"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 查询 CUA 任务产物列表
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880657?lang=zh](https://docs.volcengine.com/docs/82379/2880657?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}/artifacts`
+
+查询任务生成的产物文件列表。每个产物包含下载地址 `content_url`，地址带临时鉴权，直接请求即可下载；也可以使用产物下载接口重新获取内容。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**artifacts** `object[]`  |  产物列表
+
+`data.artifacts`
+
+任务生成的产物列表，没有产物时为空数组。
+
+**content_url** `string`  |  下载地址
+
+`data.artifacts.content_url`
+
+产物下载地址。地址带临时鉴权，直接请求即可下载。
+
+**id** `string`  |  产物 ID
+
+`data.artifacts.id`
+
+产物 ID，用于下载产物内容。
+
+**mime_type** `string`  |  MIME 类型
+
+`data.artifacts.mime_type`
+
+产物 MIME 类型。
+
+**name** `string`  |  文件名
+
+`data.artifacts.name`
+
+产物文件名。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，与请求路径中的 sandbox_id 相同。
+
+**task_id** `string`  |  任务 ID
+
+`data.task_id`
+
+任务 ID，即提交任务返回的 invocation_id。
+
+**agent_hint** `string`  |  产物说明
+
+`data.agent_hint`
+
+平台返回的产物说明，提示如何获取或导出产物。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880656"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 获取 CUA 任务结果
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880656?lang=zh](https://docs.volcengine.com/docs/82379/2880656?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/tasks/{task_id}/result`
+
+获取任务的执行结果。任务进入终态后调用，返回与查询任务相同结构的任务对象，`result` 包含最终交付信息。
+
+> **说明**
+
+* > 任务未进入终态时返回当前阶段，`result` 仍为 null。
+
+* > 需要产物文件时，用产物列表接口获取下载地址。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+**task_id** `string` `必选`  |  任务 ID
+
+任务 ID，即提交任务返回的 `invocation_id`。
+
+## 响应参数
+
+**data** `object`  |  业务数据
+
+接口返回的业务数据，字段结构见下方 data 下的对象说明。
+
+**diagnostics** `object`  |  诊断信息
+
+`data.diagnostics`
+
+诊断信息。任务失败时用于定位原因。
+
+**input_request** `object`  |  待回答问题
+
+`data.input_request`
+
+待回答的问题。`needs_input` 时包含问题内容，其他阶段为 null。
+
+**invocation_id** `string`  |  任务 ID
+
+`data.invocation_id`
+
+任务 ID，即提交任务返回的 invocation_id。提交任务时返回，后续查询、等待、回答、取消和获取产物都把它作为任务 ID 使用。
+
+**next_action** `object`  |  下一步动作
+
+`data.next_action`
+
+平台建议的下一步动作。结构由平台维护。
+
+**outcome** `string`  |  任务阶段
+
+`data.outcome`
+
+任务阶段。`in_progress` 表示执行中；`needs_input` 表示等待回答；`completed` 表示已完成；`failed` 表示失败；`cancelled` 表示已取消。
+
+**platform** `object`  |  平台信息
+
+`data.platform`
+
+平台执行信息。结构由平台维护。
+
+**progress** `object`  |  执行进度
+
+`data.progress`
+
+执行进度。结构由平台维护，可能随版本扩展。
+
+**result** `object`  |  任务结果
+
+`data.result`
+
+任务结果。任务完成时包含最终交付信息，其他阶段为 null。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`data.sandbox_id`
+
+沙箱实例 ID，即创建实例时返回的 `sbi-` 开头 ID。
+
+**context_id** `string`  |  上下文 ID
+
+`data.context_id`
+
+任务所属的连续上下文 ID。仅在上下文中提交任务时返回。
+
+**model_selection** `object`  |  模型选择
+
+`data.model_selection`
+
+本次任务实际使用的模型选择信息。
+
+**catalog_revision** `string`  |  目录版本
+
+`data.model_selection.catalog_revision`
+
+模型目录版本。
+
+**execution_profile_ref** `string`  |  执行配置
+
+`data.model_selection.execution_profile_ref`
+
+执行配置引用。
+
+**model_ref** `string`  |  模型引用
+
+`data.model_selection.model_ref`
+
+实际使用的模型引用。
+
+**source** `string`  |  模型来源
+
+`data.model_selection.source`
+
+模型来源，例如请求指定或实例默认。
+
+**error** `object`  |  错误信息
+
+错误信息。成功时为 null；失败时包含错误码和错误说明。
+
+**ok** `boolean`  |  成功标识
+
+请求是否成功。成功时固定为 true。
+
+**request_id** `string`  |  请求 ID
+
+请求 ID，用于问题排查。
+
+---
+
+<a id="doc-2880658"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / CUA 任务 / 下载 CUA 任务产物
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880658?lang=zh](https://docs.volcengine.com/docs/82379/2880658?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua/v1/artifacts/{artifact_id}/content`
+
+按产物 ID 和任务 ID 下载产物内容，响应为原始字节流。
+
+> **说明**
+
+* > `task_id` 必须是产物所属的任务 ID。
+
+* > 响应 `Content-Disposition` 头包含文件名。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**artifact_id** `string` `必选`  |  产物 ID
+
+产物 ID，来自产物列表响应的 `artifacts[].id`。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**task_id** `string` `必选`  |  任务 ID
+
+产物所属的任务 ID，即提交任务返回的 `invocation_id`。
+
+## 响应参数
+
+本接口无特有的返回参数，成功时 HTTP 状态码为 `200`，返回结构中 `Result` 为空对象 `{}`。
+
+---
+
+<a id="doc-2880669"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / 桌面 MCP / 调用桌面 MCP
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880669?lang=zh](https://docs.volcengine.com/docs/82379/2880669?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua`
+
+Streamable HTTP 传输端点。向桌面 MCP 服务发送 JSON\-RPC 消息；工具清单和参数 schema 通过 MCP `tools/list` 获取，不同镜像支持的工具不同。
+
+> **说明**
+
+* > 首次请求返回 `Mcp-Session-Id` 响应头，后续请求需要携带该头。
+
+* > 请求体为 MCP JSON\-RPC 消息，`Content-Type: application/json`。
+
+* > `Accept` 需要同时声明 `application/json` 和 `text/event-stream`。
+
+* > 关闭会话不影响沙箱实例运行。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Accept** `string` `必选`  |  响应类型
+
+响应类型。需要同时声明 `application/json` 和 `text/event-stream`。
+
+**MCP\-Protocol\-Version** `string`  |  协议版本
+
+MCP 协议版本。会话建立后按服务端返回的版本携带。
+
+**Mcp\-Session\-Id** `string`  |  MCP 会话 ID
+
+要订阅的 MCP 会话 ID，首次调用 initialize 后从响应头 Mcp\-Session\-Id 获取。首次请求不需要携带，之后使用服务端返回的值。
+
+## 响应参数
+
+本接口无特有的返回参数，成功时 HTTP 状态码为 `200`，返回结构中 `Result` 为空对象 `{}`。
+
+---
+
+<a id="doc-2880670"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / 桌面 MCP / 订阅桌面 MCP 事件
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880670?lang=zh](https://docs.volcengine.com/docs/82379/2880670?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua`
+
+以 Server\-Sent Events 订阅桌面 MCP 服务的消息流。需要携带已建立的 `Mcp-Session-Id`。
+
+SSE 流中的事件是 MCP JSON\-RPC 通知，例如 `notifications/message`（服务端日志或进度）。其他通知类型和字段以 MCP 协议及 `initialize` 返回的 capabilities 为准；本接口不额外定义事件 schema。
+
+> **说明**
+
+* > 用 `Last-Event-ID` 从指定事件之后恢复订阅，避免重复消费。
+
+* > 连接关闭后重新订阅即可，不影响沙箱实例运行。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Accept** `string` `必选`  |  响应类型
+
+响应类型，固定为 `text/event-stream`。
+
+**MCP\-Protocol\-Version** `string` `必选`  |  协议版本
+
+MCP 协议版本。
+
+**Mcp\-Session\-Id** `string` `必选`  |  MCP 会话 ID
+
+要订阅的 MCP 会话 ID，首次调用 initialize 后从响应头 Mcp\-Session\-Id 获取。
+
+**Last\-Event\-ID** `string`  |  最后事件 ID
+
+最后收到的事件 ID。从该事件之后恢复订阅。
+
+## 响应参数
+
+本接口无特有的返回参数，成功时 HTTP 状态码为 `200`，返回结构中 `Result` 为空对象 `{}`。
+
+---
+
+<a id="doc-2880671"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / 桌面 MCP / 关闭桌面 MCP 会话
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880671?lang=zh](https://docs.volcengine.com/docs/82379/2880671?lang=zh)
+
+`DELETE https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{sandbox_id}/cua`
+
+关闭桌面 MCP 传输会话并释放连接。关闭会话不影响沙箱实例运行。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**MCP\-Protocol\-Version** `string` `必选`  |  协议版本
+
+MCP 协议版本。
+
+**Mcp\-Session\-Id** `string` `必选`  |  MCP 会话 ID
+
+要关闭的 MCP 会话 ID。
+
+## 响应参数
+
+**ok** `boolean`  |  关闭结果
+
+会话是否已关闭。
+
+---
+
+<a id="doc-2880650"></a>
+
+## Environments / 沙箱实例 / CUA 桌面操作 / 查询 CUA 可用模型列表
+
+> 来源：[https://docs.volcengine.com/docs/82379/2880650?lang=zh](https://docs.volcengine.com/docs/82379/2880650?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/models`
+
+查询 CUA 沙箱实例当前可用的模型。返回每个模型的引用名、显示名称、能力开关和是否需要额外授权，以及实例的默认模型引用。
+
+> **说明**
+
+* > `model_ref` 省略时任务使用实例默认模型；实例未配置默认模型时使用平台默认模型。
+
+* > `authorization_required` 为 true 的模型需要先完成模型授权才能使用。
+
+* > 列表分页返回，`next_cursor` 为 null 表示没有更多数据。
 
 ## 鉴权
 
@@ -10346,35 +11586,725 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 沙箱实例 ID，如 `sbi-` 开头。
 
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**cursor** `string`  |  分页游标
+
+分页游标。从上一页响应的 `next_cursor` 获取。
+
+**limit** `integer`  |  每页数量
+
+每页返回的模型数量，取值范围 1～128。
+
+**取值范围**：`[1, 128]`
+
+**usage** `string`  |  用途筛选
+
+按用途筛选模型。当前仅支持 `cua-agent`。
+
 ## 响应参数
 
-**url** `string`  |  终端 URL
+**catalog_revision** `string`  |  目录版本
 
-临时终端 WebSocket 连接地址，含访问凭证，不应持久存储。
+模型目录版本。
+
+**items** `object[]`  |  模型列表
+
+当前页的模型列表。
+
+**authorization_required** `boolean`  |  需要授权
+
+`items.authorization_required`
+
+是否需要先完成模型授权才能使用。
+
+**capabilities** `object`  |  能力开关
+
+`items.capabilities`
+
+能力开关。键为能力名，值为是否支持。
+
+**display_name** `string`  |  展示名称
+
+`items.display_name`
+
+模型展示名称。
+
+**model_ref** `string`  |  模型引用
+
+`items.model_ref`
+
+模型引用，配置环境或实例时填入。
+
+**default_model_ref** `string`  |  默认模型
+
+实例默认模型引用。实例未配置默认模型时为 null。
+
+**next_cursor** `string`  |  下一页游标
+
+下一页游标。没有更多数据时为 null。
 
 ---
 
-<a id="doc-2856976"></a>
+<a id="doc-2856965"></a>
 
-## Environments / 环境构建 / 构建环境
+## Environments / 沙箱实例 / 沙箱快照 / 创建沙箱快照
 
-> 来源：[https://docs.volcengine.com/docs/82379/2856976?lang=zh](https://docs.volcengine.com/docs/82379/2856976?lang=zh)
+> 来源：[https://docs.volcengine.com/docs/82379/2856965?lang=zh](https://docs.volcengine.com/docs/82379/2856965?lang=zh)
 
-`POST https://ark.cn-beijing.volces.com/api/v3/environments/{environmentId}/builds`
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots`
 
-按当前自定义环境或预置环境配置异步构建快照。`environmentId` 可传入 Environment ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时，构建使用该预置环境当前最新已发布配置；构建来源不影响后续创建实例或更新 Environment。
+创建独立快照。从沙箱实例创建时，保存实例磁盘和平台 uploads/outputs 内容；传入环境配置 ID 时，平台按该环境配置构建快照。快照是独立资源，不依赖业务 Session，可通过 [从快照恢复实例](https://ark.volcengine.com/region:cn-beijing/docs/restore-sandbox-snapshot-api) 创建新实例。
 
 > **说明**
 
-* > `environmentId` 传入预置环境 ID 时，构建使用该预置环境当前最新已发布配置。
+* > `sandbox_instance_id` 和 `environment_id` 二选一，必须且只能提供一个。
 
-* > `Idempotency-Key` 保证幂等：相同幂等键返回原记录，新键受理独立构建。
+* > 从沙箱实例创建时，源实例必须为 `ready` 状态；实例已暂停时返回 409 `Conflict`。
 
-* > 失败不撤销旧成功快照。
+* > 外部 TOS 内容不复制，只冻结挂载声明，恢复时重新授权。
 
-* > 受限网络环境无法预构建时返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。
+* > 业务进程和网络连接不属于恢复保证。
 
-* > 受理后通过 [查询构建历史](https://ark.volcengine.com/region:cn-beijing/docs/list-environment-builds-api) 跟踪进度，直到状态变为 `succeeded` 或 `failed`。
+* > 即使模板没有安装包也会创建真实快照。
+
+* > `Idempotency-Key` 保证幂等；相同幂等键和参数重试不会重复创建快照。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string` `必选`  |  幂等键
+
+幂等键，保证重复请求不会创建多个快照。键长度 1～128 个字符，仅允许 ASCII 可打印字符。
+
+### Body 参数
+
+**name** `string` `必选`  |  快照名称
+
+快照名称，创建时指定，用于识别快照。
+
+> **说明**
+
+> 长度 3～64 个字符，必须以小写字母或数字开头，只能包含小写字母、数字、`-`、`_` 和 `.`。
+
+**environment_id** `string`  |  环境配置来源
+
+环境配置来源的自定义云环境 ID（如 `env-` 开头）。与 `sandbox_instance_id` 二选一。
+
+> **说明**
+
+> 必须是当前项目中未归档的云托管环境；不支持预置环境 ID（`env_preset_` 开头）。
+
+**sandbox_instance_id** `string`  |  沙箱实例 ID
+
+现有沙箱实例 ID，如 `sbi-` 开头。与 `environment_id` 二选一。
+
+## 响应参数
+
+**config_snapshot** `object`  |  配置快照
+
+快照冻结的配置快照。
+
+**type** `string`  |  环境类型
+
+`config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
+
+**packages** `object`  |  依赖包
+
+`config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+快照创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**expires_at** `string`  |  到期时间
+
+快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
+
+**id** `string`  |  快照 ID
+
+快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
+
+**name** `string`  |  快照名称
+
+快照名称，创建时指定，用于识别快照。
+
+**status** `string`  |  快照状态
+
+快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
+
+**type** `string`  |  资源类型
+
+资源类型，固定为 `sandbox_snapshot`。
+
+**updated_at** `string`  |  更新时间
+
+快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境配置来源
+
+环境配置来源的自定义云环境 ID（如 `env-` 开头）。与 `sandbox_instance_id` 二选一。
+
+**error** `object`  |  错误信息
+
+快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
+
+**code** `string`  |  错误码
+
+`error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`error.message`
+
+错误详情描述。
+
+**sandbox_instance_id** `string`  |  沙箱实例 ID
+
+快照来源的沙箱实例 ID。与 `environment_id` 二选一。
+
+---
+
+<a id="doc-2856966"></a>
+
+## Environments / 沙箱实例 / 沙箱快照 / 查询沙箱快照列表
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856966?lang=zh](https://docs.volcengine.com/docs/82379/2856966?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots`
+
+列出当前账号和项目下的独立快照，支持按状态、环境配置或沙箱实例筛选，按创建时间倒序排列。
+
+> **说明**
+
+* > `environment_id` 和 `sandbox_instance_id` 可分别用于筛选环境配置来源或实例来源。
+
+* > 分页使用服务端返回的 `next_page` 游标，后续页需保持相同筛选条件。
+
+* > 无快照时返回空数组。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**environment_id** `string`  |  Environment ID
+
+按环境配置来源筛选。
+
+**limit** `integer` `默认值 20`  |  每页条数
+
+分页查询时每页返回的条数。
+
+**取值范围**：`[1, 100]`
+
+**page** `string`  |  分页游标
+
+分页游标。首次查询时省略；后续查询将上一页响应中的 `next_page` 原样传入，不要解析或修改。`next_page` 为空字符串时表示没有更多结果。
+
+**sandbox_instance_id** `string`  |  沙箱实例 ID
+
+按快照来源的沙箱实例 ID 筛选，如 `sbi-` 开头。
+
+**status** `string`  |  快照状态
+
+按快照状态筛选：`creating`、`ready`、`failed`、`deleting`、`expired`、`deleted`。省略时列出所有可见状态。
+
+取值说明：
+
+* `creating`：创建中。
+
+* `ready`：可用。
+
+* `failed`：失败。
+
+* `deleting`：删除中。
+
+* `expired`：已过期。
+
+* `deleted`：已删除。
+
+## 响应参数
+
+**data** `object[]`  |  快照列表
+
+当前页的快照列表。无结果时为空数组。
+
+**config_snapshot** `object`  |  配置快照
+
+`data.config_snapshot`
+
+快照冻结的配置快照。
+
+**type** `string`  |  环境类型
+
+`data.config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`data.config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`data.config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`data.config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`data.config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`data.config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`data.config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`data.config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`data.config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`data.config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`data.config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`data.config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`data.config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`data.config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`data.config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+
+**packages** `object`  |  依赖包
+
+`data.config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`data.config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`data.config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`data.config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`data.config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`data.config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`data.config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`data.config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`data.config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`data.config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`data.config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`data.config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`data.config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+`data.created_at`
+
+快照创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**expires_at** `string`  |  到期时间
+
+`data.expires_at`
+
+快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
+
+**id** `string`  |  快照 ID
+
+`data.id`
+
+快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
+
+**name** `string`  |  快照名称
+
+`data.name`
+
+快照名称，创建时指定，用于识别快照。
+
+**status** `string`  |  快照状态
+
+`data.status`
+
+快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
+
+**type** `string`  |  资源类型
+
+`data.type`
+
+资源类型，固定为 `sandbox_snapshot`。
+
+**updated_at** `string`  |  更新时间
+
+`data.updated_at`
+
+快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境配置来源
+
+`data.environment_id`
+
+环境配置来源的自定义云环境 ID（如 `env-` 开头）。与 `sandbox_instance_id` 二选一。
+
+**error** `object`  |  错误信息
+
+`data.error`
+
+快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
+
+**code** `string`  |  错误码
+
+`data.error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`data.error.message`
+
+错误详情描述。
+
+**sandbox_instance_id** `string`  |  实例来源
+
+`data.sandbox_instance_id`
+
+快照来源的沙箱实例 ID。与 `environment_id` 二选一。
+
+**next_page** `string`  |  下一页游标
+
+下一页游标。空字符串表示没有更多结果。
+
+---
+
+<a id="doc-2856968"></a>
+
+## Environments / 沙箱实例 / 沙箱快照 / 删除沙箱快照
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856968?lang=zh](https://docs.volcengine.com/docs/82379/2856968?lang=zh)
+
+`DELETE https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}`
+
+删除指定独立快照。删除是不可逆操作，快照删除后无法再用于恢复实例。
+
+> **说明**
+
+* > 删除快照不影响正在运行的沙箱实例。
+
+* > 需要保留快照内容时，先确认不再需要恢复再删除。
 
 ## 鉴权
 
@@ -10388,7 +12318,1141 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 ### Path 参数
 
-**environmentId** `string` `必选`  |  环境或模板 ID
+**id** `string` `必选`  |  快照 ID
+
+快照 ID，可从创建快照或快照列表的响应中获取。
+
+## 响应参数
+
+**config_snapshot** `object`  |  配置快照
+
+快照冻结的配置快照。
+
+**type** `string`  |  环境类型
+
+`config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+
+**packages** `object`  |  依赖包
+
+`config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+快照创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**expires_at** `string`  |  到期时间
+
+快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
+
+**id** `string`  |  快照 ID
+
+快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
+
+**name** `string`  |  快照名称
+
+快照名称，创建时指定，用于识别快照。
+
+**status** `string`  |  快照状态
+
+快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
+
+**type** `string`  |  资源类型
+
+资源类型，固定为 `sandbox_snapshot`。
+
+**updated_at** `string`  |  更新时间
+
+快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境配置来源
+
+环境配置来源的自定义云环境 ID（如 `env-` 开头）。与 `sandbox_instance_id` 二选一。
+
+**error** `object`  |  错误信息
+
+快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
+
+**code** `string`  |  错误码
+
+`error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`error.message`
+
+错误详情描述。
+
+**sandbox_instance_id** `string`  |  实例来源
+
+快照来源的沙箱实例 ID。与 `environment_id` 二选一。
+
+---
+
+<a id="doc-2856967"></a>
+
+## Environments / 沙箱实例 / 沙箱快照 / 查询沙箱快照详情
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856967?lang=zh](https://docs.volcengine.com/docs/82379/2856967?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}`
+
+按快照 ID 查询单个独立快照的详细信息，包括状态、来源、配置快照和到期时间。快照 ID 可从创建快照或快照列表的响应中获取。
+
+> **说明**
+
+* > 快照默认从创建起保留 180 天，可通过响应中的 `expires_at` 确认到期时间。
+
+* > 快照不依赖业务 Session，Session 归档或删除不会影响快照。
+
+* > 已删除的快照返回 404 `ResourceNotFound`。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**id** `string` `必选`  |  快照 ID
+
+快照 ID，可从创建快照或快照列表的响应中获取。
+
+## 响应参数
+
+**config_snapshot** `object`  |  配置快照
+
+快照冻结的配置快照。
+
+**type** `string`  |  环境类型
+
+`config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表，每项为域名或 IP，不含协议前缀。
+
+**packages** `object`  |  依赖包
+
+`config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+快照创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**expires_at** `string`  |  到期时间
+
+快照到期时间，采用 RFC 3339 格式的 UTC 时间。默认从创建起保留 180 天。
+
+**id** `string`  |  快照 ID
+
+快照 ID，格式为 `sbs-` 开头的字符串。可从创建快照或快照列表的响应中获取。
+
+**name** `string`  |  快照名称
+
+快照名称，创建时指定，用于识别快照。
+
+**status** `string`  |  快照状态
+
+快照状态。`creating` 表示创建中，`ready` 表示就绪，`failed` 表示失败，`deleting` 表示删除中，`expired` 表示已过期，`deleted` 表示已删除。
+
+**type** `string`  |  资源类型
+
+资源类型，固定为 `sandbox_snapshot`。
+
+**updated_at** `string`  |  更新时间
+
+快照最近更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境配置来源
+
+环境配置来源的自定义云环境 ID（如 `env-` 开头）。与 `sandbox_instance_id` 二选一。
+
+**error** `object`  |  错误信息
+
+快照创建失败的原因。快照创建失败时返回；失败快照进入 `deleting` 或 `expired` 状态时仍会返回。
+
+**code** `string`  |  错误码
+
+`error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`error.message`
+
+错误详情描述。
+
+**sandbox_instance_id** `string`  |  实例来源
+
+快照来源的沙箱实例 ID。与 `environment_id` 二选一。
+
+---
+
+<a id="doc-2856969"></a>
+
+## Environments / 沙箱实例 / 沙箱快照 / 从沙箱快照恢复实例
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856969?lang=zh](https://docs.volcengine.com/docs/82379/2856969?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sandbox_snapshots/{id}/restore`
+
+基于指定快照创建新的独立沙箱实例。恢复始终产生新实例，不修改快照来源的旧实例。
+
+> **说明**
+
+* > 新实例不继承旧实例的业务 Session、Vault 或已签发凭据。
+
+* > 外部 TOS 内容不复制，恢复时按挂载声明重新授权。
+
+* > 业务进程和网络连接不恢复。
+
+* > `Idempotency-Key` 保证幂等；相同幂等键和参数重试不会创建多个实例。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**id** `string` `必选`  |  快照 ID
+
+快照 ID，可从创建快照或快照列表的响应中获取。
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Idempotency\-Key** `string` `必选`  |  幂等键
+
+幂等键，保证重复请求不会创建多个实例。键长度 1～128 个字符，仅允许 ASCII 可打印字符。
+
+### Body 参数
+
+**name** `string` `必选`  |  实例名称
+
+新实例名称。
+
+> **说明**
+
+> 长度 3～64 个字符，必须以小写字母或数字开头，只能包含小写字母、数字、`-`、`_` 和 `.`。
+
+**description** `string`  |  实例说明
+
+新实例的说明信息。
+
+**metadata** `object`  |  元数据
+
+新实例的自定义键值对，值类型为字符串。
+
+**ttl_seconds** `integer` `默认值 86400`  |  静默超时
+
+新实例无活跃会话时连续空闲的秒数。
+
+**取值范围**：`[60, 604800]`
+
+## 响应参数
+
+**config_snapshot** `object`  |  配置快照
+
+创建时冻结的配置快照。后续模板变更不影响已有实例。
+
+**type** `string`  |  环境类型
+
+`config_snapshot.type`
+
+运行环境类型。沙箱实例固定为 `cloud`。
+
+**build_script** `string`  |  构建脚本
+
+`config_snapshot.build_script`
+
+在依赖包安装后执行的构建脚本。空字符串表示清空。
+
+**env** `object`  |  环境变量
+
+`config_snapshot.env`
+
+容器启动时注入的环境变量，键值对形式。key 不得为空、不含 `=` 或 NUL 字符。
+
+**mounts** `object[]`  |  挂载配置
+
+`config_snapshot.mounts`
+
+独立实例当前生效的挂载规格。空列表表示未挂载客户 TOS。
+
+**access** `string`  |  访问权限
+
+`config_snapshot.mounts.access`
+
+挂载访问权限。`read_only` 表示容器内只读，`read_write` 表示容器内可读写。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.mounts.bucket`
+
+TOS Bucket 名称，长度 3～63 个字符，仅支持小写字母、数字和连字符，首尾必须是字母或数字，且需与实例接入地域一致。
+
+**mount_id** `string`  |  挂载 ID
+
+`config_snapshot.mounts.mount_id`
+
+挂载 ID，用于标识实例内的挂载配置，多个挂载时通过它区分。1～64 个字符，支持字母、数字、下划线和连字符，首字符必须是字母或数字。
+
+**mount_path** `string`  |  挂载路径
+
+`config_snapshot.mounts.mount_path`
+
+容器内的挂载路径，必须是标准的完整目录路径，例如 `/mnt/data`。不能包含 `..`、`//` 或换行等不可见字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.mounts.prefix`
+
+挂载对象前缀，必须是相对目录，不能包含反斜杠、换行等不可见字符、空路径段、`.` 或 `..` 路径段。未以 `/` 结尾时服务端自动补齐。
+
+**region** `string`  |  区域
+
+`config_snapshot.mounts.region`
+
+TOS 区域，例如 `cn-beijing`。必须与实例接入地域一致。
+
+**type** `string`  |  挂载类型
+
+`config_snapshot.mounts.type`
+
+挂载类型。固定为 `tos`，可省略。
+
+**networking** `object`  |  出网策略
+
+`config_snapshot.networking`
+
+出网策略配置。
+
+**type** `string`  |  出网策略类型
+
+`config_snapshot.networking.type`
+
+出网方式。`unrestricted` 允许访问所有外部网络；`limited` 只允许访问平台运行必需的域名、`allowed_hosts` 中的域名，以及开启 `allow_package_managers` 后追加的软件源域名。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`config_snapshot.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源（pip、npm、apt 等）。
+
+**allowed_hosts** `string[]`  |  放行域名
+
+`config_snapshot.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表。
+
+> **说明**
+
+> 每项填写域名，可含最左侧通配符（如 `*.example.com`）；不能填写协议前缀、端口、路径，也不能直接填写 IP 地址（如 `192.0.2.1`）。
+
+**packages** `object`  |  依赖包
+
+`config_snapshot.packages`
+
+启动时预装的依赖包，支持 pip、apt、npm、cargo、gem、go 等包管理器。
+
+**apt** `string[]`  |  apt 包
+
+`config_snapshot.packages.apt`
+
+通过 apt 安装的系统包列表。
+
+**cargo** `string[]`  |  cargo 包
+
+`config_snapshot.packages.cargo`
+
+通过 cargo 安装的 Rust 包列表。
+
+**gem** `string[]`  |  gem 包
+
+`config_snapshot.packages.gem`
+
+通过 gem 安装的 Ruby 包列表。
+
+**go** `string[]`  |  go 包
+
+`config_snapshot.packages.go`
+
+通过 go install 安装的 Go 包列表。
+
+**npm** `string[]`  |  npm 包
+
+`config_snapshot.packages.npm`
+
+通过 npm 安装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`config_snapshot.packages.pip`
+
+通过 pip 安装的 Python 包列表。版本按包管理器语义指定，例如 `requests==2.31.0`；不指定版本时安装最新版。
+
+**type** `string`  |  配置类型
+
+`config_snapshot.packages.type`
+
+固定为 `packages`，表示依赖包配置。
+
+**spec** `string`  |  运行规格
+
+`config_snapshot.spec`
+
+冻结的运行规格，如 `1x`、`2x`、`4x`、`8x`。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`config_snapshot.template_id`
+
+镜像类别，取值为 `base` 或 `browser`。不是 `env_preset_*` 来源模板 ID。
+
+**tos** `object`  |  产物存储
+
+`config_snapshot.tos`
+
+产物存储配置。省略时使用火山方舟默认存储，默认存储中的文件按平台 TTL 临时保留。
+
+**bucket** `string`  |  Bucket
+
+`config_snapshot.tos.bucket`
+
+TOS Bucket 名称，长度不超过 63 个字符。
+
+**prefix** `string`  |  前缀
+
+`config_snapshot.tos.prefix`
+
+对象前缀，长度不超过 512 个字符。产物写入 `{prefix}outputs/{env-id}/{session-id}/`。
+
+**created_at** `string`  |  创建时间
+
+实例创建时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment_id** `string`  |  环境 ID
+
+来源 Environment ID。从 Environment 创建时填写对应 ID；从模板创建时为空字符串。
+
+**expires_at** `string`  |  过期时间
+
+实例过期时间，采用 RFC 3339 格式的 UTC 时间。到期后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
+
+**id** `string`  |  实例 ID
+
+实例 ID，格式为 `sbi-` 开头的字符串。
+
+**max_expires_at** `string`  |  最长过期时间
+
+实例最长可延期的时间，采用 RFC 3339 格式的 UTC 时间。
+
+**name** `string`  |  实例名称
+
+实例名称，创建时指定，在同一账号和项目下、未删除实例之间唯一；删除后名称可复用。
+
+**runtime_status** `string`  |  运行状态
+
+物理运行状态。可能的值：
+
+* `initializing`：实例正在初始化，尚未就绪。
+
+* `running`：实例正常运行中。
+
+* `pausing`：正在执行暂停操作。
+
+* `paused`：已暂停，不占用运行资源。
+
+* `resuming`：正在执行恢复操作。
+
+* `failed`：运行异常。
+
+* `deleting`：正在执行删除操作。
+
+* `deleted`：已删除。
+
+**status** `string`  |  生命周期状态
+
+实例生命周期状态。`restoring` 表示从快照恢复中，`creating` 表示创建中，`ready` 表示就绪，`error` 表示失败，`deleting` 表示删除中，`deleted` 表示已删除。
+
+**ttl_seconds** `integer`  |  静默超时
+
+无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。
+
+**type** `string`  |  对象类型
+
+响应对象的类型标识，固定为 `sandbox_instance`。
+
+**updated_at** `string`  |  更新时间
+
+实例最后更新时间，采用 RFC 3339 格式的 UTC 时间。
+
+**description** `string`  |  实例描述
+
+实例的用途说明。
+
+**error** `object`  |  错误信息
+
+实例异步创建、运行或回收的失败原因。无错误时返回 `null`。
+
+**code** `string`  |  错误码
+
+`error.code`
+
+错误码，标识失败原因，例如 `InternalServiceError`。
+
+**message** `string`  |  错误信息
+
+`error.message`
+
+错误详情描述。
+
+**expiration_policy** `string`  |  到期策略
+
+业务 TTL 到期后的处理方式。
+
+取值说明：
+
+* `pause`：暂停实例并保留磁盘。
+
+* `delete`：删除实例及文件。
+
+**metadata** `object`  |  自定义元数据
+
+自定义元数据，以字符串键值对形式返回。
+
+**pause_reason** `string`  |  暂停原因
+
+暂停原因。仅暂停中或已暂停时返回。可能的值：`manual`（手动暂停）、`ttl`（超时自动暂停）、`platform`（平台触发）。
+
+**runtime** `string`  |  运行时类型
+
+沙箱运行时类型。`loop` 为默认运行时；旧实例未记录运行时类型时，该字段可能不返回。
+
+**template_id** `string`  |  模板 ID
+
+来源模板 ID。从模板创建时返回对应 ID。
+
+**template_version** `string`  |  模板版本
+
+冻结的模板版本号。
+
+---
+
+<a id="doc-2856970"></a>
+
+## Environments / 沙箱实例 / 沙箱指标 / 批量查询沙箱最新指标
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856970?lang=zh](https://docs.volcengine.com/docs/82379/2856970?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/metrics`
+
+按实例 ID 批量查询独立沙箱实例的最新资源采样，返回每个实例的 CPU、内存和磁盘指标。
+
+> **说明**
+
+* > 一次最多查询 100 个实例，ID 不能重复。
+
+* > 批量查询只返回最近 5 分钟内运行中实例的采样；实例启动后约 1 分钟才有首个采样。
+
+* > 没有可用样本的实例不会返回指标数据。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**ids** `string[]` `必选`  |  实例 ID 列表
+
+沙箱实例 ID 列表，如 `sbi-` 开头。数量 1～100，ID 不能重复。
+
+每个实例 ID 单独传一个 `ids` 参数，例如 `?ids=sbi-xxxx&ids=sbi-yyyy`；不要用逗号把多个 ID 拼成一个参数。
+
+## 响应参数
+
+**data** `object`  |  指标结果
+
+以实例 ID 为键的指标对象。每个值为一次资源采样；没有可用样本的实例不出现。
+
+**cpu_count** `number`  |  CPU 核数
+
+`data.cpu_count`
+
+CPU 核数，单位为核心。
+
+**cpu_used_pct** `number`  |  CPU 使用率
+
+`data.cpu_used_pct`
+
+CPU 使用率百分比。
+
+**disk_total** `number`  |  总磁盘
+
+`data.disk_total`
+
+总磁盘空间，单位字节。
+
+**disk_used** `number`  |  已用磁盘
+
+`data.disk_used`
+
+已用磁盘空间，单位字节。
+
+**mem_cache** `number`  |  缓存内存
+
+`data.mem_cache`
+
+缓存内存，单位字节。
+
+**mem_total** `number`  |  总内存
+
+`data.mem_total`
+
+总内存，单位字节。
+
+**mem_used** `number`  |  已用内存
+
+`data.mem_used`
+
+已用内存，单位字节。
+
+**timestamp** `string`  |  采样时间
+
+`data.timestamp`
+
+采样时间，采用 RFC 3339 格式的 UTC 时间。
+
+**timestamp_unix** `number`  |  采样时间戳
+
+`data.timestamp_unix`
+
+采样时间，Unix 时间戳（秒）。
+
+---
+
+<a id="doc-2856971"></a>
+
+## Environments / 沙箱实例 / 沙箱指标 / 查询沙箱实例的历史指标
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856971?lang=zh](https://docs.volcengine.com/docs/82379/2856971?lang=zh)
+
+`GET https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/metrics`
+
+查询单个独立沙箱实例的资源采样时间序列，可按时间范围过滤。返回按采样时间排列的 CPU、内存和磁盘指标。
+
+> **说明**
+
+* > `start` 和 `end` 为 Unix 时间戳，单位为秒，与响应中的 `timestamp_unix` 一致。
+
+* > 指标按分钟粒度返回；当前分钟的数据尚未生成，最近 1 分钟可能没有采样。
+
+* > 省略时间范围时返回实例创建时间到当前时间的采样。
+
+* > `start` 必须小于 `end`，否则返回 400 `InvalidParameter`。
+
+* > 没有可用样本时返回空数组。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**id** `string` `必选`  |  实例 ID
+
+沙箱实例 ID，如 `sbi-` 开头。
+
+### Query 参数
+
+> 在 URL Query String 中传入。
+
+**end** `integer`  |  结束时间
+
+结束时间，Unix 时间戳，单位为秒。
+
+**最小值**：`0`
+
+**start** `integer`  |  起始时间
+
+起始时间，Unix 时间戳，单位为秒。
+
+**最小值**：`0`
+
+## 响应参数
+
+**data** `object[]`  |  指标采样
+
+指标采样数组，按采样时间排列。没有可用样本时为空数组。
+
+**cpu_count** `number`  |  CPU 核数
+
+`data.cpu_count`
+
+CPU 核数，单位为核心。
+
+**cpu_used_pct** `number`  |  CPU 使用率
+
+`data.cpu_used_pct`
+
+CPU 使用率百分比。
+
+**disk_total** `number`  |  总磁盘
+
+`data.disk_total`
+
+总磁盘空间，单位字节。
+
+**disk_used** `number`  |  已用磁盘
+
+`data.disk_used`
+
+已用磁盘空间，单位字节。
+
+**mem_cache** `number`  |  缓存内存
+
+`data.mem_cache`
+
+缓存内存，单位字节。
+
+**mem_total** `number`  |  总内存
+
+`data.mem_total`
+
+总内存，单位字节。
+
+**mem_used** `number`  |  已用内存
+
+`data.mem_used`
+
+已用内存，单位字节。
+
+**timestamp** `string`  |  采样时间
+
+`data.timestamp`
+
+采样时间，采用 RFC 3339 格式的 UTC 时间。
+
+**timestamp_unix** `number`  |  采样时间戳
+
+`data.timestamp_unix`
+
+采样时间，Unix 时间戳（秒）。
+
+---
+
+<a id="doc-2856976"></a>
+
+## Environments / 环境构建 / 构建环境
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856976?lang=zh](https://docs.volcengine.com/docs/82379/2856976?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/environments/{environment_id}/builds`
+
+按当前自定义环境或预置环境配置异步构建快照。`environment_id` 可传入 Environment ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时，构建使用该预置环境当前最新已发布配置；构建来源不影响后续创建实例或更新 Environment。
+
+> **说明**
+
+* > `environment_id` 传入预置环境 ID 时，构建使用该预置环境当前最新已发布配置。
+
+* > `Idempotency-Key` 保证幂等：相同幂等键返回原记录，新键受理独立构建。
+
+* > 失败不撤销旧成功快照。
+
+* > 受限网络环境无法预构建时返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。
+
+* > 接口返回 HTTP 202 表示构建已受理。受理后通过 [查询构建历史](https://ark.volcengine.com/region:cn-beijing/docs/list-environment-builds-api) 跟踪进度：状态先为 `building`，随后变为 `succeeded` 或 `failed`；快照过期清理时还会出现 `expiring` 或 `expired`。
+
+* > 相同配置的构建正在进行或已存在可用快照时，返回 HTTP 409 `SnapshotBuildInProgress` 或 `SnapshotAlreadyExists`。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**environment_id** `string` `必选`  |  环境或模板 ID
 
 自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时按预置环境配置构建。
 
@@ -10418,7 +13482,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **status** `string`  |  构建状态
 
-构建状态。`succeeded` 表示构建成功，`failed` 表示构建失败。
+构建状态。`building` 表示构建已受理、正在进行中；`succeeded` 表示构建成功；`failed` 表示构建失败；`expiring` 表示构建快照正在清理；`expired` 表示构建快照已过期。
 
 **completed_at** `string`  |  完成时间
 
@@ -10426,7 +13490,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **error_code** `string`  |  错误码
 
-构建失败时的错误码。
+构建失败时的错误码。常见取值为 `SNAPSHOT_BUILD_FAILED`（快照构建失败）；服务端也可能透传上游构建返回的错误码。构建成功或进行中时不返回该字段。
 
 **error_message** `string`  |  错误信息
 
@@ -10444,9 +13508,9 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 > 来源：[https://docs.volcengine.com/docs/82379/2856977?lang=zh](https://docs.volcengine.com/docs/82379/2856977?lang=zh)
 
-`GET https://ark.cn-beijing.volces.com/api/v3/environments/{environmentId}/builds`
+`GET https://ark.cn-beijing.volces.com/api/v3/environments/{environment_id}/builds`
 
-查询当前账号和项目下的自定义环境或预置环境的构建历史记录，按构建时间倒序排列。`environmentId` 传入自定义环境 ID 或预置环境 ID，传入预置环境 ID 时返回该预置环境的构建历史。
+查询当前账号和项目下的自定义环境或预置环境的构建历史记录，按构建时间倒序排列。`environment_id` 传入自定义环境 ID 或预置环境 ID，传入预置环境 ID 时返回该预置环境的构建历史。
 
 > **说明**
 
@@ -10468,7 +13532,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 ### Path 参数
 
-**environmentId** `string` `必选`  |  环境或模板 ID
+**environment_id** `string` `必选`  |  环境或模板 ID
 
 自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时返回该预置环境的构建历史。
 
@@ -10482,7 +13546,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **limit** `integer` `默认值 20`  |  每页条数
 
-每页条数。范围 1～100，省略使用。
+分页查询时每页返回的条数。
 
 **取值范围**：`[1, 100]`
 
@@ -10518,7 +13582,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `items.status`
 
-构建状态。`succeeded` 表示构建成功，`failed` 表示构建失败。
+构建状态。`building` 表示构建已受理、正在进行中；`succeeded` 表示构建成功；`failed` 表示构建失败；`expiring` 表示构建快照正在清理；`expired` 表示构建快照已过期。
 
 **completed_at** `string`  |  完成时间
 
@@ -10530,7 +13594,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `items.error_code`
 
-构建失败时的错误码。
+构建失败时的错误码。常见取值为 `SNAPSHOT_BUILD_FAILED`（快照构建失败）；服务端也可能透传上游构建返回的错误码。构建成功或进行中时不返回该字段。
 
 **error_message** `string`  |  错误信息
 
@@ -10954,7 +14018,17 @@ Worker 期望本次续租采用的租约 TTL，单位为秒。
 
 **state** `string`  |  当前状态
 
-Work 当前状态。可选值：`queued`、`active`、`stopping`、`stopped`。
+Work 当前状态。
+
+取值说明：
+
+* `queued`：已入队。
+
+* `active`：执行中。
+
+* `stopping`：请求停止中。
+
+* `stopped`：已停止。
 
 > **说明**
 
@@ -10973,10 +14047,6 @@ Work 当前状态。可选值：`queued`、`active`、`stopping`、`stopped`。
 **type** `string`  |  对象类型
 
 类型标识，固定为 `work_heartbeat`。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"续租 Work\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/environments/<ENVIRONMENT_ID>/work/<WORK_ID>/heartbeat?desired_ttl_seconds=300&expected_last_heartbeat=NO_HEARTBEAT\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"last_heartbeat\\\": \\\"2026-10-19T08:30:35Z\\\",\\n  \\\"lease_extended\\\": true,\\n  \\\"state\\\": \\\"active\\\",\\n  \\\"ttl_seconds\\\": 300,\\n  \\\"type\\\": \\\"work_heartbeat\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"2GjOfBGj\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"packages\":[{\"packageName\":\"arkruntime\",\"packageVersion\":\"\"}],\"value\":[1,2]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nwork = client.environments.work.heartbeat(\\n    \\\"<ENVIRONMENT_ID>\\\",\\n    \\\"<WORK_ID>\\\",\\n    desired_ttl_seconds=300,\\n    expected_last_heartbeat=\\\"NO_HEARTBEAT\\\",\\n)\\nprint(work)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"last_heartbeat\\\": \\\"2026-10-19T08:30:35Z\\\",\\n  \\\"lease_extended\\\": true,\\n  \\\"state\\\": \\\"active\\\",\\n  \\\"ttl_seconds\\\": 300,\\n  \\\"type\\\": \\\"work_heartbeat\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"Vu85fS1I\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"packages\":[{\"packageName\":\"com.volcengine:ark-runtime\",\"packageVersion\":\"0.9.0\"}],\"value\":[1,2]}},\"inputCode\":\"import com.volcengine.ark.runtime.models.environment.HeartbeatWorkResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        HeartbeatWorkResponse work = service.heartbeatEnvironmentWork(\\n                \\\"<ENVIRONMENT_ID>\\\",\\n                \\\"<WORK_ID>\\\",\\n                \\\"NO_HEARTBEAT\\\",\\n                300);\\n        System.out.println(work);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"last_heartbeat\\\": \\\"2026-10-19T08:30:35Z\\\",\\n  \\\"lease_extended\\\": true,\\n  \\\"state\\\": \\\"active\\\",\\n  \\\"ttl_seconds\\\": 300,\\n  \\\"type\\\": \\\"work_heartbeat\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"lWUGOFtN\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"packages\":[{\"packageName\":\"github.com/volcengine/ark-runtime-go\",\"packageVersion\":\"v0.8.0\"}],\"value\":[1,2]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime/model/environment\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n\\tclient := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n\\t\\tarkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\twork, err := client.HeartbeatWork(ctx, &environment.HeartbeatWorkRequest{\\n\\t\\tEnvironmentID:         \\\"<ENVIRONMENT_ID>\\\",\\n\\t\\tWorkID:                \\\"<WORK_ID>\\\",\\n\\t\\tDesiredTTLSeconds:     environment.NewOptInt64(300),\\n\\t\\tExpectedLastHeartbeat: environment.NewOptString(\\\"NO_HEARTBEAT\\\"),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(work)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"last_heartbeat\\\": \\\"2026-10-19T08:30:35Z\\\",\\n  \\\"lease_extended\\\": true,\\n  \\\"state\\\": \\\"active\\\",\\n  \\\"ttl_seconds\\\": 300,\\n  \\\"type\\\": \\\"work_heartbeat\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"IjD5S1yI\"}],\"key\":\"nUBcNknR\"}]}"} />);
-```
 
 ---
 
@@ -11732,7 +14802,11 @@ MCP 服务的接入方式。
 
 `agent.mcp_servers.url`
 
-MCP 服务的访问地址。同一智能体内不能配置重复的 MCP 服务地址。
+MCP 服务的访问地址。同一智能体内不能配置重复的地址。
+
+> **说明**
+
+> 地址必须是完整的 `https://` URL（例如 `https://mcp.example.com/mcp`），长度不超过 512 字节；不能包含空格、换行等空白或不可见字符；不能包含用户名或密码，也不能包含 `#` 及其后的片段；不能填写 localhost、127.0.0.1、内网地址或 `0.0.0.0` 等本机或保留地址。
 
 **name** `string`  |  MCP 服务名称
 
@@ -11766,25 +14840,25 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 * `multiagent_20261001`：使用 `subagents` 配置预定义 Agent、Self（`type` 为 `self`）和 Inline Agent。
 
-* `coordinator`：使用 `agents` 配置预定义 Agent 或 Self（`type` 为 `self`）；预定义 Agent 按叶子 Agent 处理。
+* `coordinator`：使用 `agents` 配置预定义 Agent；预定义 Agent 按叶子 Agent 处理。
 
 **agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
-`coordinator` 使用该字段配置子智能体列表，支持预定义 Agent 和 Self，最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+`coordinator` 使用该字段配置子智能体列表，仅支持预定义 Agent（`type` 为 `agent`），最多 20 项。`multiagent_20261001` 不使用该字段，此时必须省略或传空数组。
+
+**id** `string` `必选`  |  智能体 ID
+
+`agent.multiagent.agents.id`
+
+被引用智能体的 ID。
 
 **type** `string` `必选`  |  子智能体来源
 
 `agent.multiagent.agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
-
-**id** `string`  |  智能体 ID
-
-`agent.multiagent.agents.id`
-
-被引用智能体的 ID。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **version** `integer`  |  智能体版本
 
@@ -11792,7 +14866,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 被引用智能体的版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -11814,7 +14888,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -11826,7 +14906,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体的来源。`agent` 表示引用已存在的 Agent；`self` 表示复用拥有当前成员列表的智能体配置，但不继承其成员列表。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不填写 `id` 和 `version`。
 
 **id** `string`  |  智能体 ID
 
@@ -11922,6 +15002,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -11929,8 +15011,6 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -12154,7 +15234,11 @@ MCP 服务的接入方式。
 
 `agent.mcp_servers.url`
 
-MCP 服务的访问地址。同一智能体内不能配置重复的 MCP 服务地址。
+MCP 服务的访问地址。同一智能体内不能配置重复的地址。
+
+> **说明**
+
+> 地址必须是完整的 `https://` URL（例如 `https://mcp.example.com/mcp`），长度不超过 512 字节；不能包含空格、换行等空白或不可见字符；不能包含用户名或密码，也不能包含 `#` 及其后的片段；不能填写 localhost、127.0.0.1、内网地址或 `0.0.0.0` 等本机或保留地址。
 
 **name** `string`  |  MCP 服务名称
 
@@ -12188,7 +15272,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 推理投入档位。省略时沿用基础智能体的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`none` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max`。
+传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
@@ -12196,7 +15286,15 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 推理服务档位。省略时沿用基础智能体的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`auto` / `default` / `fast`。
+传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -12204,15 +15302,29 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 模型推理速度档位。省略时沿用基础智能体的配置；传空字符串时使用模型服务的默认配置。
 
-并非所有模型都支持 `fast`，传入不支持的取值时返回 HTTP 400 `InvalidParameter`。取值：`standard` / `fast`。
+并非所有模型都支持 `fast`，传入不支持的取值时返回 HTTP 400 `InvalidParameter`。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-思考模式。`auto` 表示由模型判断是否启用思考；省略时沿用基础智能体的配置；传空字符串时使用当前模型的默认配置。
+思考模式。省略时沿用基础智能体的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`enabled` / `disabled` / `auto`。
+传入不支持的取值时返回 HTTP 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -12230,19 +15342,19 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.agents`
 
-当 `type` 为 `coordinator` 时，使用该子智能体列表配置预定义 Agent 和 Self，最多 20 项。传入 `[]` 时清空基础 Agent 的 `agents` 成员列表。
+当 `type` 为 `coordinator` 时，使用该子智能体列表配置预定义 Agent（`type` 为 `agent`），最多 20 项。传入 `[]` 时清空基础 Agent 的 `agents` 成员列表。
+
+**id** `string` `必选`  |  子智能体 ID
+
+`agent.multiagent.agents.id`
+
+子智能体 ID。必填。
 
 **type** `string` `必选`  |  子智能体来源
 
 `agent.multiagent.agents.type`
 
-子智能体来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent 的配置。两种来源都可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
-
-**id** `string`  |  子智能体 ID
-
-`agent.multiagent.agents.id`
-
-子智能体 ID。当 `type` 为 `agent` 时必填；当 `type` 为 `self` 时省略。
+子智能体来源。`agent` 表示引用当前账号和项目中的已有 Agent。
 
 **version** `integer`  |  子智能体版本
 
@@ -12250,7 +15362,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 子智能体版本号，仅当 `type` 为 `agent` 时生效。省略时使用该子智能体的最新版本。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -12260,7 +15372,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.subagents.type`
 
-是否允许创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -12272,7 +15390,13 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -12288,7 +15412,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-子智能体来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent 的配置。两种来源都可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+子智能体来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent 的配置。两种来源都可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不填写 `id` 和 `version`。
 
 **id** `string`  |  子智能体 ID
 
@@ -12350,6 +15474,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -12357,8 +15483,6 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -12522,7 +15646,7 @@ MCP 工具所属的 MCP 服务名称。
 
 * **引用已有 Environment**：通过 `environment_id` 传入已有自定义环境 ID 或预置环境 ID。适用于已有可复用 Environment 的常规创建。
 
-* **引用并覆写已有 Environment**：传入 `environment_with_overrides` 对象，临时调整本次会话的运行配置。适用于单次任务需要不同依赖包、环境变量、初始化脚本或产物存储、但不想修改原 Environment 的场景。覆写仅对本次会话生效。
+* **引用并覆写已有 Environment**：传入 `environment_with_overrides` 对象，临时调整本次会话的运行配置。适用于单次任务需要不同依赖包、环境变量或产物存储、但不想修改原 Environment 的场景。覆写仅对本次会话生效。
 
 * **内联创建 Environment**：传入包含 `name` 和 `config` 的创建对象。适用于账号下还没有可复用 Environment，或需要随会话创建可长期复用的标准 Environment 的场景。
 
@@ -12632,27 +15756,15 @@ pip 依赖。
 
 固定为 `packages`。
 
-**setup_script** `string`  |  初始化脚本
-
-`environment.config.setup_script`
-
-本次 Session 启动时执行的初始化脚本。
-
-> **说明**
-
-> 省略 *setup_script* 时沿用基础 Environment 的初始化脚本；传入非空字符串时替换原值；传入空字符串 `""` 时清空。
-
-> **注意**
-
-* > 脚本以 Bash 在 `/workspace` 目录中执行，内容不能超过 256 KiB（262144 字节）。超过限制时，脚本不会执行，但 Session 仍可能继续运行。
-
-* > 脚本以非零状态码退出时，退出前已完成的文件写入等操作不会自动回滚，Session 仍可能继续运行。创建后应检查脚本准备的依赖、目录或标记文件，不要只根据 Session 状态判断初始化是否成功。
-
 **spec** `string`  |  运行规格
 
 `environment.config.spec`
 
-本次会话使用的运行规格；省略时沿用基础 Environment 的规格。可选值：`1x`、`2x`、`4x`、`8x`。
+本次会话使用的运行规格；省略时沿用基础 Environment 的规格。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -12704,7 +15816,13 @@ pip 依赖。
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -12766,7 +15884,7 @@ pip 依赖。
 
 > **说明**
 
-> 路径开头的 `/` 会自动移除。路径不得包含 `..`、`.` 路径段、反斜杠、连续的 `//` 或控制字符，也不得以 `/` 结尾。
+> 路径开头的 `/` 会自动移除。路径不得包含 `..`、`.` 路径段、反斜杠、连续的 `//` 或换行等不可见字符，也不得以 `/` 结尾。
 
 记忆库资源 `object`
 
@@ -12836,7 +15954,7 @@ TOS 中待挂载目录的对象前缀。
 
 > **说明**
 
-* > 前缀必须以 `/` 结尾，不能为 `/` 或以 `/` 开头，也不能包含反斜杠、连续的 `//`、`.` 或 `..` 路径段以及控制字符。
+* > 前缀必须以 `/` 结尾，不能为 `/` 或以 `/` 开头，也不能包含反斜杠、连续的 `//`、`.` 或 `..` 路径段以及换行等不可见字符。
 
 * > 同一请求中，`tos_bucket`、`tos_key` 和 `tos_region` 三项组合相同的 TOS 资源视为重复，不能同时挂载。
 
@@ -13042,13 +16160,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -13056,11 +16188,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -13074,7 +16220,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -13084,11 +16230,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -13132,7 +16274,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -13174,13 +16316,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -13188,11 +16344,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -13260,6 +16430,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -13267,8 +16439,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -13402,7 +16572,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -13412,7 +16582,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -13424,7 +16600,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -13530,13 +16712,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -13544,11 +16740,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -13616,6 +16826,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -13623,8 +16835,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -13828,6 +17038,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -13835,8 +17047,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -13994,7 +17204,21 @@ Skill 来源类型：
 
 会话运行状态。未传 `initial_events` 或传入空数组时，创建成功后初始状态为 `idle`，可继续发送事件。
 
-传入非空 `initial_events` 时，服务端会投递事件并启动智能体循环；响应中的状态取决于事件受理后的状态同步进度，可能为 `running`，也可能仍为 `idle`。`running` 表示任务已受理并启动，不表示任务已经完成。取值：`idle` / `running` / `terminated` / `rescheduling` / `initializing` / `failed` / `upgrading`。
+传入非空 `initial_events` 时，服务端会投递事件并启动智能体循环；响应中的状态取决于事件受理后的状态同步进度，可能为 `running`，也可能仍为 `idle`。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -14122,7 +17346,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -14184,17 +17414,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行任何脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -14396,7 +17624,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -14560,11 +17794,27 @@ TOS 挂载源所在地域的 Region ID。
 
 按会话场景标记过滤。省略或传空值时不过滤。
 
-常用值为 `default` 和 `dreams`。传入其他值不会报错，但会返回空列表。
+传入其他值不会报错，但会返回空列表。
 
 **status** `string[]`  |  会话状态
 
-按会话运行状态过滤。可重复传入该参数；服务端返回匹配任一状态的会话。可选值：`idle`、`running`、`terminated`、`rescheduling`、`initializing`、`failed`、`upgrading`。
+按会话运行状态过滤。可重复传入该参数；服务端返回匹配任一状态的会话。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **tags** `object[]`  |  标签过滤
 
@@ -14724,25 +17974,53 @@ MCP 服务接入方式，固定为 `url`。
 
 `data.agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `data.agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string` `默认值 standard`  |  推理速度
 
 `data.agent.model.speed`
 
-推理速度模式。可选值：`standard`、`fast`。
+推理速度模式
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  思考模式
 
 `data.agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -14756,7 +18034,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `data.agent.multiagent.agents`
 
@@ -14766,11 +18044,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `data.agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -14814,7 +18088,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `data.agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -14856,13 +18130,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `data.agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `data.agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -14870,11 +18158,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `data.agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -14942,6 +18244,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -14949,8 +18253,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -15084,7 +18386,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `data.agent.multiagent.subagents`
 
@@ -15094,7 +18396,13 @@ Skill 来源类型：
 
 `data.agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -15106,7 +18414,13 @@ Skill 来源类型：
 
 `data.agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -15212,13 +18526,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `data.agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `data.agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -15226,11 +18554,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `data.agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -15298,6 +18640,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -15305,8 +18649,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -15510,6 +18852,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -15517,8 +18861,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -15682,7 +19024,23 @@ Skill 来源类型：
 
 `data.status`
 
-会话运行状态。可选值：`idle`、`running`、`terminated`、`rescheduling`、`initializing`、`failed`、`upgrading`。
+会话运行状态。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -15782,7 +19140,13 @@ Skill 来源类型：
 
 `data.environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -15844,17 +19208,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`data.environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行任何脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `data.environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -15925,6 +19287,30 @@ Skill 来源类型：
 `data.environment_id`
 
 会话实际使用的 Environment ID。独立沙箱模式下不返回此字段。
+
+**forked_from** `object`  |  分叉来源
+
+`data.forked_from`
+
+该会话的分叉来源，包含源会话 ID 和分叉位置。仅通过分叉创建的会话返回该字段。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`data.forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`data.forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`data.forked_from.session_id`
+
+分叉来源的会话 ID。
 
 **resources** `object[]`  |  资源列表
 
@@ -16060,7 +19446,13 @@ TOS 资源 `object`
 
 `data.resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -16328,13 +19720,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -16342,11 +19748,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -16360,7 +19780,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -16370,11 +19790,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -16418,7 +19834,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -16460,13 +19876,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -16474,11 +19904,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -16546,6 +19990,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -16553,8 +19999,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -16688,7 +20132,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -16698,7 +20142,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -16710,7 +20160,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -16816,13 +20272,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -16830,11 +20300,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -16902,6 +20386,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -16909,8 +20395,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -17114,6 +20598,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -17121,8 +20607,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -17276,7 +20760,23 @@ Skill 来源类型：
 
 **status** `string`  |  会话状态
 
-会话运行状态。可选值：`idle`、`running`、`terminated`、`rescheduling`、`initializing`、`failed`、`upgrading`。
+会话运行状态。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -17366,7 +20866,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -17428,17 +20934,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -17507,6 +21011,28 @@ Skill 来源类型：
 **environment_id** `string`  |  环境 ID
 
 会话创建时绑定的环境 ID。独立沙箱模式下不返回此字段。
+
+**forked_from** `object`  |  分叉来源
+
+该会话的分叉来源，包含源会话 ID 和分叉位置。仅通过分叉创建的会话返回该字段。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`forked_from.session_id`
+
+分叉来源的会话 ID。
 
 **resources** `object[]`  |  资源列表
 
@@ -17640,7 +21166,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -18028,13 +21560,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -18042,11 +21588,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -18060,7 +21620,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -18070,11 +21630,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -18118,7 +21674,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -18160,13 +21716,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -18174,11 +21744,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -18246,6 +21830,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -18253,8 +21839,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -18388,7 +21972,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -18398,7 +21982,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -18410,7 +22000,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -18516,13 +22112,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -18530,11 +22140,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -18602,6 +22226,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -18609,8 +22235,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -18814,6 +22438,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -18821,8 +22447,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -18978,7 +22602,23 @@ Skill 来源类型：
 
 **status** `string`  |  会话状态
 
-会话运行状态。可选值：`idle`、`running`、`terminated`、`rescheduling`、`initializing`、`failed`、`upgrading`。
+会话运行状态。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -19068,7 +22708,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -19130,17 +22776,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -19209,6 +22853,28 @@ Skill 来源类型：
 **environment_id** `string`  |  环境 ID
 
 会话实际使用的 Environment ID。独立沙箱模式下不返回此字段。
+
+**forked_from** `object`  |  分叉来源
+
+该会话的分叉来源，包含源会话 ID 和分叉位置。仅通过分叉创建的会话返回该字段。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`forked_from.session_id`
+
+分叉来源的会话 ID。
 
 **resources** `object[]`  |  资源列表
 
@@ -19342,7 +23008,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -19514,6 +23186,10 @@ MCP 服务接入方式，固定为 `url`。
 
 MCP 服务访问地址。同一智能体内不能配置重复的地址。
 
+> **说明**
+
+> 地址必须是完整的 `https://` URL（例如 `https://mcp.example.com/mcp`），长度不超过 512 字节；不能包含空格、换行等空白或不可见字符；不能包含用户名或密码，也不能包含 `#` 及其后的片段；不能填写 localhost、127.0.0.1、内网地址或 `0.0.0.0` 等本机或保留地址。
+
 **model** `object`  |  模型配置
 
 `agent.model`
@@ -19538,29 +23214,57 @@ MCP 服务访问地址。同一智能体内不能配置重复的地址。
 
 变更 `id` 时，服务端会重新校验模型参数。未指定的参数继续使用升级前的值。
 
-**reasoning_effort** `string`  |  推理努力程度
+**reasoning_effort** `string`  |  推理投入档位
 
 `agent.model.reasoning_effort`
 
-升级后模型使用的推理努力程度。
+升级后模型使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  服务档位
 
 `agent.model.service_tier`
 
-升级后模型调用使用的推理服务档位。
+升级后模型调用使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
 `agent.model.speed`
 
-模型推理速度档位。省略时保留当前值。可选值：`standard`、`fast`。
+模型推理速度档位。省略时保留当前值。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  思考配置
 
 `agent.model.thinking`
 
-升级后模型使用的思考模式配置。
+升级后模型使用的思考模式配置。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多 Agent 配置
 
@@ -19586,23 +23290,23 @@ MCP 服务访问地址。同一智能体内不能配置重复的地址。
 
 当前 Session 已使用 `multiagent_20261001` 时，不能切换回 `coordinator`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
-`coordinator` 使用该字段配置成员智能体列表，支持预定义 Agent 和 Self，最多 20 项；传入 `[]` 时清空列表。`multiagent_20261001` 不使用该字段。
+`coordinator` 使用该字段配置成员智能体列表，仅支持预定义 Agent（`type` 为 `agent`），最多 20 项；传入 `[]` 时清空列表。`multiagent_20261001` 不使用该字段。
+
+**id** `string` `必选`  |  智能体 ID
+
+`agent.multiagent.agents.id`
+
+成员智能体 ID。必填。
 
 **type** `string` `必选`  |  成员来源
 
 `agent.multiagent.agents.type`
 
-成员来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
-
-**id** `string`  |  智能体 ID
-
-`agent.multiagent.agents.id`
-
-成员智能体 ID。当 `type` 为 `agent` 时必填；当 `type` 为 `self` 时省略。
+成员来源。`agent` 表示引用当前账号和项目中的已有 Agent。
 
 **version** `integer`  |  智能体版本
 
@@ -19610,7 +23314,7 @@ MCP 服务访问地址。同一智能体内不能配置重复的地址。
 
 成员智能体版本号，仅当 `type` 为 `agent` 时生效。省略时使用最新版本。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -19620,7 +23324,13 @@ MCP 服务访问地址。同一智能体内不能配置重复的地址。
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -19632,7 +23342,13 @@ Inline Agent 配置。省略时保留当前值；切换为 `multiagent_20261001`
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -19648,7 +23364,7 @@ Inline Agent 配置。省略时保留当前值；切换为 `multiagent_20261001`
 
 `agent.multiagent.subagents.predefined_agents.type`
 
-成员来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent。Self 可用于 `multiagent_20261001.predefined_agents` 和 `coordinator.agents`；使用 Self 时不填写 `id` 和 `version`。
+成员来源。`agent` 表示引用当前账号和项目中的已有 Agent；`self` 表示复用当前主 Agent。Self 仅可用于 `multiagent_20261001.predefined_agents`；使用 Self 时不填写 `id` 和 `version`。
 
 **id** `string`  |  智能体 ID
 
@@ -19710,6 +23426,8 @@ Skill 来源。
 
 工具类型。
 
+取值说明：
+
 * `agent_toolset_20260916`：使用方舟内置的基础工具集。
 
 * `agent_toolset_multimodal_20260825`：使用多模态生成与搜索工具。
@@ -19717,8 +23435,6 @@ Skill 来源。
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
 
 * `custom`：使用由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260401`、`agent_toolset_20260701`、`agent_toolset_20260916`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置列表
 
@@ -19882,7 +23598,7 @@ JSON Schema 的顶层类型，仅支持 `object`。
 
 `environment.config`
 
-会话运行环境的配置变更。云端环境支持替换出网策略、追加依赖包、合并环境变量和替换初始化脚本；自托管环境不接受这些运行时字段。
+会话运行环境的配置变更。云端环境支持替换出网策略、追加依赖包和合并环境变量；自托管环境不接受这些运行时字段。
 
 **env** `object`  |  环境变量
 
@@ -19900,7 +23616,13 @@ JSON Schema 的顶层类型，仅支持 `object`。
 
 `environment.config.networking.type`
 
-Environment 使用的容器出网策略类型。可选值：`unrestricted`、`limited`。
+Environment 使用的容器出网策略类型。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 > **说明**
 
@@ -19918,9 +23640,7 @@ Environment 使用的容器出网策略类型。可选值：`unrestricted`、`li
 
 > **说明**
 
-> 开启后，平台会在 `limited` 出网规则中追加包管理器软件源域名，用于安装 `apt`、`cargo`、`gem`、`go`、`npm`、`pip` 依赖。关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
-
-> 如果平台侧未配置包管理器软件源域名，开启该字段会导致请求失败。
+> 开启后，`apt`、`cargo`、`gem`、`go`、`npm`、`pip` 等包管理器可访问软件源安装依赖；关闭或省略时，`packages` 中声明的依赖不会自动放行外部软件源。
 
 **allowed_hosts** `string[]`  |  允许的主机
 
@@ -19984,17 +23704,17 @@ pip 依赖。
 
 固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-升级后使用的初始化脚本。省略时保留当前值，传入空字符串时清空。
-
 **type** `string`  |  运行环境类型
 
 `environment.config.type`
 
 运行环境类型。省略时沿用当前会话的环境类型；如需显式填写，只能填写当前环境的类型：云环境填写 `cloud`，自托管环境填写 `self_hosted`。升级不支持切换环境类型，填写与当前环境不一致的值会返回 403 `OperationDenied.EnvironmentTypeMismatch`。
+
+取值说明：
+
+* `cloud`：云端托管环境。
+
+* `self_hosted`：自托管环境。
 
 **sandbox** `object`  |  独立沙箱绑定
 
@@ -20010,11 +23730,11 @@ pip 依赖。
 
 **vault_ids** `string[]`  |  保管库 ID 列表
 
-当前会话绑定的保管库 ID 列表，用于重新加载这些保管库中的凭证配置，不会改变会话与保管库的绑定关系。
+升级后会话绑定的保管库 ID 列表。
 
-传入的 ID 集合必须与当前绑定一致，不考虑顺序和重复项。
+> **说明**
 
-省略该字段表示保持现有绑定不变。传入 `[]` 仅适用于当前会话未绑定 Vault 的情况。
+> 传入的列表会整体替换当前绑定：支持新增、移除、替换和清空。省略时保持现有绑定不变；传入 `[]` 会清空全部保管库绑定。系统自动绑定的模型授权 Vault 不受影响。
 
 ## 响应参数
 
@@ -20152,13 +23872,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -20166,11 +23900,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -20184,7 +23932,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -20194,11 +23942,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -20242,7 +23986,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -20284,13 +24028,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -20298,11 +24056,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -20370,6 +24142,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -20377,8 +24151,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -20512,7 +24284,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -20522,7 +24294,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -20534,7 +24312,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -20640,13 +24424,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -20654,11 +24452,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -20726,6 +24538,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -20733,8 +24547,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -20938,6 +24750,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -20945,8 +24759,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -21102,7 +24914,23 @@ Skill 来源类型：
 
 **status** `string`  |  会话状态
 
-会话运行状态。请求受理后返回 `upgrading`；等待状态恢复为 `idle` 后再继续发送事件。取值：`idle` / `running` / `terminated` / `rescheduling` / `initializing` / `failed` / `upgrading`。
+会话运行状态。请求受理后返回 `upgrading`；等待状态恢复为 `idle` 后再继续发送事件。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -21168,7 +24996,13 @@ Skill 来源类型：
 
 `environment.config.type`
 
-运行环境类型。可选值：`cloud`、`self_hosted`。
+运行环境类型。
+
+取值说明：
+
+* `cloud`：云端托管环境。
+
+* `self_hosted`：自托管环境。
 
 **build_script** `string`  |  构建脚本
 
@@ -21192,7 +25026,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -21254,17 +25094,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本。
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -21333,6 +25171,28 @@ Environment outputs 的 TOS 存储配置。
 **environment_id** `string`  |  环境 ID
 
 升级后会话实际使用的 Environment ID。独立沙箱模式下不返回此字段。
+
+**forked_from** `object`  |  分叉来源
+
+该会话的分叉来源，包含源会话 ID 和分叉位置。仅通过分叉创建的会话返回该字段。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`forked_from.session_id`
+
+分叉来源的会话 ID。
 
 **resources** `object[]`  |  资源列表
 
@@ -21466,7 +25326,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -21718,13 +25584,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -21732,11 +25612,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -21750,7 +25644,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -21760,11 +25654,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -21808,7 +25698,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -21850,13 +25740,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -21864,11 +25768,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -21936,6 +25854,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -21943,8 +25863,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -22078,7 +25996,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -22088,7 +26006,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -22100,7 +26024,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -22206,13 +26136,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -22220,11 +26164,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -22292,6 +26250,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -22299,8 +26259,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -22504,6 +26462,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -22511,8 +26471,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -22666,7 +26624,23 @@ Skill 来源类型：
 
 **status** `string`  |  会话状态
 
-会话运行状态。可选值：`idle`、`running`、`terminated`、`rescheduling`、`initializing`、`failed`、`upgrading`。
+会话运行状态。
+
+取值说明：
+
+* `idle`：等待输入。
+
+* `running`：执行任务。
+
+* `terminated`：已终止，不再接收新事件。
+
+* `rescheduling`：临时错误后重新调度。
+
+* `initializing`：初始化运行环境或恢复资源。
+
+* `failed`：初始化或运行失败。
+
+* `upgrading`：升级 Agent 或 Environment 运行配置。
 
 **type** `string`  |  对象类型
 
@@ -22756,7 +26730,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -22818,17 +26798,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -22897,6 +26875,28 @@ Skill 来源类型：
 **environment_id** `string`  |  环境 ID
 
 会话创建时绑定的环境 ID。独立沙箱模式下不返回此字段。
+
+**forked_from** `object`  |  分叉来源
+
+该会话的分叉来源，包含源会话 ID 和分叉位置。仅通过分叉创建的会话返回该字段。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`forked_from.session_id`
+
+分叉来源的会话 ID。
 
 **resources** `object[]`  |  资源列表
 
@@ -23030,7 +27030,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -23222,6 +27228,8 @@ TOS 挂载源所在地域的 Region ID。
 
 * **`status`** ** 为 ** **`running`** **（运行中）** ：先发送 `user.interrupt`，等待 `status` 恢复为 `idle` 后再删除。
 
+* **`status`** ** 为 ** **`failed`** **（运行失败）** ：无法删除或归档；如需继续任务，请新建会话。
+
 * **`status`** ** 为其他值**：等待当前操作完成，并在 `status` 恢复为 `idle` 后再删除。
 
 如需中断当前任务但保留会话，请发送 `user.interrupt`，不要删除会话。
@@ -23251,10 +27259,6 @@ TOS 挂载源所在地域的 Region ID。
 **type** `string`  |  对象类型
 
 对象类型，固定为 `session_deleted`。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"删除会话\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X DELETE \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"type\\\": \\\"session_deleted\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"V36Pe2YT\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nresponse = client.sessions.delete(\\\"<SESSION_ID>\\\")\\nprint(response)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"type\\\": \\\"session_deleted\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"KXmq4QsO\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        Object response = service.deleteSession(\\\"<SESSION_ID>\\\");\\n        System.out.println(response);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"type\\\": \\\"session_deleted\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"gZaYqwO4\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresponse, err := client.DeleteSession(ctx, \\\"<SESSION_ID>\\\")\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(response)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"type\\\": \\\"session_deleted\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"yxDTSCos\"}],\"key\":\"ZsUz3Igb\"}]}"} />);
-```
 
 ---
 
@@ -23650,25 +27654,25 @@ Bash 标准输出在会话工作区中的文件路径。
 
 按任务状态筛选结果。支持使用半角逗号分隔多个状态。
 
+取值说明：
+
+* `queued`：等待执行。
+
+* `running`：执行中。
+
+* `succeeded`：执行成功。
+
+* `failed`：执行失败。
+
+* `cancelled`：已取消。
+
+* `unknown`：当前无法确认任务状态。保留 `task_id` 并稍后查询；状态可能恢复为 `running` 或实际结束状态，因此不要将该状态视为成功。
+
 > **说明**
 
 * > 省略时不按状态筛选。
 
 * > 状态值不匹配任何任务时返回空列表。
-
-> 支持以下任务状态：
-
-* > `queued`：任务正在等待执行。
-
-* > `running`：任务正在执行，或产物正在保存到会话工作区。
-
-* > `succeeded`：任务执行成功。
-
-* > `failed`：任务执行失败。
-
-* > `cancelled`：任务已取消。
-
-* > `unknown`：当前无法确认任务状态。保留 `task_id` 并稍后查询；状态可能恢复为 `running` 或实际结束状态，因此不要将该状态视为成功。
 
 ## 响应参数
 
@@ -23700,7 +27704,19 @@ Bash 标准输出在会话工作区中的文件路径。
 
 任务的当前状态。
 
-`unknown` 表示当前无法确认任务状态，不是稳定结束状态。保留 `task_id` 并稍后查询；状态可能恢复为 `running` 或实际结束状态，因此不要将该状态视为成功。取值：`queued` / `running` / `succeeded` / `failed` / `cancelled` / `unknown`。
+取值说明：
+
+* `queued`：等待执行。
+
+* `running`：执行中。
+
+* `succeeded`：执行成功。
+
+* `failed`：执行失败。
+
+* `cancelled`：已取消。
+
+* `unknown`：当前无法确认任务状态。保留 `task_id` 并稍后查询；状态可能恢复为 `running` 或实际结束状态，因此不要将该状态视为成功。
 
 **task_id** `string`  |  任务 ID
 
@@ -23736,7 +27752,19 @@ Agent 发起该次工具调用时生成的工具调用 ID。没有可用 ID 时�
 
 `items.error_code`
 
-任务失败、取消或状态未知，且服务端记录了失败原因时的失败类型。可选值：`upstream`、`timeout`、`fetch`、`killed`、`internal`。
+任务失败、取消或状态未知，且服务端记录了失败原因时的失败类型。
+
+取值说明：
+
+* `upstream`：工具依赖的服务执行失败。
+
+* `timeout`：任务执行超时。
+
+* `fetch`：任务结果获取或保存失败。
+
+* `killed`：任务执行过程被终止。
+
+* `internal`：平台处理任务时发生错误。
 
 **error_message** `string`  |  失败信息
 
@@ -23765,10 +27793,6 @@ Agent 发起该次工具调用时生成的工具调用 ID。没有可用 ID 时�
 **next_cursor** `integer`  |  下一页标识
 
 下一页标识。返回该字段时，将其原样传入下一次请求的 `cursor`；未返回时表示已到最后一页。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"SESSION_ID\",\"value\":\"SESSION_ID\"},{\"label\":\"SESSION_THREAD_ID\",\"value\":\"SESSION_THREAD_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询会话任务列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"SESSION_ID\",\"SESSION_THREAD_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/${SESSION_ID}/tasks?session_thread_id=${SESSION_THREAD_ID}&state=queued,running&limit=20\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"items\\\": [\\n    {\\n      \\\"task_id\\\": \\\"task-20260910173330-54321\\\",\\n      \\\"tool\\\": {\\n        \\\"name\\\": \\\"video_generate\\\",\\n        \\\"tool_use_id\\\": \\\"toolu_02\\\",\\n        \\\"description\\\": \\\"Generate a city night video\\\"\\n      },\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"session_thread_id\\\": \\\"sthr-20260910171500-abcde\\\",\\n      \\\"state\\\": \\\"running\\\",\\n      \\\"summary\\\": \\\"生成一段城市夜景视频\\\",\\n      \\\"created_at\\\": 1789032810494,\\n      \\\"started_at\\\": 1789032813926\\n    }\\n  ],\\n  \\\"next_cursor\\\": 1024\\n}\",\"outputLanguage\":\"\",\"key\":\"ww2CWtxW\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"packages\":[{\"packageName\":\"arkruntime\",\"packageVersion\":\"\"}],\"value\":[1,2]}},\"inputCode\":\"import json\\nimport os\\nfrom urllib.parse import urlencode\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nquery = urlencode([\\n    (\\n        \\\"session_thread_id\\\",\\n        \\\"<SESSION_THREAD_ID>\\\"\\n    ),\\n    (\\n        \\\"state\\\",\\n        \\\"queued,running\\\"\\n    ),\\n    (\\n        \\\"limit\\\",\\n        20\\n    )\\n], doseq=True)\\npath = \\\"/sessions/<SESSION_ID>/tasks\\\" + \\\"?\\\" + query\\n\\nresult = client.get(\\n    path,\\n    cast_to=object,\\n)\\nprint(json.dumps(result, ensure_ascii=False, indent=2))\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"items\\\": [\\n    {\\n      \\\"task_id\\\": \\\"task-20260910173330-54321\\\",\\n      \\\"tool\\\": {\\n        \\\"name\\\": \\\"video_generate\\\",\\n        \\\"tool_use_id\\\": \\\"toolu_02\\\",\\n        \\\"description\\\": \\\"Generate a city night video\\\"\\n      },\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"session_thread_id\\\": \\\"sthr-20260910171500-abcde\\\",\\n      \\\"state\\\": \\\"running\\\",\\n      \\\"summary\\\": \\\"生成一段城市夜景视频\\\",\\n      \\\"created_at\\\": 1789032810494,\\n      \\\"started_at\\\": 1789032813926\\n    }\\n  ],\\n  \\\"next_cursor\\\": 1024\\n}\",\"outputLanguage\":\"\",\"key\":\"aTdcZAYp\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"packages\":[{\"packageName\":\"github.com/volcengine/ark-runtime-go\",\"packageVersion\":\"v0.8.0\"}],\"value\":[1,2]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"encoding/json\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"net/http\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime/model\\\"\\n)\\n\\ntype jsonResponse struct {\\n\\tmodel.HttpHeader\\n\\tvalue map[string]interface{}\\n}\\n\\nfunc (response *jsonResponse) UnmarshalJSON(data []byte) error {\\n\\treturn json.Unmarshal(data, &response.value)\\n}\\n\\nfunc main() {\\n\\tclient := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n\\t\\tarkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\tresponse := &jsonResponse{}\\n\\terr := client.Do(\\n\\t\\tcontext.Background(),\\n\\t\\thttp.MethodGet,\\n\\t\\t\\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/tasks?session_thread_id=<SESSION_THREAD_ID>&state=queued,running&limit=20\\\",\\n\\t\\t\\\"\\\",\\n\\t\\t\\\"\\\",\\n\\t\\tresponse,\\n\\t)\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\n\\toutput, err := json.MarshalIndent(response.value, \\\"\\\", \\\"  \\\")\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(string(output))\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"items\\\": [\\n    {\\n      \\\"task_id\\\": \\\"task-20260910173330-54321\\\",\\n      \\\"tool\\\": {\\n        \\\"name\\\": \\\"video_generate\\\",\\n        \\\"tool_use_id\\\": \\\"toolu_02\\\",\\n        \\\"description\\\": \\\"Generate a city night video\\\"\\n      },\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"session_thread_id\\\": \\\"sthr-20260910171500-abcde\\\",\\n      \\\"state\\\": \\\"running\\\",\\n      \\\"summary\\\": \\\"生成一段城市夜景视频\\\",\\n      \\\"created_at\\\": 1789032810494,\\n      \\\"started_at\\\": 1789032813926\\n    }\\n  ],\\n  \\\"next_cursor\\\": 1024\\n}\",\"outputLanguage\":\"\",\"key\":\"sA4Cd4CL\"}],\"key\":\"Voio9HQ7\"}]}"} />);
-```
 
 ---
 
@@ -23938,10 +27962,6 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 回执中的事件 ID。服务端会为未提供 ID 的用户事件生成形如 `sevt-...` 的 ID；`system.message` 等事件可能返回空字符串，最终事件 ID 以事件列表或流式事件为准
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"发送会话事件\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/events\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}]\\n    }\\n  ]\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sevt-20260926143025-a1b2c\\\",\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}\\n      ]\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"tTtoEs0X\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nresp = client.sessions.events.send(\\n    \\\"<SESSION_ID>\\\",\\n    events=[\\n        {\\n            \\\"type\\\": \\\"user.message\\\",\\n            \\\"content\\\": [\\n                {\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}\\n            ],\\n        }\\n    ],\\n)\\nprint(resp)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sevt-20260926143025-a1b2c\\\",\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}\\n      ]\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"OrT9oNoG\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.session.ManagedAgentsMessageContentBlock;\\nimport com.volcengine.ark.runtime.models.session.ManagedAgentsTextBlock;\\nimport com.volcengine.ark.runtime.models.session.ManagedAgentsUserMessageEventParams;\\nimport com.volcengine.ark.runtime.models.session.SendSessionEventsRequest;\\nimport com.volcengine.ark.runtime.models.session.SendSessionEventsResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\nimport java.util.Arrays;\\nimport java.util.Collections;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ManagedAgentsTextBlock text = ManagedAgentsTextBlock.builder()\\n                .text(\\\"帮我梳理 Q3 目标，并列出交付判据\\\")\\n                .build();\\n        ManagedAgentsUserMessageEventParams userMsg =\\n                ManagedAgentsUserMessageEventParams.builder()\\n                        .content(Collections.<ManagedAgentsMessageContentBlock>singletonList(text))\\n                        .build();\\n        SendSessionEventsResponse resp = service.sendSessionEvents(\\n                \\\"<SESSION_ID>\\\",\\n                SendSessionEventsRequest.builder()\\n                        .events(Arrays.asList(userMsg))\\n                        .build());\\n        System.out.println(resp);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sevt-20260926143025-a1b2c\\\",\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}\\n      ]\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"xoiC9q8n\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tsessionmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/session\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\ttextBlock := sessionmodel.ManagedAgentsMessageContentBlock{\\n\\t\\tOneOf: sessionmodel.NewManagedAgentsTextBlockManagedAgentsMessageContentBlockSum(\\n\\t\\t\\tsessionmodel.ManagedAgentsTextBlock{Text: \\\"帮我梳理 Q3 目标，并列出交付判据\\\"},\\n\\t\\t),\\n\\t}\\n\\tuserMsg := sessionmodel.ManagedAgentsEventParams{\\n\\t\\tOneOf: sessionmodel.NewManagedAgentsUserMessageEventParamsManagedAgentsEventParamsSum(\\n\\t\\t\\tsessionmodel.ManagedAgentsUserMessageEventParams{\\n\\t\\t\\t\\tContent: []sessionmodel.ManagedAgentsMessageContentBlock{textBlock},\\n\\t\\t\\t},\\n\\t\\t),\\n\\t}\\n\\tresp, err := client.SendSessionEvents(ctx, \\\"<SESSION_ID>\\\", &sessionmodel.SendSessionEventsRequest{\\n\\t\\tEvents: []sessionmodel.ManagedAgentsEventParams{userMsg},\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sevt-20260926143025-a1b2c\\\",\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"帮我梳理 Q3 目标，并列出交付判据\\\"}\\n      ]\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"iCnsgqyC\"}],\"key\":\"d0qPvKjC\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555942"></a>
@@ -24022,7 +28042,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **order** `string` `默认值 asc`  |  排序方向
 
-排序方向，`asc` 按事件产生时间正序（从旧到新），`desc` 倒序。
+排序方向，`asc` 按事件产生时间正序（从旧到新），`desc` 倒序
+
+取值说明：
+
+* `asc`：升序。
+
+* `desc`：降序。
 
 **page** `string`  |  下一页标识
 
@@ -24098,7 +28124,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * > 子 Agent 线程的思考、普通回复、Span 和预览帧不会返回，服务端生成的工具执行结果也不展开，需通过对应的 [线程事件流](https://ark.volcengine.com/region:cn-beijing/docs/stream-thread-events-api) 接收。客户端回传的工具结果和工具授权回复仍会返回，便于核对结果是否已送达。
 
-* > 本接口不支持断线续传。连接中断后，可通过 [获取会话事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-events-api) 查询中断期间产生的事件，再重新建立流式连接。
+* > 本接口不支持断线续传。连接中断后，应先重新建立流式连接并等待 `: ready`，再通过 [获取会话事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-events-api) 查询中断期间产生的事件，并按事件 ID 去重合并。
 
 * > 连接建立后先收到 `: ready`。服务端随后约每 15 秒发送一次 `: heartbeat`；服务实例退出前可能发送 `: server draining, reconnect`。这些以冒号开头的行均为 SSE 注释，客户端应忽略并将读取超时设置为至少两个心跳周期。
 
@@ -24128,9 +28154,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **event_deltas** `array`  |  预览事件类型
 
-指定需要通过 `event_start` 和 `event_delta` 接收预览内容的事件类型。当前支持 `agent.message` 和 `agent.thinking`。
+指定需要通过 `event_start` 和 `event_delta` 接收预览内容的事件类型。未提供该参数时不返回预览帧；预览帧可能不完整，请以随后返回的完整事件为准。
 
-未提供该参数时不返回预览帧。预览帧可能不完整，请以随后返回的完整事件为准。
+取值说明：
+
+* `agent.message`：Agent 回复消息的增量预览。
+
+* `agent.thinking`：Agent 思考过程的增量预览。
 
 > **说明**
 
@@ -24154,13 +28184,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * 预览帧顶层的 `type` 固定为 `event_start` 或 `event_delta`。其中，`event_start.event.type` 表示被预览的业务事件类型。
 
-完整事件和每个预览帧均包含各自的 `id`、`type` 和 `processed_at`。预览帧还包含以下增量信息：
+完整事件包含 `id`、`type` 和 `processed_at`。预览帧不带顶层 `id` 和 `processed_at`，包含 `type` 和以下增量信息：
 
 * `event_start.event` 包含被预览事件的 `id` 和 `type`。
 
 * `event_delta.delta` 包含增量 `type`、`content` 和 `index`。
 
-预览帧顶层 `id` 是当前帧的 ID；`event_start.event.id` 和 `event_delta.event_id` 指向被预览的完整事件。
+`event_start.event.id` 和 `event_delta.event_id` 指向被预览的完整事件。
 
 预览帧可能不完整，最终以同一被预览事件 ID 的完整事件为准。
 
@@ -24206,7 +28236,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
       * > `file`：使用 Files API 上传的视频文件 ID。
 
-* > `event_start` 和 `event_delta` 仅在流式接口通过 `event_deltas` 参数显式订阅后返回，不写入事件历史。每个预览帧都有独立的顶层 `id` 和 `processed_at`；使用 `event_start.event.id` 或 `event_delta.event_id` 关联最终完整事件。
+* > `event_start` 和 `event_delta` 仅在流式接口通过 `event_deltas` 参数显式订阅后返回，不写入事件历史。预览帧不带顶层 `id` 和 `processed_at`；使用 `event_start.event.id` 或 `event_delta.event_id` 关联最终完整事件。
 
 * > Session 事件接口返回完整的会话主线程事件。子 Agent 线程只有生命周期、协作消息、自定义工具调用和需要客户端处理的工具授权事件会返回；自托管 Environment 中需要宿主执行的内置工具调用也会返回。思考、普通回复、Span 和预览帧，以及服务端生成的工具执行结果不返回；客户端回传的工具结果和授权回复仍会返回。
 
@@ -24250,7 +28280,15 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `user.message.content`
 
-消息内容块列表，支持文本、图片、文档和视频四种类型
+消息内容块列表，支持文本、图片、文档和视频四种类型。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
 
 **文本** `object`
 
@@ -24260,11 +28298,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `user.message.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string` `必选`  |  文本内容
 
 `user.message.content.text`
+
+用户消息中的文本内容。
 
 **图片** `object`
 
@@ -24274,49 +28314,71 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `user.message.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object` `必选`  |  图片源
 
 `user.message.content.source`
 
+图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.message.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string` `必选`  |  Base64 数据
 
 `user.message.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  图片 URL
 
 `user.message.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.message.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -24326,57 +28388,81 @@ Base64 编码图片
 
 `user.message.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object` `必选`  |  文档源
 
 `user.message.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.message.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string` `必选`  |  文本内容
 
 `user.message.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  文档 URL
 
 `user.message.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.message.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `user.message.content.title`
 
+文档标题，用于在消息中标识文档。
+
 **context** `string`  |  上下文说明
 
 `user.message.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -24386,31 +28472,41 @@ Base64 编码图片
 
 `user.message.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object` `必选`  |  视频源
 
 `user.message.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.message.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string` `必选`  |  Base64 数据
 
 `user.message.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -24420,9 +28516,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  视频 URL
 
@@ -24440,13 +28538,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.message.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.message.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -24488,7 +28590,9 @@ Base64 编码视频
 
 `system.message.content`
 
-系统提示词的文本内容，至少包含一个文本块
+系统提示词的文本内容，至少包含一个文本块。支持的 `type` 取值及含义：
+
+* `text`：文本内容
 
 **文本** `object`
 
@@ -24498,11 +28602,13 @@ Base64 编码视频
 
 `system.message.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string` `必选`  |  文本内容
 
 `system.message.content.text`
+
+系统消息中的文本内容。
 
 ---
 
@@ -24646,7 +28752,17 @@ Base64 编码视频
 
 `user.tool_result.content`
 
-工具执行结果的多模态内容块列表，支持文本、图片、文档、视频和搜索结果
+工具执行结果的多模态内容块列表，支持文本、图片、文档、视频和搜索结果。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
+
+* `search_result`：搜索结果
 
 **文本** `object`
 
@@ -24656,11 +28772,13 @@ Base64 编码视频
 
 `user.tool_result.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string` `必选`  |  文本内容
 
 `user.tool_result.content.text`
+
+工具返回的文本内容。
 
 **图片** `object`
 
@@ -24670,49 +28788,71 @@ Base64 编码视频
 
 `user.tool_result.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object` `必选`  |  图片源
 
 `user.tool_result.content.source`
 
+工具返回的图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.tool_result.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string` `必选`  |  Base64 数据
 
 `user.tool_result.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  图片 URL
 
 `user.tool_result.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.tool_result.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -24722,57 +28862,81 @@ Base64 编码图片
 
 `user.tool_result.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object` `必选`  |  文档源
 
 `user.tool_result.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.tool_result.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string` `必选`  |  文本内容
 
 `user.tool_result.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  文档 URL
 
 `user.tool_result.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.tool_result.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `user.tool_result.content.title`
 
+文档标题，用于在结果中标识文档。
+
 **context** `string`  |  上下文说明
 
 `user.tool_result.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -24782,31 +28946,41 @@ Base64 编码图片
 
 `user.tool_result.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object` `必选`  |  视频源
 
 `user.tool_result.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.tool_result.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string` `必选`  |  Base64 数据
 
 `user.tool_result.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -24816,9 +28990,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  视频 URL
 
@@ -24836,13 +29012,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.tool_result.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -24856,21 +29036,25 @@ Base64 编码视频
 
 `user.tool_result.content.type`
 
-内容类型，固定为 `search_result`
+内容类型，取值为 `search_result`
 
 **source** `string` `必选`  |  结果 URL
 
 `user.tool_result.content.source`
 
+搜索结果的来源 URL。
+
 **title** `string` `必选`  |  结果标题
 
 `user.tool_result.content.title`
+
+搜索结果的标题。
 
 **content** `object[]` `必选`  |  结果内容
 
 `user.tool_result.content.content`
 
-搜索结果内容片段
+搜索结果的正文摘要或内容块。
 
 **type** `string` `必选`  |  内容类型
 
@@ -24888,7 +29072,7 @@ Base64 编码视频
 
 `user.tool_result.content.citations`
 
-搜索结果引用配置
+搜索结果的引用配置。
 
 **enabled** `boolean` `必选`  |  是否启用引用
 
@@ -24948,7 +29132,17 @@ Base64 编码视频
 
 `user.custom_tool_result.content`
 
-工具执行结果的多模态内容块列表，字段结构以 `ToolResultContentBlock` 为准
+工具执行结果的多模态内容块列表，字段结构以 `ToolResultContentBlock` 为准。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
+
+* `search_result`：搜索结果
 
 **文本** `object`
 
@@ -24958,11 +29152,13 @@ Base64 编码视频
 
 `user.custom_tool_result.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string` `必选`  |  文本内容
 
 `user.custom_tool_result.content.text`
+
+工具返回的文本内容。
 
 **图片** `object`
 
@@ -24972,49 +29168,71 @@ Base64 编码视频
 
 `user.custom_tool_result.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object` `必选`  |  图片源
 
 `user.custom_tool_result.content.source`
 
+工具返回的图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.custom_tool_result.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string` `必选`  |  Base64 数据
 
 `user.custom_tool_result.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  图片 URL
 
 `user.custom_tool_result.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.custom_tool_result.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -25024,57 +29242,81 @@ Base64 编码图片
 
 `user.custom_tool_result.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object` `必选`  |  文档源
 
 `user.custom_tool_result.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.custom_tool_result.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string` `必选`  |  文本内容
 
 `user.custom_tool_result.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  文档 URL
 
 `user.custom_tool_result.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.custom_tool_result.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `user.custom_tool_result.content.title`
 
+文档标题，用于在结果中标识文档。
+
 **context** `string`  |  上下文说明
 
 `user.custom_tool_result.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -25084,31 +29326,41 @@ Base64 编码图片
 
 `user.custom_tool_result.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object` `必选`  |  视频源
 
 `user.custom_tool_result.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string` `必选`  |  MIME 类型
 
 `user.custom_tool_result.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string` `必选`  |  Base64 数据
 
 `user.custom_tool_result.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -25118,9 +29370,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string` `必选`  |  视频 URL
 
@@ -25138,13 +29392,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string` `必选`  |  内容类型
+**type** `string`  |  源类型
 
 `user.custom_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string` `必选`  |  文件 ID
 
 `user.custom_tool_result.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -25158,21 +29416,25 @@ Base64 编码视频
 
 `user.custom_tool_result.content.type`
 
-内容类型，固定为 `search_result`
+内容类型，取值为 `search_result`
 
 **source** `string` `必选`  |  结果 URL
 
 `user.custom_tool_result.content.source`
 
+搜索结果的来源 URL。
+
 **title** `string` `必选`  |  结果标题
 
 `user.custom_tool_result.content.title`
+
+搜索结果的标题。
 
 **content** `object[]` `必选`  |  结果内容
 
 `user.custom_tool_result.content.content`
 
-搜索结果内容片段
+搜索结果的正文摘要或内容块。
 
 **type** `string` `必选`  |  内容类型
 
@@ -25190,7 +29452,7 @@ Base64 编码视频
 
 `user.custom_tool_result.content.citations`
 
-搜索结果引用配置
+搜索结果的引用配置。
 
 **enabled** `boolean` `必选`  |  是否启用引用
 
@@ -25235,6 +29497,12 @@ Base64 编码视频
 `agent.message.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`agent.message.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -25290,6 +29558,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.thinking.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.thinking.turn_id`
@@ -25343,6 +29617,12 @@ Base64 编码视频
 `agent.tool_use.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`agent.tool_use.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -25436,6 +29716,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.tool_result.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.tool_result.turn_id`
@@ -25496,6 +29782,18 @@ Base64 编码视频
 
 **长结果**：云环境中的内置工具返回过长且可恢复的纯文本时，方舟会把完整结果保存在当前 Session 的沙箱文件中，文本内容只返回紧凑摘要。如果任务依赖被省略的内容，Agent 会在当前 Session 中按摘要提示使用 `read` 或 `grep` 继续读取；客户端无需处理摘要中的路径。
 
+支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
+
+* `search_result`：搜索结果
+
 **文本** `object`
 
 文本内容
@@ -25504,11 +29802,13 @@ Base64 编码视频
 
 `agent.tool_result.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string`  |  文本内容
 
 `agent.tool_result.content.text`
+
+工具返回的文本内容。
 
 **图片** `object`
 
@@ -25518,49 +29818,71 @@ Base64 编码视频
 
 `agent.tool_result.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object`  |  图片源
 
 `agent.tool_result.content.source`
 
+工具返回的图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.tool_result.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string`  |  Base64 数据
 
 `agent.tool_result.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  图片 URL
 
 `agent.tool_result.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.tool_result.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -25570,57 +29892,81 @@ Base64 编码图片
 
 `agent.tool_result.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object`  |  文档源
 
 `agent.tool_result.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.tool_result.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string`  |  文本内容
 
 `agent.tool_result.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  文档 URL
 
 `agent.tool_result.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.tool_result.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `agent.tool_result.content.title`
 
+文档标题，用于在结果中标识文档。
+
 **context** `string`  |  上下文说明
 
 `agent.tool_result.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -25630,31 +29976,41 @@ Base64 编码图片
 
 `agent.tool_result.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object`  |  视频源
 
 `agent.tool_result.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.tool_result.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string`  |  Base64 数据
 
 `agent.tool_result.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -25664,9 +30020,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  视频 URL
 
@@ -25684,13 +30042,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.tool_result.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -25704,21 +30066,25 @@ Base64 编码视频
 
 `agent.tool_result.content.type`
 
-内容类型，固定为 `search_result`
+内容类型，取值为 `search_result`
 
 **source** `string`  |  结果 URL
 
 `agent.tool_result.content.source`
 
+搜索结果的来源 URL。
+
 **title** `string`  |  结果标题
 
 `agent.tool_result.content.title`
+
+搜索结果的标题。
 
 **content** `object[]`  |  结果内容
 
 `agent.tool_result.content.content`
 
-搜索结果内容片段
+搜索结果的正文摘要或内容块。
 
 **type** `string`  |  内容类型
 
@@ -25736,7 +30102,7 @@ Base64 编码视频
 
 `agent.tool_result.content.citations`
 
-搜索结果引用配置
+搜索结果的引用配置。
 
 **enabled** `boolean`  |  是否启用引用
 
@@ -25755,6 +30121,398 @@ Base64 编码视频
 `agent.tool_result.session_thread_id`
 
 工具执行所属线程 ID，多 Agent 会话中区分事件属于主线程还是子线程
+
+---
+
+### agent.tool_async_result
+
+> 平台把一次异步工具结果交给模型时触发。只由平台产生，客户端不能主动发送；发起调用时的 `agent.tool_use` / `agent.tool_result` 照常保留，可按 `tool_use_id` 关联
+
+**type** `string`  |  事件类型
+
+`agent.tool_async_result.type`
+
+事件类型，固定为 `agent.tool_async_result`
+
+**id** `string`  |  事件 ID
+
+`agent.tool_async_result.id`
+
+事件唯一标识符，形如 `sevt-...`，由服务端生成
+
+**processed_at** `string`  |  处理时间
+
+`agent.tool_async_result.processed_at`
+
+事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`agent.tool_async_result.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
+**name** `string`  |  结果名
+
+`agent.tool_async_result.name`
+
+模型看到的结果名，即 function_call_output 的 name，取值由结果类型决定
+
+**turn_id** `string`  |  轮次 ID
+
+`agent.tool_async_result.turn_id`
+
+交给模型的那一轮轮次 ID。几条结果合进同一轮时取值相同
+
+**content** `object[]`  |  结果内容
+
+`agent.tool_async_result.content`
+
+结果内容，结构同 `agent.tool_result` 的 `content`。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
+
+* `search_result`：搜索结果
+
+**文本** `object`
+
+文本内容
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.type`
+
+内容类型，取值为 `text`
+
+**text** `string`  |  文本内容
+
+`agent.tool_async_result.content.text`
+
+工具返回的文本内容。
+
+**图片** `object`
+
+图片内容
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.type`
+
+内容类型，取值为 `image`
+
+**source** `object`  |  图片源
+
+`agent.tool_async_result.content.source`
+
+工具返回的图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
+**Base64 图片** `object`
+
+Base64 编码图片
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `base64`
+
+**media_type** `string`  |  MIME 类型
+
+`agent.tool_async_result.content.source.media_type`
+
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
+**data** `string`  |  Base64 数据
+
+`agent.tool_async_result.content.source.data`
+
+Base64 编码的图片数据。
+
+**URL 图片** `object`
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `url`
+
+**url** `string`  |  图片 URL
+
+`agent.tool_async_result.content.source.url`
+
+图片的公网可访问 URL。
+
+**文件图片** `object`
+
+文件 ID 图片
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `file`
+
+**file_id** `string`  |  文件 ID
+
+`agent.tool_async_result.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
+
+**文档** `object`
+
+文档内容
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.type`
+
+内容类型，取值为 `document`
+
+**source** `object`  |  文档源
+
+`agent.tool_async_result.content.source`
+
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
+
+**纯文本文档** `object`
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `text`
+
+**media_type** `string`  |  MIME 类型
+
+`agent.tool_async_result.content.source.media_type`
+
+文档的 MIME 类型，固定为 `text/plain`。
+
+**data** `string`  |  文本内容
+
+`agent.tool_async_result.content.source.data`
+
+纯文本格式的文档内容。
+
+**URL 文档** `object`
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `url`
+
+**url** `string`  |  文档 URL
+
+`agent.tool_async_result.content.source.url`
+
+文档的公网可访问 URL。
+
+**文件文档** `object`
+
+文件 ID 文档
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `file`
+
+**file_id** `string`  |  文件 ID
+
+`agent.tool_async_result.content.source.file_id`
+
+通过 Files API 上传的文档文件 ID。
+
+**title** `string`  |  文档标题
+
+`agent.tool_async_result.content.title`
+
+文档标题，用于在结果中标识文档。
+
+**context** `string`  |  上下文说明
+
+`agent.tool_async_result.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
+
+**视频** `object`
+
+视频内容
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.type`
+
+内容类型，取值为 `video`
+
+**source** `object`  |  视频源
+
+`agent.tool_async_result.content.source`
+
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
+
+**Base64 视频** `object`
+
+Base64 编码视频
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `base64`
+
+**media_type** `string`  |  MIME 类型
+
+`agent.tool_async_result.content.source.media_type`
+
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
+
+**data** `string`  |  Base64 数据
+
+`agent.tool_async_result.content.source.data`
+
+Base64 编码的视频数据。
+
+**fps** `number`  |  抽帧频率
+
+`agent.tool_async_result.content.source.fps`
+
+抽帧频率，取值范围为 0.2 到 5；省略时使用下游模型的默认策略
+
+**URL 视频** `object`
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `url`
+
+**url** `string`  |  视频 URL
+
+`agent.tool_async_result.content.source.url`
+
+公网可访问的视频 URL，可处理的视频大小以下游模型的输入限制为准；对象存储需将 `Content-Type` 设置为对应视频 MIME 类型
+
+**fps** `number`  |  抽帧频率
+
+`agent.tool_async_result.content.source.fps`
+
+抽帧频率，取值范围为 0.2 到 5；省略时使用下游模型的默认策略
+
+**文件视频** `object`
+
+文件 ID 视频
+
+**type** `string`  |  源类型
+
+`agent.tool_async_result.content.source.type`
+
+源类型，取值为 `file`
+
+**file_id** `string`  |  文件 ID
+
+`agent.tool_async_result.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
+
+**fps** `number`  |  抽帧频率
+
+`agent.tool_async_result.content.source.fps`
+
+抽帧频率，取值范围为 0.2 到 5；省略时使用下游模型的默认策略
+
+**搜索结果** `object`
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.type`
+
+内容类型，取值为 `search_result`
+
+**source** `string`  |  结果 URL
+
+`agent.tool_async_result.content.source`
+
+搜索结果的来源 URL。
+
+**title** `string`  |  结果标题
+
+`agent.tool_async_result.content.title`
+
+搜索结果的标题。
+
+**content** `object[]`  |  结果内容
+
+`agent.tool_async_result.content.content`
+
+搜索结果的正文摘要或内容块。
+
+**type** `string`  |  内容类型
+
+`agent.tool_async_result.content.content.type`
+
+内容类型，固定为 `text`
+
+**text** `string`  |  文本内容
+
+`agent.tool_async_result.content.content.text`
+
+搜索结果文本片段
+
+**citations** `object`  |  引用配置
+
+`agent.tool_async_result.content.citations`
+
+搜索结果的引用配置。
+
+**enabled** `boolean`  |  是否启用引用
+
+`agent.tool_async_result.content.citations.enabled`
+
+是否启用引用标注
+
+**is_error** `boolean`  |  是否错误
+
+`agent.tool_async_result.is_error`
+
+异步任务失败、取消或状态未知时为 `true`
+
+**tool_use_id** `string`  |  工具调用 ID
+
+`agent.tool_async_result.tool_use_id`
+
+关联的 `agent.tool_use` 事件 ID。后台终端等没有对应调用事件的通知，取本事件自身的 ID
+
+**session_thread_id** `string`  |  线程 ID
+
+`agent.tool_async_result.session_thread_id`
+
+事件所属线程 ID，多 Agent 会话中区分事件属于主线程还是子线程
 
 ---
 
@@ -25779,6 +30537,12 @@ Base64 编码视频
 `agent.mcp_tool_use.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`agent.mcp_tool_use.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -25846,6 +30610,12 @@ MCP 服务名称
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.mcp_tool_result.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.mcp_tool_result.turn_id`
@@ -25866,6 +30636,18 @@ MCP 服务名称
 
 云环境中的 MCP 工具返回过长且可恢复的纯文本时，方舟会把完整结果保存在当前 Session 的沙箱文件中，文本内容只返回紧凑摘要。如果任务依赖被省略的内容，Agent 会在当前 Session 中按摘要提示使用 `read` 或 `grep` 继续读取；客户端无需处理摘要中的路径。
 
+支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
+
+* `search_result`：搜索结果
+
 **文本** `object`
 
 文本内容
@@ -25874,11 +30656,13 @@ MCP 服务名称
 
 `agent.mcp_tool_result.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string`  |  文本内容
 
 `agent.mcp_tool_result.content.text`
+
+工具返回的文本内容。
 
 **图片** `object`
 
@@ -25888,49 +30672,71 @@ MCP 服务名称
 
 `agent.mcp_tool_result.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object`  |  图片源
 
 `agent.mcp_tool_result.content.source`
 
+工具返回的图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.mcp_tool_result.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string`  |  Base64 数据
 
 `agent.mcp_tool_result.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  图片 URL
 
 `agent.mcp_tool_result.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.mcp_tool_result.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -25940,57 +30746,81 @@ Base64 编码图片
 
 `agent.mcp_tool_result.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object`  |  文档源
 
 `agent.mcp_tool_result.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.mcp_tool_result.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string`  |  文本内容
 
 `agent.mcp_tool_result.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  文档 URL
 
 `agent.mcp_tool_result.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.mcp_tool_result.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `agent.mcp_tool_result.content.title`
 
+文档标题，用于在结果中标识文档。
+
 **context** `string`  |  上下文说明
 
 `agent.mcp_tool_result.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -26000,31 +30830,41 @@ Base64 编码图片
 
 `agent.mcp_tool_result.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object`  |  视频源
 
 `agent.mcp_tool_result.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.mcp_tool_result.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string`  |  Base64 数据
 
 `agent.mcp_tool_result.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -26034,9 +30874,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  视频 URL
 
@@ -26054,13 +30896,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.mcp_tool_result.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.mcp_tool_result.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -26074,21 +30920,25 @@ Base64 编码视频
 
 `agent.mcp_tool_result.content.type`
 
-内容类型，固定为 `search_result`
+内容类型，取值为 `search_result`
 
 **source** `string`  |  结果 URL
 
 `agent.mcp_tool_result.content.source`
 
+搜索结果的来源 URL。
+
 **title** `string`  |  结果标题
 
 `agent.mcp_tool_result.content.title`
+
+搜索结果的标题。
 
 **content** `object[]`  |  结果内容
 
 `agent.mcp_tool_result.content.content`
 
-搜索结果内容片段
+搜索结果的正文摘要或内容块。
 
 **type** `string`  |  内容类型
 
@@ -26106,7 +30956,7 @@ Base64 编码视频
 
 `agent.mcp_tool_result.content.citations`
 
-搜索结果引用配置
+搜索结果的引用配置。
 
 **enabled** `boolean`  |  是否启用引用
 
@@ -26143,6 +30993,12 @@ Base64 编码视频
 `agent.custom_tool_use.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`agent.custom_tool_use.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -26192,6 +31048,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.thread_message_received.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.thread_message_received.turn_id`
@@ -26202,7 +31064,15 @@ Base64 编码视频
 
 `agent.thread_message_received.content`
 
-收到的消息内容
+收到的消息内容。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
 
 **文本** `object`
 
@@ -26212,11 +31082,13 @@ Base64 编码视频
 
 `agent.thread_message_received.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string`  |  文本内容
 
 `agent.thread_message_received.content.text`
+
+用户消息中的文本内容。
 
 **图片** `object`
 
@@ -26226,49 +31098,71 @@ Base64 编码视频
 
 `agent.thread_message_received.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object`  |  图片源
 
 `agent.thread_message_received.content.source`
 
+图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_received.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string`  |  Base64 数据
 
 `agent.thread_message_received.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  图片 URL
 
 `agent.thread_message_received.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_received.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -26278,57 +31172,81 @@ Base64 编码图片
 
 `agent.thread_message_received.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object`  |  文档源
 
 `agent.thread_message_received.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_received.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string`  |  文本内容
 
 `agent.thread_message_received.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  文档 URL
 
 `agent.thread_message_received.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_received.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `agent.thread_message_received.content.title`
 
+文档标题，用于在消息中标识文档。
+
 **context** `string`  |  上下文说明
 
 `agent.thread_message_received.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -26338,31 +31256,41 @@ Base64 编码图片
 
 `agent.thread_message_received.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object`  |  视频源
 
 `agent.thread_message_received.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_received.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string`  |  Base64 数据
 
 `agent.thread_message_received.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -26372,9 +31300,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  视频 URL
 
@@ -26392,13 +31322,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_received.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_received.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -26448,6 +31382,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.thread_message_sent.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.thread_message_sent.turn_id`
@@ -26458,7 +31398,15 @@ Base64 编码视频
 
 `agent.thread_message_sent.content`
 
-发送的消息内容
+发送的消息内容。支持的 `type` 取值及含义：
+
+* `text`：文本内容
+
+* `image`：图片内容
+
+* `document`：文档内容
+
+* `video`：视频内容
 
 **文本** `object`
 
@@ -26468,11 +31416,13 @@ Base64 编码视频
 
 `agent.thread_message_sent.content.type`
 
-内容类型，固定为 `text`
+内容类型，取值为 `text`
 
 **text** `string`  |  文本内容
 
 `agent.thread_message_sent.content.text`
+
+用户消息中的文本内容。
 
 **图片** `object`
 
@@ -26482,49 +31432,71 @@ Base64 编码视频
 
 `agent.thread_message_sent.content.type`
 
-内容类型，固定为 `image`
+内容类型，取值为 `image`
 
 **source** `object`  |  图片源
 
 `agent.thread_message_sent.content.source`
 
+图片内容源，支持 Base64、URL 或文件 ID。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码图片
+
+* `url`：URL 图片
+
+* `file`：文件 ID 图片
+
 **Base64 图片** `object`
 
 Base64 编码图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_sent.content.source.media_type`
 
+图片的 MIME 类型，例如 `image/png`、`image/jpeg`。
+
 **data** `string`  |  Base64 数据
 
 `agent.thread_message_sent.content.source.data`
 
+Base64 编码的图片数据。
+
 **URL 图片** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  图片 URL
 
 `agent.thread_message_sent.content.source.url`
 
+图片的公网可访问 URL。
+
 **文件图片** `object`
 
 文件 ID 图片
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_sent.content.source.file_id`
+
+通过 Files API 上传的图片文件 ID。
 
 **文档** `object`
 
@@ -26534,57 +31506,81 @@ Base64 编码图片
 
 `agent.thread_message_sent.content.type`
 
-内容类型，固定为 `document`
+内容类型，取值为 `document`
 
 **source** `object`  |  文档源
 
 `agent.thread_message_sent.content.source`
 
-文档源
+文档源。支持的 `type` 取值及含义：
+
+* `text`：纯文本文档
+
+* `url`：URL 文档
+
+* `file`：文件 ID 文档
 
 **纯文本文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `text`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_sent.content.source.media_type`
 
+文档的 MIME 类型，固定为 `text/plain`。
+
 **data** `string`  |  文本内容
 
 `agent.thread_message_sent.content.source.data`
 
+纯文本格式的文档内容。
+
 **URL 文档** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  文档 URL
 
 `agent.thread_message_sent.content.source.url`
 
+文档的公网可访问 URL。
+
 **文件文档** `object`
 
 文件 ID 文档
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_sent.content.source.file_id`
 
+通过 Files API 上传的文档文件 ID。
+
 **title** `string`  |  文档标题
 
 `agent.thread_message_sent.content.title`
 
+文档标题，用于在消息中标识文档。
+
 **context** `string`  |  上下文说明
 
 `agent.thread_message_sent.content.context`
+
+文档的上下文说明，用于补充文档用途或来源。
 
 **视频** `object`
 
@@ -26594,31 +31590,41 @@ Base64 编码图片
 
 `agent.thread_message_sent.content.type`
 
-内容类型，固定为 `video`
+内容类型，取值为 `video`
 
 **source** `object`  |  视频源
 
 `agent.thread_message_sent.content.source`
 
-视频源
+视频源。支持的 `type` 取值及含义：
+
+* `base64`：Base64 编码视频
+
+* `url`：URL 视频
+
+* `file`：文件 ID 视频
 
 **Base64 视频** `object`
 
 Base64 编码视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `base64`
 
 **media_type** `string`  |  MIME 类型
 
 `agent.thread_message_sent.content.source.media_type`
 
-取值：`video/mp4` / `video/x-msvideo` / `video/quicktime`。
+视频的 MIME 类型，支持 `video/mp4`、`video/x-msvideo` 和 `video/quicktime`。
 
 **data** `string`  |  Base64 数据
 
 `agent.thread_message_sent.content.source.data`
+
+Base64 编码的视频数据。
 
 **fps** `number`  |  抽帧频率
 
@@ -26628,9 +31634,11 @@ Base64 编码视频
 
 **URL 视频** `object`
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `url`
 
 **url** `string`  |  视频 URL
 
@@ -26648,13 +31656,17 @@ Base64 编码视频
 
 文件 ID 视频
 
-**type** `string`  |  内容类型
+**type** `string`  |  源类型
 
 `agent.thread_message_sent.content.source.type`
+
+源类型，取值为 `file`
 
 **file_id** `string`  |  文件 ID
 
 `agent.thread_message_sent.content.source.file_id`
+
+通过 Files API 上传的视频文件 ID。
 
 **fps** `number`  |  抽帧频率
 
@@ -26704,6 +31716,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`agent.thread_context_compacted.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `agent.thread_context_compacted.turn_id`
@@ -26734,11 +31752,33 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.error.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **error** `object`  |  错误详情
 
 `session.error.error`
 
-错误详情，支持多态错误类型
+错误详情，支持多态错误类型。支持的 `type` 取值及含义：
+
+* `unknown_error`：未知错误
+
+* `model_overloaded_error`：模型过载
+
+* `model_rate_limited_error`：模型限流
+
+* `model_request_failed_error`：模型请求失败
+
+* `mcp_connection_failed_error`：MCP 连接失败
+
+* `mcp_authentication_failed_error`：MCP 认证失败
+
+* `billing_error`：计费错误
+
+* `credential_host_unreachable_error`：凭证服务不可达
 
 **未知错误** `object`
 
@@ -26746,21 +31786,31 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `unknown_error`
+
 **code** `string`  |  错误码
 
 `session.error.error.code`
 
-服务端返回的具体错误码，用于快速定位问题类型，如 `InternalError`、`ModelNotReady` 等
+服务端返回的稳定原因码，用于细分具体原因，如 `content_filter`、`context_window_exceeded`、`request_too_large`、`turn_timeout`、`sandbox_disk_full` 等。客户端不识别时仍应按 `type`、`message` 和 `retry_status` 处理
 
 **message** `string`  |  错误信息
 
 `session.error.error.message`
 
+错误的详细描述信息。
+
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -26798,15 +31848,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `model_overloaded_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -26844,15 +31904,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `model_rate_limited_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -26892,15 +31962,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `model_request_failed_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -26938,15 +32018,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `mcp_connection_failed_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -26981,6 +32071,8 @@ Base64 编码视频
 **mcp_server_name** `string`  |  MCP 服务名
 
 `session.error.error.mcp_server_name`
+
+发生错误的 MCP 服务名称。
 
 **MCP 认证失败** `object`
 
@@ -26988,15 +32080,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `mcp_authentication_failed_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -27032,21 +32134,33 @@ Base64 编码视频
 
 `session.error.error.mcp_server_name`
 
+发生错误的 MCP 服务名称。
+
 **计费错误** `object`
 
 **type** `string`  |  错误类型
 
 `session.error.error.type`
 
+错误类型，取值为 `billing_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -27086,15 +32200,25 @@ Base64 编码视频
 
 `session.error.error.type`
 
+错误类型，取值为 `credential_host_unreachable_error`
+
 **message** `string`  |  错误信息
 
 `session.error.error.message`
+
+错误的详细描述信息。
 
 **retry_status** `object`  |  重试状态
 
 `session.error.error.retry_status`
 
-重试状态
+重试状态。支持的 `type` 取值及含义：
+
+* `retrying`：服务端正在自动重试，客户端应等待
+
+* `exhausted`：当前轮次结束，会话恢复为空闲状态后可继续发送输入
+
+* `terminal`：会话将进入终止状态，客户端不能继续发送事件
 
 **重试中** `object`
 
@@ -27130,9 +32254,13 @@ Base64 编码视频
 
 `session.error.error.vault_id`
 
+发生错误的凭证所属保管库 ID。
+
 **credential_id** `string`  |  凭证 ID
 
 `session.error.error.credential_id`
+
+发生错误的凭证 ID。
 
 ---
 
@@ -27158,6 +32286,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.deleted.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 ---
 
 ### session.thread_created
@@ -27181,6 +32315,12 @@ Base64 编码视频
 `session.thread_created.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`session.thread_created.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **agent_name** `string`  |  智能体名称
 
@@ -27224,6 +32364,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.status_running.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 ---
 
 ### session.usage
@@ -27247,6 +32393,12 @@ Base64 编码视频
 `session.usage.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`session.usage.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **usage** `object`  |  累计用量
 
@@ -27380,11 +32532,23 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.status_idle.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **stop_reason** `object`  |  停止原因
 
 `session.status_idle.stop_reason`
 
-停止原因，支持多态类型
+停止原因，支持多态类型。支持的 `type` 取值及含义：
+
+* `end_turn`：当前轮次正常结束，客户端可以发送下一条消息
+
+* `requires_action`：需要用户操作，待处理的工具调用事件 ID 通过 `event_ids` 返回
+
+* `retries_exhausted`：已用尽当前轮次重试次数，仅结束当前轮次；会话恢复为空闲状态后仍可继续发送输入
 
 **正常结束** `object`
 
@@ -27394,13 +32558,17 @@ Base64 编码视频
 
 `session.status_idle.stop_reason.type`
 
+停止原因类型，取值为 `end_turn`
+
 **需要操作** `object`
 
-需要用户操作
+需要用户操作，待处理的工具调用事件 ID 通过 `event_ids` 返回
 
 **type** `string`  |  停止原因类型
 
 `session.status_idle.stop_reason.type`
+
+停止原因类型，取值为 `requires_action`
 
 **event_ids** `string[]`  |  待处理事件 ID 列表
 
@@ -27415,6 +32583,8 @@ Base64 编码视频
 **type** `string`  |  停止原因类型
 
 `session.status_idle.stop_reason.type`
+
+停止原因类型，取值为 `retries_exhausted`
 
 ---
 
@@ -27440,11 +32610,17 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.status_rescheduled.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 ---
 
 ### session.status_terminated
 
-> 会话进入终态时触发。该状态下不能继续发送事件；`retries_exhausted` 仅表示当前轮次结束，不代表会话终止
+> 会话进入最终状态时触发。该状态下不能继续发送事件；`retries_exhausted` 仅表示当前轮次结束，不代表会话终止
 
 **type** `string`  |  事件类型
 
@@ -27463,6 +32639,12 @@ Base64 编码视频
 `session.status_terminated.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`session.status_terminated.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 ---
 
@@ -27487,6 +32669,12 @@ Base64 编码视频
 `session.thread_status_running.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`session.thread_status_running.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -27530,6 +32718,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.thread_status_idle.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `session.thread_status_idle.turn_id`
@@ -27552,7 +32746,13 @@ Base64 编码视频
 
 `session.thread_status_idle.stop_reason`
 
-停止原因，支持多态类型
+停止原因，支持多态类型。支持的 `type` 取值及含义：
+
+* `end_turn`：当前轮次正常结束，客户端可以发送下一条消息
+
+* `requires_action`：需要用户操作，待处理的工具调用事件 ID 通过 `event_ids` 返回
+
+* `retries_exhausted`：已用尽当前轮次重试次数，仅结束当前轮次；会话恢复为空闲状态后仍可继续发送输入
 
 **正常结束** `object`
 
@@ -27562,13 +32762,17 @@ Base64 编码视频
 
 `session.thread_status_idle.stop_reason.type`
 
+停止原因类型，取值为 `end_turn`
+
 **需要操作** `object`
 
-需要用户操作
+需要用户操作，待处理的工具调用事件 ID 通过 `event_ids` 返回
 
 **type** `string`  |  停止原因类型
 
 `session.thread_status_idle.stop_reason.type`
+
+停止原因类型，取值为 `requires_action`
 
 **event_ids** `string[]`  |  待处理事件 ID 列表
 
@@ -27583,6 +32787,8 @@ Base64 编码视频
 **type** `string`  |  停止原因类型
 
 `session.thread_status_idle.stop_reason.type`
+
+停止原因类型，取值为 `retries_exhausted`
 
 ---
 
@@ -27607,6 +32813,12 @@ Base64 编码视频
 `session.thread_status_rescheduled.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`session.thread_status_rescheduled.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -27650,6 +32862,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`session.thread_status_terminated.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **agent_name** `string`  |  智能体名称
 
 `session.thread_status_terminated.agent_name`
@@ -27686,6 +32904,12 @@ Base64 编码视频
 
 事件处理时间，采用 RFC 3339 格式
 
+**created_at** `string`  |  接收时间
+
+`span.model_request_start.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
+
 **turn_id** `string`  |  轮次 ID
 
 `span.model_request_start.turn_id`
@@ -27721,6 +32945,12 @@ Base64 编码视频
 `span.model_request_end.processed_at`
 
 事件处理时间，采用 RFC 3339 格式
+
+**created_at** `string`  |  接收时间
+
+`span.model_request_end.created_at`
+
+服务端接收事件的时间，采用 UTC RFC 3339 格式。可用于事件排序、去重，或作为列表接口 `created_at` 时间过滤的依据
 
 **turn_id** `string`  |  轮次 ID
 
@@ -27774,7 +33004,7 @@ Base64 编码视频
 
 `span.model_request_end.model_usage.speed`
 
-推理速度档位。取值：`standard` / `fast`。
+推理速度档位。`standard` 表示标准速度；`fast` 表示快速模式。
 
 **is_error** `boolean`  |  是否错误
 
@@ -27818,7 +33048,11 @@ Base64 编码视频
 
 `event_start.event`
 
-被预览事件的类型和 ID
+被预览事件的类型和 ID。支持的 `type` 取值及含义：
+
+* `agent.message`：Agent 回复消息预览
+
+* `agent.thinking`：Agent 思考内容预览
 
 **回复消息预览** `object`
 
@@ -27828,7 +33062,7 @@ Agent 回复消息预览
 
 `event_start.event.type`
 
-事件类型，固定为 `agent.message`
+事件类型，取值为 `agent.message`
 
 **id** `string`  |  事件 ID
 
@@ -27844,7 +33078,7 @@ Agent 思考内容预览
 
 `event_start.event.type`
 
-事件类型，固定为 `agent.thinking`
+事件类型，取值为 `agent.thinking`
 
 **id** `string`  |  事件 ID
 
@@ -27940,7 +33174,7 @@ Agent 思考内容预览
 
 ## 鉴权
 
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/ark/base-url-and-authentication)。
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
 
 * API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
 
@@ -28010,10 +33244,6 @@ Agent 思考内容预览
 
 会话资源信息最后更新的时间，采用 RFC 3339 格式。
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"添加会话资源\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/resources\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"workspace/input.txt\\\"\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"/mnt/session/uploads/workspace/input.txt\\\",\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"W1jlKXeJ\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import json\\nimport os\\nimport urllib.request\\n\\npayload = json.dumps(\\n    {\\n        \\\"type\\\": \\\"file\\\",\\n        \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n        \\\"mount_path\\\": \\\"workspace/input.txt\\\",\\n    }\\n).encode()\\nreq = urllib.request.Request(\\n    \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/resources\\\",\\n    data=payload,\\n    method=\\\"POST\\\",\\n    headers={\\n        \\\"Authorization\\\": f\\\"Bearer {os.environ['ARK_API_KEY']}\\\",\\n        \\\"Content-Type\\\": \\\"application/json\\\",\\n    },\\n)\\n\\nwith urllib.request.urlopen(req) as resp:\\n    print(resp.read().decode())\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"/mnt/session/uploads/workspace/input.txt\\\",\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"7uJuXHfI\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import okhttp3.MediaType;\\nimport okhttp3.OkHttpClient;\\nimport okhttp3.Request;\\nimport okhttp3.RequestBody;\\nimport okhttp3.Response;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        String body = \\\"{\\\\\\\"type\\\\\\\":\\\\\\\"file\\\\\\\",\\\"\\n                + \\\"\\\\\\\"file_id\\\\\\\":\\\\\\\"<FILE_ID>\\\\\\\",\\\"\\n                + \\\"\\\\\\\"mount_path\\\\\\\":\\\\\\\"workspace/input.txt\\\\\\\"}\\\";\\n        Request req = new Request.Builder()\\n                .url(\\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/resources\\\")\\n                .addHeader(\\\"Authorization\\\", \\\"Bearer \\\" + System.getenv(\\\"ARK_API_KEY\\\"))\\n                .post(RequestBody.create(\\n                        MediaType.parse(\\\"application/json\\\"), body))\\n                .build();\\n        try (Response resp = new OkHttpClient().newCall(req).execute()) {\\n            String responseBody = resp.body() == null ? \\\"\\\" : resp.body().string();\\n            if (!resp.isSuccessful()) {\\n                throw new RuntimeException(\\n                        \\\"HTTP \\\" + resp.code() + \\\": \\\" + responseBody);\\n            }\\n            System.out.println(responseBody);\\n        }\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"/mnt/session/uploads/workspace/input.txt\\\",\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"pduhrhjf\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"bytes\\\"\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"io\\\"\\n\\t\\\"net/http\\\"\\n\\t\\\"os\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n\\tbody := []byte(`{\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"workspace/input.txt\\\"\\n}`)\\n\\treq, err := http.NewRequestWithContext(\\n\\t\\tctx,\\n\\t\\thttp.MethodPost,\\n\\t\\t\\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/resources\\\",\\n\\t\\tbytes.NewReader(body),\\n\\t)\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\treq.Header.Set(\\\"Authorization\\\", \\\"Bearer \\\"+os.Getenv(\\\"ARK_API_KEY\\\"))\\n\\treq.Header.Set(\\\"Content-Type\\\", \\\"application/json\\\")\\n\\n\\tresp, err := http.DefaultClient.Do(req)\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tdefer resp.Body.Close()\\n\\tif resp.StatusCode/100 != 2 {\\n\\t\\terrorBody, _ := io.ReadAll(resp.Body)\\n\\t\\tpanic(fmt.Sprintf(\\\"HTTP %d: %s\\\", resp.StatusCode, errorBody))\\n\\t}\\n\\tif _, err := io.Copy(os.Stdout, resp.Body); err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println()\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n  \\\"type\\\": \\\"file\\\",\\n  \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n  \\\"mount_path\\\": \\\"/mnt/session/uploads/workspace/input.txt\\\",\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"5WJRV6Si\"}],\"key\":\"6H3zFs3U\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555950"></a>
@@ -28024,7 +33254,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `GET https://ark.cn-beijing.volces.com/api/v3/sessions/{session_id}/resources`
 
-分页查询指定会话已挂载的资源列表。首次请求省略 `after`；响应返回 `next_page` 时，将该值原样传入下一次请求的 `after`。`has_more` 为 `false` 时表示已到最后一页。
+分页查询指定会话已挂载的资源列表，结果按创建时间正序排列。首次请求省略 `after`；响应返回 `next_page` 时，将该值原样传入下一次请求的 `after`。`has_more` 为 `false` 时表示已到最后一页。
 
 ## 鉴权
 
@@ -28190,7 +33420,13 @@ TOS 资源 `object`
 
 `data.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -28223,10 +33459,6 @@ TOS 挂载源所在地域的 Region ID。
 **next_page** `string`  |  下一页标识
 
 服务端返回的下一页标识。仅 `has_more` 为 `true` 时返回；客户端将该值原样传入下一次请求的 `after`。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询会话资源列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/resources\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"memory_store_id\\\": \\\"<MEMORY_STORE_ID>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x21\\\",\\n      \\\"type\\\": \\\"file\\\",\\n      \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n      \\\"mount_path\\\": \\\"/mnt/session/uploads/<FILE_NAME>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:22.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:22.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"fpaGtBOA\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\npage = client.sessions.resources.list(\\\"<SESSION_ID>\\\")\\nprint(page)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"memory_store_id\\\": \\\"<MEMORY_STORE_ID>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x21\\\",\\n      \\\"type\\\": \\\"file\\\",\\n      \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n      \\\"mount_path\\\": \\\"/mnt/session/uploads/<FILE_NAME>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:22.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:22.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"lFEriTmR\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.session.ListSessionResourcesResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ListSessionResourcesResponse page = service.listSessionResources(\\\"<SESSION_ID>\\\");\\n        System.out.println(page);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"memory_store_id\\\": \\\"<MEMORY_STORE_ID>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x21\\\",\\n      \\\"type\\\": \\\"file\\\",\\n      \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n      \\\"mount_path\\\": \\\"/mnt/session/uploads/<FILE_NAME>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:22.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:22.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"LvvxMQje\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresp, err := client.ListSessionResources(ctx, \\\"<SESSION_ID>\\\")\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x20\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"memory_store_id\\\": \\\"<MEMORY_STORE_ID>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:20.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:20.000Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sesrsc-01hx3z9r0w8n3p5q6s7t8v9x21\\\",\\n      \\\"type\\\": \\\"file\\\",\\n      \\\"file_id\\\": \\\"<FILE_ID>\\\",\\n      \\\"mount_path\\\": \\\"/mnt/session/uploads/<FILE_NAME>\\\",\\n      \\\"access\\\": \\\"read_only\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:22.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:22.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"H94m29MB\"}],\"key\":\"IuY1uUTf\"}]}"} />);
-```
 
 ---
 
@@ -28272,7 +33504,15 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **type** `string`  |  资源类型
 
-资源类型，用于确定返回哪些类型专属字段。可选值：`file`、`memory_store`、`tos`。
+资源类型，用于确定返回哪些类型专属字段。
+
+取值说明：
+
+* `file`：通过 Files API 上传并挂载到 Session 的文件。
+
+* `memory_store`：挂载到 Session 的记忆库。
+
+* `tos`：挂载到 Session 的 TOS 对象目录。
 
 **updated_at** `string`  |  更新时间
 
@@ -28280,7 +33520,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **access** `string`  |  访问权限
 
-资源访问权限。`file` 固定为 `read_only`；其他资源返回对应的挂载配置。取值：`read_only` / `read_write`。
+资源访问权限。`file` 固定为 `read_only`；其他资源返回对应的挂载配置。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **file_id** `string`  |  文件 ID
 
@@ -28414,6 +33660,10 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * `idle`：当前工作已暂停或结束，可以继续向该线程派发任务
 
+等待审批：
+
+* `pending_approval`：线程正在等待工具审批；审批通过或拒绝后继续运行
+
 重试或终态：
 
 * `rescheduling`：正在从临时错误中自动恢复
@@ -28424,7 +33674,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * `unknown`：当前事件不足以确定线程状态，需要结合线程事件继续排查
 
-不提供单独归档或删除线程的公开 API；`archived`、`terminated` 或 `unknown` 线程仍可能出现在列表中。
+线程不支持归档和删除；`archived`、`terminated` 或 `unknown` 线程仍可能出现在列表中。
 
 **type** `string`  |  对象类型
 
@@ -28526,10 +33776,6 @@ Thread 累计调用服务端工具的次数。
 
 下一页标识。若为空或字段不返回，表示已到最后一页
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询线程列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/threads?limit=100\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"idle\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"parent_thread_id\\\": null,\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x22\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"running\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>-sub\\\",\\n      \\\"parent_thread_id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:31:04.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:31:04.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"5uAG2jba\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\npage = client.sessions.threads.list(\\\"<SESSION_ID>\\\", limit=100)\\nprint(page)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"idle\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"parent_thread_id\\\": null,\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x22\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"running\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>-sub\\\",\\n      \\\"parent_thread_id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:31:04.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:31:04.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"R3hL3xYZ\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.session.ListSessionThreadsResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ListSessionThreadsResponse page = service.listSessionThreads(\\\"<SESSION_ID>\\\", 100, null);\\n        System.out.println(page);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"idle\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"parent_thread_id\\\": null,\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x22\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"running\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>-sub\\\",\\n      \\\"parent_thread_id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:31:04.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:31:04.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"BaaEUBow\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tsessionmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/session\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresp, err := client.ListSessionThreads(ctx, \\\"<SESSION_ID>\\\", &sessionmodel.SessionThreadsListParams{\\n\\t\\tLimit: sessionmodel.NewOptInt32(100),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"idle\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n      \\\"parent_thread_id\\\": null,\\n      \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x22\\\",\\n      \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n      \\\"type\\\": \\\"session_thread\\\",\\n      \\\"status\\\": \\\"running\\\",\\n      \\\"agent_name\\\": \\\"<AGENT_NAME>-sub\\\",\\n      \\\"parent_thread_id\\\": \\\"sthr-01hx3z9r0w8n3p5q6s7t8v9x0z\\\",\\n      \\\"created_at\\\": \\\"2026-07-15T08:31:04.000Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T08:31:04.000Z\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"bFUsL6ns\"}],\"key\":\"ygQa8lqh\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555954"></a>
@@ -28599,6 +33845,10 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 * `running`：智能体正在处理当前工作
 
 * `idle`：当前工作已暂停或结束，可以继续向该线程派发任务
+
+等待审批：
+
+* `pending_approval`：线程正在等待工具审批；审批通过或拒绝后继续运行
 
 重试或终态：
 
@@ -28697,10 +33947,6 @@ Thread 累计调用服务端工具的次数。
 `usage.server_tool_use.web_search_requests`
 
 `web_search` 工具调用次数。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询会话线程详情\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/threads/<THREAD_ID>\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<THREAD_ID>\\\",\\n  \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"status\\\": \\\"idle\\\",\\n  \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"parent_thread_id\\\": null,\\n  \\\"stats\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"duration_seconds\\\": 125.431,\\n    \\\"startup_seconds\\\": 2.75\\n  },\\n  \\\"usage\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"cache_read_input_tokens\\\": 126210,\\n    \\\"input_tokens\\\": 126232,\\n    \\\"output_tokens\\\": 2373,\\n    \\\"server_tool_use\\\": {\\n      \\\"web_fetch_requests\\\": 0,\\n      \\\"web_search_requests\\\": 2,\\n      \\\"general_search_requests\\\": 1,\\n      \\\"visual_search_requests\\\": 0\\n    }\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\",\\n  \\\"type\\\": \\\"session_thread\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"Qhca0lTx\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nthread = client.sessions.threads.retrieve(\\\"<SESSION_ID>\\\", \\\"<THREAD_ID>\\\")\\nprint(thread)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<THREAD_ID>\\\",\\n  \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"status\\\": \\\"idle\\\",\\n  \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"parent_thread_id\\\": null,\\n  \\\"stats\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"duration_seconds\\\": 125.431,\\n    \\\"startup_seconds\\\": 2.75\\n  },\\n  \\\"usage\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"cache_read_input_tokens\\\": 126210,\\n    \\\"input_tokens\\\": 126232,\\n    \\\"output_tokens\\\": 2373,\\n    \\\"server_tool_use\\\": {\\n      \\\"web_fetch_requests\\\": 0,\\n      \\\"web_search_requests\\\": 2,\\n      \\\"general_search_requests\\\": 1,\\n      \\\"visual_search_requests\\\": 0\\n    }\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\",\\n  \\\"type\\\": \\\"session_thread\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"BJIcLbsA\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.session.SessionThread;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        SessionThread thread = service.getSessionThread(\\\"<SESSION_ID>\\\", \\\"<THREAD_ID>\\\");\\n        System.out.println(thread);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<THREAD_ID>\\\",\\n  \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"status\\\": \\\"idle\\\",\\n  \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"parent_thread_id\\\": null,\\n  \\\"stats\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"duration_seconds\\\": 125.431,\\n    \\\"startup_seconds\\\": 2.75\\n  },\\n  \\\"usage\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"cache_read_input_tokens\\\": 126210,\\n    \\\"input_tokens\\\": 126232,\\n    \\\"output_tokens\\\": 2373,\\n    \\\"server_tool_use\\\": {\\n      \\\"web_fetch_requests\\\": 0,\\n      \\\"web_search_requests\\\": 2,\\n      \\\"general_search_requests\\\": 1,\\n      \\\"visual_search_requests\\\": 0\\n    }\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\",\\n  \\\"type\\\": \\\"session_thread\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"gxiysS0I\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tt, err := client.GetSessionThread(ctx, \\\"<SESSION_ID>\\\", \\\"<THREAD_ID>\\\")\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(t)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"<THREAD_ID>\\\",\\n  \\\"session_id\\\": \\\"<SESSION_ID>\\\",\\n  \\\"status\\\": \\\"idle\\\",\\n  \\\"agent_name\\\": \\\"<AGENT_NAME>\\\",\\n  \\\"parent_thread_id\\\": null,\\n  \\\"stats\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"duration_seconds\\\": 125.431,\\n    \\\"startup_seconds\\\": 2.75\\n  },\\n  \\\"usage\\\": {\\n    \\\"active_seconds\\\": 68.206,\\n    \\\"cache_read_input_tokens\\\": 126210,\\n    \\\"input_tokens\\\": 126232,\\n    \\\"output_tokens\\\": 2373,\\n    \\\"server_tool_use\\\": {\\n      \\\"web_fetch_requests\\\": 0,\\n      \\\"web_search_requests\\\": 2,\\n      \\\"general_search_requests\\\": 1,\\n      \\\"visual_search_requests\\\": 0\\n    }\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:30:14.900Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:30:19.220Z\\\",\\n  \\\"type\\\": \\\"session_thread\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"1hfdDrRg\"}],\"key\":\"uuDqPuny\"}]}"} />);
-```
 
 ---
 
@@ -28828,7 +34074,7 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 > **说明**
 
-* > 本接口不支持断线续传。连接中断后，可通过 [获取线程事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-thread-events-api) 查询中断期间产生的事件，再重新建立流式连接。
+* > 本接口不支持断线续传。连接中断后，应先重新建立流式连接并等待 `: ready`，再通过 [获取线程事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-thread-events-api) 查询中断期间产生的事件，并按事件 ID 去重合并。
 
 * > 连接建立后先收到 `: ready`，随后约每 15 秒收到 `: heartbeat`。服务实例退出前可能发送 `: server draining, reconnect`，收到后应重新连接。客户端应忽略这些 SSE 注释行，并将读取超时设置为至少两个心跳周期。
 
@@ -28860,7 +34106,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **event_deltas** `array`  |  流式预览事件类型
 
-指定希望以 `event_start` 和 `event_delta` 预览的事件类型。当前支持 `agent.message` 和 `agent.thinking`；未提供时不返回预览帧
+指定希望以 `event_start` 和 `event_delta` 预览的事件类型。未提供时不返回预览帧。
+
+取值说明：
+
+* `agent.message`：Agent 回复消息的增量预览。
+
+* `agent.thinking`：Agent 思考过程的增量预览。
 
 > **说明**
 
@@ -28892,7 +34144,7 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 `POST https://ark.cn-beijing.volces.com/api/v3/sessions/{session_id}/fork`
 
-从已有会话的已完成主线程轮次创建新的 Session，源会话保持不变。可指定继承历史到哪个轮次，并在新 Session 中使用不同的标题、标签、环境或独立沙箱实例。
+从已有会话的已完成主线程轮次创建新的 Session，源会话保持不变。可指定继承历史到哪个轮次，并在新 Session 中使用不同的标题、标签或环境。
 
 根据目标选择接口：
 
@@ -28904,9 +34156,9 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 > **说明**
 
-* > 跨实例分叉仅支持普通 Loop 模式。目标沙箱实例须与源会话同账号、同项目且可用。
+* > 绑定独立沙箱的会话只能在源沙箱实例上分叉：`sandbox.sandbox_id` 必须等于源会话绑定的实例 ID，指定其他实例返回 400 `InvalidParameter`。
 
-* > 分叉只继承消息历史，使用目标自身的冻结配置和磁盘，不复制源磁盘或进程。
+* > 分叉只继承消息历史；独立沙箱会话复用源实例当前的磁盘、环境与挂载，不复制实例、文件或进程。
 
 * > 独立实例会话不可指定 `environment` 或 `environment_id`；普通会话不可指定 `sandbox`。
 
@@ -28928,9 +34180,13 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 ### Body 参数
 
-**after_turn_id** `string`  |  起始轮次（不含）
+**after_turn_id** `string`  |  分叉位置轮次（含）
 
-包含此轮次之后的所有历史。与 `before_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
+分叉位置，子会话继承到该轮次结束为止（含该轮次）。
+
+> **说明**
+
+> 与 `before_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
 
 **agent** `object`  |  智能体配置覆写
 
@@ -28974,7 +34230,13 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 推理投入档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`none` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max`。
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
@@ -28982,7 +34244,15 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 推理服务档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`auto` / `default` / `fast`。
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -28990,15 +34260,29 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 模型推理速度档位。省略时沿用源会话的配置；传空字符串时使用模型服务的默认配置。
 
-并非所有模型都支持 `fast`，传入不支持的取值时返回 400 `InvalidParameter`。取值：`standard` / `fast`。
+并非所有模型都支持 `fast`，传入不支持的取值时返回 400 `InvalidParameter`。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
 
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-思考模式。`auto` 表示由模型判断是否启用思考；省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
+思考模式。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
 
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。取值：`enabled` / `disabled` / `auto`。
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **version** `integer`  |  版本号
 
@@ -29008,7 +34292,11 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 **before_turn_id** `string`  |  结束轮次（不含）
 
-包含此轮次之前的所有历史。与 `after_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
+分叉位置，子会话继承到该轮次开始之前（不含该轮次）。
+
+> **说明**
+
+> 与 `after_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
 
 **environment** `object`  |  环境覆写
 
@@ -29114,27 +34402,15 @@ pip 依赖。
 
 固定为 `packages`。
 
-**setup_script** `string`  |  初始化脚本
-
-`environment.config.setup_script`
-
-本次 Session 启动时执行的初始化脚本。
-
-> **说明**
-
-> 省略 *setup_script* 时沿用基础 Environment 的初始化脚本；传入非空字符串时替换原值；传入空字符串 `""` 时清空。
-
-> **注意**
-
-* > 脚本以 Bash 在 `/workspace` 目录中执行，内容不能超过 256 KiB（262144 字节）。超过限制时，脚本不会执行，但 Session 仍可能继续运行。
-
-* > 脚本以非零状态码退出时，退出前已完成的文件写入等操作不会自动回滚，Session 仍可能继续运行。创建后应检查脚本准备的依赖、目录或标记文件，不要只根据 Session 状态判断初始化是否成功。
-
 **spec** `string`  |  运行规格
 
 `environment.config.spec`
 
-本次会话使用的运行规格；省略时沿用基础 Environment 的规格。可选值：`1x`、`2x`、`4x`、`8x`。
+本次会话使用的运行规格；省略时沿用基础 Environment 的规格。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -29166,52 +34442,6 @@ pip 依赖。
 
 智能体产物在用户 Bucket 中的存储目录前缀。
 
-内联创建 Environment `object`
-
-创建会话时同时创建新的云托管 Environment。
-
-**config** `object` `必选`  |  Environment 配置
-
-`environment.config`
-
-新 Environment 的云端运行配置。
-
-**networking** `object` `必选`  |  出网策略
-
-`environment.config.networking`
-
-新 Environment 的出网策略。
-
-**type** `string` `必选`  |  出网策略类型
-
-`environment.config.networking.type`
-
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`environment.config.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源。
-
-**allowed_hosts** `string[]`  |  允许的主机
-
-`environment.config.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表。最多 64 个域名。
-
-**type** `string` `必选`  |  环境类型
-
-`environment.config.type`
-
-新建 Environment 的运行形态，固定为 `cloud`，表示由火山方舟托管的云环境。
-
-**name** `string` `必选`  |  Environment 名称
-
-`environment.name`
-
-新 Environment 的名称，用于在当前项目中识别和管理该资源。
-
 **environment_id** `string`  |  环境 ID
 
 新会话直接使用的 Environment ID。独立实例会话不可使用此字段。
@@ -29234,9 +34464,11 @@ pip 依赖。
 
 **sandbox** `object`  |  独立沙箱绑定
 
-新会话绑定的目标独立沙箱实例。省略时复用源会话的沙箱实例。指定 `sandbox` 时不能再同时传入 `environment` 或 `environment_id`；同时传入时服务端返回 400 `InvalidParameter`。
+新会话绑定的独立沙箱实例。
 
-跨实例分叉只继承消息历史，使用目标实例自身的冻结配置和磁盘，不复制源磁盘或进程。目标实例须与源会话同账号、同项目且可用。
+> **说明**
+
+> 省略时复用源会话的沙箱实例；显式传入时只能使用源会话绑定的同一实例，传入其他实例返回 400 `InvalidParameter`。指定 `sandbox` 时不能再同时传入 `environment` 或 `environment_id`。
 
 **sandbox_id** `string` `必选`  |  沙箱实例 ID
 
@@ -29400,13 +34632,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.model.reasoning_effort`
 
-会话当前使用的推理投入档位。
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.model.service_tier`
 
-会话当前使用的推理服务档位。
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -29414,11 +34660,25 @@ MCP 服务接入方式，固定为 `url`。
 
 模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.model.thinking`
 
-会话当前使用的思考模式。
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **multiagent** `object`  |  多智能体配置
 
@@ -29432,7 +34692,7 @@ MCP 服务接入方式，固定为 `url`。
 
 多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
 
-**agents** `object[]`  |  成员智能体
+**agents** `object[]`  |  子智能体列表
 
 `agent.multiagent.agents`
 
@@ -29442,11 +34702,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.type`
 
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
+子智能体的来源。`agent` 表示引用已存在的 Agent。
 
 **context_management** `object[]`  |  上下文管理
 
@@ -29490,7 +34746,7 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.id`
 
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+成员智能体的 ID。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -29532,13 +34788,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -29546,11 +34816,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -29618,6 +34902,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -29625,8 +34911,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -29760,7 +35044,7 @@ Skill 来源类型：
 
 会话创建时冻结的成员智能体版本号。
 
-**subagents** `object`  |  Subagent 配置
+**subagents** `object`  |  子智能体配置
 
 `agent.multiagent.subagents`
 
@@ -29770,7 +35054,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.type`
 
-是否允许当前 Agent 创建 Subagent。可选值：`enabled`、`disabled`。
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **inline_agents** `object`  |  Inline Agent 配置
 
@@ -29782,7 +35072,13 @@ Skill 来源类型：
 
 `agent.multiagent.subagents.inline_agents.type`
 
-是否允许在运行时按名称和系统指令创建 Inline Agent。可选值：`enabled`、`disabled`。
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
 
 **predefined_agents** `object[]`  |  预定义成员
 
@@ -29888,13 +35184,27 @@ MCP 服务接入方式，固定为 `url`。
 
 `agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
 
-成员智能体当前使用的推理投入档位。
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
 
 **service_tier** `string`  |  推理服务档位
 
 `agent.multiagent.subagents.predefined_agents.model.service_tier`
 
-成员智能体当前使用的推理服务档位。
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
 
 **speed** `string`  |  推理速度
 
@@ -29902,11 +35212,25 @@ MCP 服务接入方式，固定为 `url`。
 
 成员智能体使用的模型推理速度档位。
 
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
 **thinking** `string`  |  思考模式
 
 `agent.multiagent.subagents.predefined_agents.model.thinking`
 
-成员智能体当前使用的思考模式。
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
 
 **name** `string`  |  智能体名称
 
@@ -29974,6 +35298,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -29981,8 +35307,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -30186,6 +35510,8 @@ Skill 来源类型：
 
 工具类型：
 
+取值说明：
+
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
@@ -30193,8 +35519,6 @@ Skill 来源类型：
 * `mcp_toolset`：指定 MCP 服务提供的工具集。
 
 * `custom`：由客户端执行的自定义工具。
-
-   可选值：`agent_toolset_20260916`、`agent_toolset_20260701`、`agent_toolset_multimodal_20260825`、`mcp_toolset`、`custom`。
 
 **configs** `object[]`  |  工具配置
 
@@ -30466,7 +35790,13 @@ Skill 来源类型：
 
 `environment.config.networking.type`
 
-会话当前使用的出网策略。可选值：`unrestricted`、`limited`。
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
 
 **allow_package_managers** `boolean`  |  允许包管理器
 
@@ -30528,17 +35858,15 @@ Skill 来源类型：
 
 依赖包配置的类型标识，固定为 `packages`。
 
-**setup_script** `string`  |  启动脚本
-
-`environment.config.setup_script`
-
-会话运行环境启动时执行的初始化脚本；留空或未设置表示不执行脚本
-
 **spec** `string` `默认值 1x`  |  运行规格
 
 `environment.config.spec`
 
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。可选值：`1x`、`2x`、`4x`、`8x`。
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
 
 **template_id** `string`  |  模板 ID
 
@@ -30740,7 +36068,13 @@ TOS 资源 `object`
 
 `resources.access`
 
-会话对 TOS 目录的访问权限。可选值：`read_only`、`read_write`。
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
 
 **mount_path** `string`  |  挂载路径
 
@@ -30832,7 +36166,7 @@ TOS 挂载源所在地域的 Region ID。
 
 **events** `string[]` `必选`  |  订阅事件
 
-订阅的业务事件类型列表。至少填写一个事件，不支持通配符或资源 ID 过滤。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+订阅的业务事件类型列表。至少填写一个事件，不支持通配符或资源 ID 过滤。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **url** `string` `必选`  |  回调地址
 
@@ -30878,7 +36212,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 **events** `string[]`  |  订阅事件
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -30906,7 +36240,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_failure_at** `string / null`  |  最近失败时间
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -30916,7 +36250,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_success_at** `string / null`  |  最近成功时间
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **signing_secret** `string`  |  签名密钥
 
@@ -30933,10 +36267,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 **url** `string`  |  回调地址
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"创建 Webhook 接入点\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n    \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n    \\\"events\\\": [\\n      \\\"session.status_idled\\\",\\n      \\\"session.status_terminated\\\"\\n    ]\\n  }'\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n  \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n  \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n  \\\"events\\\": [\\n    \\\"session.status_idled\\\",\\n    \\\"session.status_terminated\\\"\\n  ],\\n  \\\"status\\\": \\\"ACTIVE\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"disabled_reason\\\": null,\\n  \\\"consecutive_failures\\\": 0,\\n  \\\"last_success_at\\\": null,\\n  \\\"last_failure_at\\\": null,\\n  \\\"last_error_code\\\": null,\\n  \\\"last_http_status\\\": null,\\n  \\\"signing_secret\\\": \\\"whsec_<BASE64_SECRET>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"SGyQikvZ\"}],\"key\":\"JNq6o1LH\"}]}"} />);
-```
 
 ---
 
@@ -30968,7 +36298,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **status** `string`  |  状态筛选
 
-按接入点状态筛选结果。仅支持 `ACTIVE` 和 `DISABLED`；省略时返回两种状态的全部接入点。
+按接入点状态筛选结果。省略时返回两种状态的全部接入点。
+
+取值说明：
+
+* `ACTIVE`：已启用。
+
+* `DISABLED`：已禁用。
 
 ## 响应参数
 
@@ -31020,7 +36356,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 `data.events`
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -31054,7 +36390,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 `data.last_failure_at`
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -31068,7 +36404,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 `data.last_success_at`
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **status** `string`  |  接入点状态
 
@@ -31087,10 +36423,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 `data.url`
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Webhook 接入点列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n      \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n      \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n      \\\"events\\\": [\\n        \\\"session.status_idled\\\",\\n        \\\"session.status_terminated\\\"\\n      ],\\n      \\\"status\\\": \\\"ACTIVE\\\",\\n      \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n      \\\"disabled_reason\\\": null,\\n      \\\"consecutive_failures\\\": 0,\\n      \\\"last_success_at\\\": null,\\n      \\\"last_failure_at\\\": null,\\n      \\\"last_error_code\\\": null,\\n      \\\"last_http_status\\\": null\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"7gdbgAnU\"}],\"key\":\"WFar44Jc\"}]}"} />);
-```
 
 ---
 
@@ -31156,7 +36488,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 **events** `string[]`  |  订阅事件
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -31184,7 +36516,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_failure_at** `string / null`  |  最近失败时间
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -31194,7 +36526,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_success_at** `string / null`  |  最近成功时间
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **status** `string`  |  接入点状态
 
@@ -31207,10 +36539,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 **url** `string`  |  回调地址
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Webhook 接入点详情\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n  \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n  \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n  \\\"events\\\": [\\n    \\\"session.status_idled\\\",\\n    \\\"session.status_terminated\\\"\\n  ],\\n  \\\"status\\\": \\\"ACTIVE\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"disabled_reason\\\": null,\\n  \\\"consecutive_failures\\\": 0,\\n  \\\"last_success_at\\\": null,\\n  \\\"last_failure_at\\\": null,\\n  \\\"last_error_code\\\": null,\\n  \\\"last_http_status\\\": null\\n}\",\"outputLanguage\":\"\",\"key\":\"UkJMfTWe\"}],\"key\":\"A8wh1jy7\"}]}"} />);
-```
 
 ---
 
@@ -31254,7 +36582,7 @@ Webhook 接入点的用途说明，最长 256 个字符。省略时保留原值�
 
 传 `null` 或空数组会返回 400。
 
-移除事件类型会取消尚未开始和等待重试的对应投递。新增事件类型不会补发历史事件。取值：`session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed`。
+移除事件类型会取消尚未开始和等待重试的对应投递。新增事件类型不会补发历史事件。取值：`session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed`。
 
 **url** `string`  |  回调地址
 
@@ -31298,7 +36626,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 **events** `string[]`  |  订阅事件
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -31326,7 +36654,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_failure_at** `string / null`  |  最近失败时间
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -31336,7 +36664,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_success_at** `string / null`  |  最近成功时间
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **status** `string`  |  接入点状态
 
@@ -31349,10 +36677,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 **url** `string`  |  回调地址
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"更新 Webhook 接入点\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X PUT \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"description\\\": \\\"接收 Session 状态变更通知\\\",\\n    \\\"events\\\": [\\n      \\\"session.status_idled\\\",\\n      \\\"session.status_terminated\\\"\\n    ]\\n  }'\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n  \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n  \\\"description\\\": \\\"接收 Session 状态变更通知\\\",\\n  \\\"events\\\": [\\n    \\\"session.status_idled\\\",\\n    \\\"session.status_terminated\\\"\\n  ],\\n  \\\"status\\\": \\\"ACTIVE\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-12T08:05:00Z\\\",\\n  \\\"disabled_reason\\\": null,\\n  \\\"consecutive_failures\\\": 0,\\n  \\\"last_success_at\\\": null,\\n  \\\"last_failure_at\\\": null,\\n  \\\"last_error_code\\\": null,\\n  \\\"last_http_status\\\": null\\n}\",\"outputLanguage\":\"\",\"key\":\"01Iizs1Q\"}],\"key\":\"PhACZnpi\"}]}"} />);
-```
 
 ---
 
@@ -31420,7 +36744,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 **events** `string[]`  |  订阅事件
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -31448,7 +36772,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_failure_at** `string / null`  |  最近失败时间
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -31458,7 +36782,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_success_at** `string / null`  |  最近成功时间
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **status** `string`  |  接入点状态
 
@@ -31471,10 +36795,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 **url** `string`  |  回调地址
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"启用 Webhook 接入点\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/enable\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n  \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n  \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n  \\\"events\\\": [\\n    \\\"session.status_idled\\\",\\n    \\\"session.status_terminated\\\"\\n  ],\\n  \\\"status\\\": \\\"ACTIVE\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-12T08:15:00Z\\\",\\n  \\\"disabled_reason\\\": null,\\n  \\\"consecutive_failures\\\": 0,\\n  \\\"last_success_at\\\": null,\\n  \\\"last_failure_at\\\": null,\\n  \\\"last_error_code\\\": null,\\n  \\\"last_http_status\\\": null\\n}\",\"outputLanguage\":\"\",\"key\":\"f2phVthk\"}],\"key\":\"jmHybHg6\"}]}"} />);
-```
 
 ---
 
@@ -31584,7 +36904,7 @@ Webhook 接入点当前的停用原因。接入点处于 `ACTIVE` 状态时返�
 
 **events** `string[]`  |  订阅事件
 
-该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
+该接入点订阅的业务事件类型列表。平台仅向该接入点投递列表中的事件。可选值：`session.status_run_started`、`session.status_idled`、`session.status_terminated`、`span.outcome_evaluation_end`、`session.error`、`session.thread_status_running`、`session.thread_status_idle`、`session.thread_status_terminated`、`session.updated`、`session.deleted`、`output_file.created`、`output_file.updated`、`output_file.deleted`、`agent.created`、`agent.updated`、`agent.deleted`、`environment.created`、`environment.updated`、`environment.deleted`、`memory_store.created`、`memory_store.deleted`、`vault.created`、`vault.deleted`、`vault_credential.created`、`vault_credential.deleted`、`vault_credential.refresh_failed`。
 
 **id** `string`  |  接入点 ID
 
@@ -31612,7 +36932,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_failure_at** `string / null`  |  最近失败时间
 
-最近一次业务事件最终投递失败的时间。尚无最终失败时返回 `null`；测试事件不更新该字段。
+最近一次业务事件最终投递失败的时间，采用 RFC 3339 UTC 格式。尚无最终失败时返回 `null`；测试事件不更新该字段。
 
 **last_http_status** `integer / null`  |  最近失败状态码
 
@@ -31622,7 +36942,7 @@ Webhook 接入点 ID，以 `wep-` 开头。后续管理操作通过该 ID 定位
 
 **last_success_at** `string / null`  |  最近成功时间
 
-最近一次业务事件成功投递的时间。尚无成功投递时返回 `null`；测试事件不更新该字段。
+最近一次业务事件成功投递的时间，采用 RFC 3339 UTC 格式。尚无成功投递时返回 `null`；测试事件不更新该字段。
 
 **status** `string`  |  接入点状态
 
@@ -31635,10 +36955,6 @@ Webhook 接入点配置、签名密钥或启停状态最后一次变化的时间
 **url** `string`  |  回调地址
 
 平台发送 Webhook 请求的公网 HTTP 或 HTTPS 地址。平台不跟随重定向。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"停用 Webhook 接入点\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/disable\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\",\\n  \\\"url\\\": \\\"https://example.com/webhooks/managed-agents\\\",\\n  \\\"description\\\": \\\"接收 Session 空闲和终止通知\\\",\\n  \\\"events\\\": [\\n    \\\"session.status_idled\\\",\\n    \\\"session.status_terminated\\\"\\n  ],\\n  \\\"status\\\": \\\"DISABLED\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-12T08:10:00Z\\\",\\n  \\\"disabled_reason\\\": \\\"manual\\\",\\n  \\\"consecutive_failures\\\": 0,\\n  \\\"last_success_at\\\": null,\\n  \\\"last_failure_at\\\": null,\\n  \\\"last_error_code\\\": null,\\n  \\\"last_http_status\\\": null\\n}\",\"outputLanguage\":\"\",\"key\":\"WuronrCH\"}],\"key\":\"6hTaOcFa\"}]}"} />);
-```
 
 ---
 
@@ -31752,10 +37068,6 @@ Webhook 测试事件 ID，以 `whe-` 开头。回调正文和 `webhook-id` 请�
 
 对象类型，固定为 `event`。
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"发送 Webhook 测试事件\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\\\\n  \\\"https://ark.cn-beijing.volces.com/api/v3/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"HTTP/1.1 200 OK\\n\\n{\\n  \\\"type\\\": \\\"event\\\",\\n  \\\"id\\\": \\\"whe-20261012080500-f6g7h\\\",\\n  \\\"created_at\\\": \\\"2026-10-12T08:05:00Z\\\",\\n  \\\"data\\\": {\\n    \\\"type\\\": \\\"webhook.test\\\",\\n    \\\"id\\\": \\\"wep-20261012080000-a1b2c\\\"\\n  }\\n}\",\"outputLanguage\":\"\",\"key\":\"GY4Bhk0t\"}],\"key\":\"YtsU6pCM\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2780815"></a>
@@ -31858,7 +37170,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与回调请求的 `webhook-id` �
 
 `delivery.status`
 
-投递状态。`RUNNING` 表示投递尚未完成；`SUCCEEDED` 表示已成功投递；`FAILED` 表示最终失败；`CANCELED` 表示接入点停用或订阅的事件类型被移除时，取消了尚未开始或等待重试的投递；`EXPIRED` 表示超过 24 小时投递窗口仍未完成。
+投递状态。`PENDING` 表示等待投递，包括等待首次投递或等待重试；`RUNNING` 表示投递进行中；`SUCCEEDED` 表示已成功投递；`FAILED` 表示最终失败；`CANCELED` 表示接入点停用或订阅的事件类型被移除时，取消了尚未开始或等待重试的投递；`EXPIRED` 表示超过 24 小时投递窗口仍未完成。
 
 **attempt_count** `integer`  |  已尝试次数
 
@@ -31876,13 +37188,39 @@ Webhook 事件 ID，以 `whe-` 开头。该值与回调请求的 `webhook-id` �
 
 `delivery.finished_at`
 
-投递完成时间（成功、最终失败、取消或过期），采用 RFC 3339 格式；投递尚未完成时省略该字段。
+投递完成时间（成功、最终失败、取消或过期），采用 RFC 3339 格式；投递尚未完成时返回 `null`。
 
 **last_error_code** `string`  |  最近失败错误码
 
 `delivery.last_error_code`
 
-最近一次投递失败的错误码。
+最近一次投递失败的错误码；投递成功或尚未失败时返回 `null`。
+
+取值说明：
+
+* `unsafe_url`：回调地址不安全，被服务端拒绝。
+
+* `invalid_url`：回调地址无效。
+
+* `redirect`：回调地址返回重定向。
+
+* `http_retryable`：可重试的 HTTP 错误。
+
+* `http_rejected`：回调地址拒绝接收。
+
+* `invalid_certificate`：TLS 证书校验失败。
+
+* `network_error`：网络错误。
+
+* `attempt_result_unknown`：多次重试后仍无法确认投递结果。
+
+* `endpoint_not_found`：接入点不存在。
+
+* `delivery_scope_mismatch`：事件与接入点范围不匹配。
+
+* `signing_unavailable`：签名密钥不可用。
+
+* `expired`：超过投递窗口。
 
 ---
 
@@ -31926,11 +37264,11 @@ Webhook 接入点 ID，以 `wep-` 开头。该 ID 可从创建或接入点列表
 
 **event_type** `string`  |  事件类型筛选
 
-按事件类型精确筛选。支持 Webhook 事件结构参考中列出的业务事件和 `webhook.test` 测试事件；省略时返回全部类型。取值：`session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `webhook.test`。
+按事件类型精确筛选。支持 Webhook 事件结构参考中列出的业务事件和 `webhook.test` 测试事件；省略时返回全部类型。取值：`session.status_run_started` / `session.status_idled` / `session.status_terminated` / `span.outcome_evaluation_end` / `session.error` / `session.thread_status_running` / `session.thread_status_idle` / `session.thread_status_terminated` / `session.updated` / `session.deleted` / `output_file.created` / `output_file.updated` / `output_file.deleted` / `agent.created` / `agent.updated` / `agent.deleted` / `environment.created` / `environment.updated` / `environment.deleted` / `memory_store.created` / `memory_store.deleted` / `vault.created` / `vault.deleted` / `vault_credential.created` / `vault_credential.deleted` / `vault_credential.refresh_failed` / `webhook.test`。
 
 **limit** `integer` `默认值 20`  |  每页事件数
 
-每页返回的 Webhook 事件数量。省略时默认返回 20 条。
+每页返回的 Webhook 事件数量。
 
 **取值范围**：`[1, 100]`
 
@@ -32020,7 +37358,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与回调请求的 `webhook-id` �
 
 `data.delivery.status`
 
-投递状态。`RUNNING` 表示投递尚未完成；`SUCCEEDED` 表示已成功投递；`FAILED` 表示最终失败；`CANCELED` 表示接入点停用或订阅的事件类型被移除时，取消了尚未开始或等待重试的投递；`EXPIRED` 表示超过 24 小时投递窗口仍未完成。
+投递状态。`PENDING` 表示等待投递，包括等待首次投递或等待重试；`RUNNING` 表示投递进行中；`SUCCEEDED` 表示已成功投递；`FAILED` 表示最终失败；`CANCELED` 表示接入点停用或订阅的事件类型被移除时，取消了尚未开始或等待重试的投递；`EXPIRED` 表示超过 24 小时投递窗口仍未完成。
 
 **attempt_count** `integer`  |  已尝试次数
 
@@ -32038,13 +37376,39 @@ Webhook 事件 ID，以 `whe-` 开头。该值与回调请求的 `webhook-id` �
 
 `data.delivery.finished_at`
 
-投递完成时间（成功、最终失败、取消或过期），采用 RFC 3339 格式；投递尚未完成时省略该字段。
+投递完成时间（成功、最终失败、取消或过期），采用 RFC 3339 格式；投递尚未完成时返回 `null`。
 
 **last_error_code** `string`  |  最近失败错误码
 
 `data.delivery.last_error_code`
 
-最近一次投递失败的错误码。
+最近一次投递失败的错误码；投递成功或尚未失败时返回 `null`。
+
+取值说明：
+
+* `unsafe_url`：回调地址不安全，被服务端拒绝。
+
+* `invalid_url`：回调地址无效。
+
+* `redirect`：回调地址返回重定向。
+
+* `http_retryable`：可重试的 HTTP 错误。
+
+* `http_rejected`：回调地址拒绝接收。
+
+* `invalid_certificate`：TLS 证书校验失败。
+
+* `network_error`：网络错误。
+
+* `attempt_result_unknown`：多次重试后仍无法确认投递结果。
+
+* `endpoint_not_found`：接入点不存在。
+
+* `delivery_scope_mismatch`：事件与接入点范围不匹配。
+
+* `signing_unavailable`：签名密钥不可用。
+
+* `expired`：超过投递窗口。
 
 **next_page** `string / null`  |  下一页标识
 
@@ -33444,9 +38808,9 @@ Webhook 事件 ID，以 `whe-` 开头。该值与 `webhook-id` 请求头一致�
 
 * 示例：`metadata={"env":"prod","team":"agent-infra"}`。
 
-* 值必须是字符串；传入非法 JSON 或非字符串值时返回 400。
+> **说明**
 
-* 省略或传空值时不过滤。
+> 值必须是字符串；传入非法 JSON、非字符串值或空字符串（如 `?metadata=`）会返回 400。省略时不过滤。
 
 **page** `string`  |  下一页标识
 
@@ -33527,10 +38891,6 @@ Webhook 事件 ID，以 `whe-` 开头。该值与 `webhook-id` 请求头一致�
 **next_page** `string`  |  下一页标识
 
 下一页标识。无更多数据时不返回；后续请求需将该值原样作为 `page` 传入。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询保管库列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/vaults?limit=20\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"vlt-01hx3z9r0w8n3p5q6s7t8v9x40\\\",\\n      \\\"type\\\": \\\"vault\\\",\\n      \\\"display_name\\\": \\\"Agent Infra · 生产凭证\\\",\\n      \\\"metadata\\\": {\\n        \\\"team\\\": \\\"agent-infra\\\",\\n        \\\"env\\\": \\\"prod\\\"\\n      },\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"page_xxxxxxxx\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"UIRYUnqe\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\npage = client.vaults.list(limit=20)\\nprint(page)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"vlt-01hx3z9r0w8n3p5q6s7t8v9x40\\\",\\n      \\\"type\\\": \\\"vault\\\",\\n      \\\"display_name\\\": \\\"Agent Infra · 生产凭证\\\",\\n      \\\"metadata\\\": {\\n        \\\"team\\\": \\\"agent-infra\\\",\\n        \\\"env\\\": \\\"prod\\\"\\n      },\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"page_xxxxxxxx\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"m77FrHXM\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.vault.ListVaultsResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ListVaultsResponse page = service.listVaults(20, null);\\n        System.out.println(page);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"vlt-01hx3z9r0w8n3p5q6s7t8v9x40\\\",\\n      \\\"type\\\": \\\"vault\\\",\\n      \\\"display_name\\\": \\\"Agent Infra · 生产凭证\\\",\\n      \\\"metadata\\\": {\\n        \\\"team\\\": \\\"agent-infra\\\",\\n        \\\"env\\\": \\\"prod\\\"\\n      },\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"page_xxxxxxxx\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"B5csH6ov\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tvaultmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/vault\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresp, err := client.ListVaults(ctx, &vaultmodel.VaultsListParams{\\n\\t\\tLimit: vaultmodel.NewOptInt32(20),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"vlt-01hx3z9r0w8n3p5q6s7t8v9x40\\\",\\n      \\\"type\\\": \\\"vault\\\",\\n      \\\"display_name\\\": \\\"Agent Infra · 生产凭证\\\",\\n      \\\"metadata\\\": {\\n        \\\"team\\\": \\\"agent-infra\\\",\\n        \\\"env\\\": \\\"prod\\\"\\n      },\\n      \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-07-15T09:00:00Z\\\"\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"page_xxxxxxxx\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"XnSODANM\"}],\"key\":\"HfuTUC89\"}]}"} />);
-```
 
 ---
 
@@ -33800,7 +39160,11 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * > 返回内容不符合 MCP 协议时，返回 HTTP 424 `MCPInvalidResponse`。
 
-* > MCP 服务返回 5xx 或连接异常时，返回 HTTP 424 `UpstreamUnavailable`。
+* > MCP 服务返回 5xx 时，返回 HTTP 424 `UpstreamUnavailable`。
+
+* > MCP 服务返回 400、401、403 或明确拒绝凭证时，返回 HTTP 401 `MCPInvalidCredential`。
+
+* > 无法建立连接（DNS 失败、连接超时、网络不可达等）时，返回 HTTP 400 `InvalidParameter`。
 
 * > 校验失败时，不创建凭证。
 
@@ -34505,10 +39869,6 @@ OAuth 令牌允许访问的权限范围。
 **metadata** `object`  |  自定义元数据
 
 为凭证设置的字符串键值对，可用于分类或关联业务信息。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"创建凭证\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/vaults/<VAULT_ID>/credentials\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\",\\n    \\\"token\\\": \\\"<STATIC_BEARER_TOKEN>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\"\\n  }\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"s6ppLdVU\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\ncredential = client.vaults.credentials.create(\\n    \\\"<VAULT_ID>\\\",\\n    display_name=\\\"GitHub 只读 MCP\\\",\\n    auth={\\n        \\\"type\\\": \\\"static_bearer\\\",\\n        \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\",\\n        \\\"token\\\": \\\"<STATIC_BEARER_TOKEN>\\\",\\n    },\\n    metadata={\\\"team\\\": \\\"agent-infra\\\"},\\n)\\nprint(credential)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"253hauRg\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.vault.CreateCredentialRequest;\\nimport com.volcengine.ark.runtime.models.vault.Credential;\\nimport com.volcengine.ark.runtime.models.vault.CredentialAuth;\\nimport com.volcengine.ark.runtime.models.vault.CredentialAuthType;\\nimport com.volcengine.ark.runtime.service.ArkService;\\nimport java.util.Collections;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        Credential credential = service.createCredential(\\n                \\\"<VAULT_ID>\\\",\\n                CreateCredentialRequest.builder()\\n                        .displayName(\\\"GitHub 只读 MCP\\\")\\n                        .metadata(Collections.singletonMap(\\\"team\\\", \\\"agent-infra\\\"))\\n                        .auth(CredentialAuth.builder()\\n                                .type(CredentialAuthType.STATIC_BEARER)\\n                                .mcpServerUrl(\\\"<MCP_SERVER_URL>\\\")\\n                                .token(\\\"<STATIC_BEARER_TOKEN>\\\")\\n                                .build())\\n                        .build());\\n        System.out.println(credential);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"T8vJfq56\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tvaultmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/vault\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tcred, err := client.CreateCredential(ctx, \\\"<VAULT_ID>\\\", &vaultmodel.CreateCredentialRequest{\\n\\t\\tDisplayName: vaultmodel.NewOptString(\\\"GitHub 只读 MCP\\\"),\\n\\t\\tMetadata: vaultmodel.NewOptCreateCredentialRequestMetadata(\\n\\t\\t\\tvaultmodel.CreateCredentialRequestMetadata{\\\"team\\\": \\\"agent-infra\\\"},\\n\\t\\t),\\n\\t\\tAuth: vaultmodel.CredentialAuth{\\n\\t\\t\\tType:         vaultmodel.CredentialAuthTypeStaticBearer,\\n\\t\\t\\tMcpServerURL: vaultmodel.NewOptString(\\\"<MCP_SERVER_URL>\\\"),\\n\\t\\t\\tToken:        vaultmodel.NewOptString(\\\"<STATIC_BEARER_TOKEN>\\\"),\\n\\t\\t},\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(cred)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T08:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"EPxy6bB1\"}],\"key\":\"cSAJXzCX\"}]}"} />);
-```
 
 ---
 
@@ -35296,7 +40656,11 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 * > 返回内容不符合 MCP 协议时，返回 HTTP 424 `MCPInvalidResponse`。
 
-* > MCP 服务返回 5xx 或连接异常时，返回 HTTP 424 `UpstreamUnavailable`。
+* > MCP 服务返回 5xx 时，返回 HTTP 424 `UpstreamUnavailable`。
+
+* > MCP 服务返回 400、401、403 或明确拒绝凭证时，返回 HTTP 401 `MCPInvalidCredential`。
+
+* > 无法建立连接（DNS 失败、连接超时、网络不可达等）时，返回 HTTP 400 `InvalidParameter`。
 
 * > 校验失败时，不更新凭证。
 
@@ -35440,7 +40804,15 @@ MCP 静态凭证 `object`
 
 `auth.injection_type`
 
-静态密钥的注入方式。更新时无需提供；如果提供，必须与当前值一致，否则返回 HTTP 409 `Conflict`。取值：`bearer` / `header` / `query`。
+静态密钥的注入方式。更新时无需提供；如果提供，必须与当前值一致，否则返回 HTTP 409 `Conflict`。
+
+取值说明：
+
+* `bearer`：以 `Authorization: Bearer <token>` 请求头注入。
+
+* `header`：以自定义请求头注入。
+
+* `query`：以 URL 查询参数注入。
 
 **mcp_server_url** `string`  |  MCP 服务器 URL
 
@@ -35646,7 +41018,7 @@ OAuth 客户端密钥。
 
 **metadata** `object`  |  自定义元数据
 
-用于分类或关联业务信息的字符串键值对。按键新增或覆盖，未出现的键保留，空字符串作为普通值保存；更新后最多 16 对，键长度为 1～64 个字符，值最长 512 个字符。
+用于分类或关联业务信息的字符串键值对。按键新增或覆盖，未出现的键保留，空字符串作为普通值保存，该接口不支持删除 metadata 键；更新后最多 16 对，键长度为 1～64 个字符，值最长 512 个字符。
 
 ## 响应参数
 
@@ -35954,10 +41326,6 @@ OAuth 令牌允许访问的权限范围。
 
 为凭证设置的字符串键值对，可用于分类或关联业务信息。
 
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"更新凭证\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/vaults/<VAULT_ID>/credentials/<CRED_ID>\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP (rotated)\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"token\\\": \\\"<NEW_STATIC_BEARER_TOKEN>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n  }\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP (rotated)\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\",\\n    \\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"tYTekLJy\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\ncredential = client.vaults.credentials.update(\\n    \\\"<VAULT_ID>\\\",\\n    \\\"<CRED_ID>\\\",\\n    display_name=\\\"GitHub 只读 MCP (rotated)\\\",\\n    auth={\\n        \\\"type\\\": \\\"static_bearer\\\",\\n        \\\"token\\\": \\\"<NEW_STATIC_BEARER_TOKEN>\\\",\\n    },\\n    metadata={\\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"},\\n)\\nprint(credential)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP (rotated)\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\",\\n    \\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"iXG8wzxv\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.vault.Credential;\\nimport com.volcengine.ark.runtime.models.vault.CredentialAuth;\\nimport com.volcengine.ark.runtime.models.vault.CredentialAuthType;\\nimport com.volcengine.ark.runtime.models.vault.UpdateCredentialRequest;\\nimport com.volcengine.ark.runtime.service.ArkService;\\nimport java.util.Collections;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        Credential credential = service.updateCredential(\\n                \\\"<VAULT_ID>\\\", \\\"<CRED_ID>\\\",\\n                UpdateCredentialRequest.builder()\\n                        .displayName(\\\"GitHub 只读 MCP (rotated)\\\")\\n                        .metadata(Collections.singletonMap(\\n                                \\\"rotated_at\\\", \\\"2026-07-15T10:00:00Z\\\"))\\n                        .auth(CredentialAuth.builder()\\n                                .type(CredentialAuthType.STATIC_BEARER)\\n                                .token(\\\"<NEW_STATIC_BEARER_TOKEN>\\\")\\n                                .build())\\n                        .build());\\n        System.out.println(credential);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP (rotated)\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\",\\n    \\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"UYMhXtGa\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tvaultmodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/vault\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tcred, err := client.UpdateCredential(ctx, \\\"<VAULT_ID>\\\", \\\"<CRED_ID>\\\", &vaultmodel.UpdateCredentialRequest{\\n\\t\\tDisplayName: vaultmodel.NewOptString(\\\"GitHub 只读 MCP (rotated)\\\"),\\n\\t\\tMetadata: vaultmodel.NewOptUpdateCredentialRequestMetadata(\\n\\t\\t\\tvaultmodel.UpdateCredentialRequestMetadata{\\n\\t\\t\\t\\t\\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\",\\n\\t\\t\\t},\\n\\t\\t),\\n\\t\\tAuth: vaultmodel.NewOptCredentialAuth(vaultmodel.CredentialAuth{\\n\\t\\t\\tType:  vaultmodel.CredentialAuthTypeStaticBearer,\\n\\t\\t\\tToken: vaultmodel.NewOptString(\\\"<NEW_STATIC_BEARER_TOKEN>\\\"),\\n\\t\\t}),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(cred)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"vcrd-example\\\",\\n  \\\"type\\\": \\\"vault_credential\\\",\\n  \\\"vault_id\\\": \\\"vlt-example\\\",\\n  \\\"display_name\\\": \\\"GitHub 只读 MCP (rotated)\\\",\\n  \\\"auth\\\": {\\n    \\\"type\\\": \\\"static_bearer\\\",\\n    \\\"mcp_server_url\\\": \\\"<MCP_SERVER_URL>\\\"\\n  },\\n  \\\"metadata\\\": {\\n    \\\"team\\\": \\\"agent-infra\\\",\\n    \\\"rotated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-07-15T08:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-07-15T10:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"TD59nSCb\"}],\"key\":\"Z6uyUbLs\"}]}"} />);
-```
-
 ---
 
 <a id="doc-2555966"></a>
@@ -36028,9 +41396,11 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 > **说明**
 
+* > 每个账号和项目下最多创建 2000 个记忆库。
+
 * > 新建记忆库的 `memory_count`、`storage_bytes` 和 `session_count` 均为 0。
 
-* > **常见失败原因**：名称为空或超过 64 个字符、描述采用 UTF\-8 编码后超过 2048 字节、元数据不符合限制，或当前账号和项目已达到 300 个记忆库。
+* > **常见失败原因**：名称为空或超过 64 个字符、描述采用 UTF\-8 编码后超过 2048 字节、元数据不符合限制，或当前账号和项目已达到 2000 个记忆库。
 
 ## 鉴权
 
@@ -36132,7 +41502,19 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **dream_status** `string`  |  Dream 任务状态
 
-仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。可选值：`pending`、`running`、`completed`、`failed`、`canceled`。
+仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。
+
+取值说明：
+
+* `pending`：等待执行。
+
+* `running`：执行中。
+
+* `completed`：已完成。
+
+* `failed`：失败。
+
+* `canceled`：已取消。
 
 **mountable** `boolean`  |  是否可挂载
 
@@ -36145,10 +41527,6 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 **usage_ready** `boolean`  |  用量是否就绪
 
 表示 `memory_count` 和 `storage_bytes` 是否已可作为准确统计值。普通 Memory Store 返回 `true`；Dream 输出记忆库在 `pending` 或 `running` 状态时返回 `false`，在 `completed`、`failed` 或 `canceled` 状态时返回 `true`。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"创建记忆库\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/memory_stores\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<'EOF'\\n{\\n  \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n  \\\"description\\\": \\\"用于存放团队常用规范和历史决策的长期记忆库\\\"\\n}\\nEOF\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n  \\\"type\\\": \\\"memory_store\\\",\\n  \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n  \\\"description\\\": \\\"用于存放团队常用规范和历史决策的长期记忆库\\\",\\n  \\\"memory_count\\\": 0,\\n  \\\"storage_bytes\\\": 0,\\n  \\\"session_count\\\": 0,\\n  \\\"created_by\\\": {\\n    \\\"type\\\": \\\"user_actor\\\",\\n    \\\"user_id\\\": \\\"<USER_ID>\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"updated_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"metadata\\\": {}\\n}\",\"outputLanguage\":\"\",\"key\":\"6ihgEun0\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\nmemory_store = client.memory_stores.create(\\n    name=\\\"<MEMORY_STORE_NAME>\\\",\\n    description=\\\"用于存放团队常用规范和历史决策的长期记忆库\\\",\\n)\\nprint(memory_store)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n  \\\"type\\\": \\\"memory_store\\\",\\n  \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n  \\\"description\\\": \\\"用于存放团队常用规范和历史决策的长期记忆库\\\",\\n  \\\"memory_count\\\": 0,\\n  \\\"storage_bytes\\\": 0,\\n  \\\"session_count\\\": 0,\\n  \\\"created_by\\\": {\\\"type\\\": \\\"user_actor\\\", \\\"user_id\\\": \\\"<USER_ID>\\\"},\\n  \\\"created_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"updated_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"metadata\\\": {}\\n}\",\"outputLanguage\":\"\",\"key\":\"GsMQChF7\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.memory.CreateMemoryStoreRequest;\\nimport com.volcengine.ark.runtime.models.memory.MemoryStore;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        MemoryStore store = service.createMemoryStore(\\n                CreateMemoryStoreRequest.builder()\\n                        .name(\\\"<MEMORY_STORE_NAME>\\\")\\n                        .description(\\\"用于存放团队常用规范和历史决策的长期记忆库\\\")\\n                        .build());\\n        System.out.println(store);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n  \\\"type\\\": \\\"memory_store\\\",\\n  \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n  \\\"description\\\": \\\"用于存放团队常用规范和历史决策的长期记忆库\\\",\\n  \\\"memory_count\\\": 0,\\n  \\\"storage_bytes\\\": 0,\\n  \\\"session_count\\\": 0,\\n  \\\"created_by\\\": {\\n    \\\"type\\\": \\\"user_actor\\\",\\n    \\\"user_id\\\": \\\"<USER_ID>\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"updated_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"metadata\\\": {}\\n}\",\"outputLanguage\":\"\",\"key\":\"AKWkxm4o\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tmemorymodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/memory\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tstore, err := client.CreateMemoryStore(ctx, &memorymodel.CreateMemoryStoreRequest{\\n\\t\\tName:        \\\"<MEMORY_STORE_NAME>\\\",\\n\\t\\tDescription: memorymodel.NewOptString(\\\"用于存放团队常用规范和历史决策的长期记忆库\\\"),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(store)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n  \\\"type\\\": \\\"memory_store\\\",\\n  \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n  \\\"description\\\": \\\"用于存放团队常用规范和历史决策的长期记忆库\\\",\\n  \\\"memory_count\\\": 0,\\n  \\\"storage_bytes\\\": 0,\\n  \\\"session_count\\\": 0,\\n  \\\"created_by\\\": {\\n    \\\"type\\\": \\\"user_actor\\\",\\n    \\\"user_id\\\": \\\"<USER_ID>\\\"\\n  },\\n  \\\"created_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"updated_at\\\": \\\"2026-09-17T16:02:42Z\\\",\\n  \\\"metadata\\\": {}\\n}\",\"outputLanguage\":\"\",\"key\":\"vZl5hjqR\"}],\"key\":\"hHtN0rdy\"}]}"} />);
-```
 
 ---
 
@@ -36298,7 +41676,19 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 `data.dream_status`
 
-仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。可选值：`pending`、`running`、`completed`、`failed`、`canceled`。
+仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。
+
+取值说明：
+
+* `pending`：等待执行。
+
+* `running`：执行中。
+
+* `completed`：已完成。
+
+* `failed`：失败。
+
+* `canceled`：已取消。
 
 **mountable** `boolean`  |  是否可挂载
 
@@ -36321,10 +41711,6 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 **next_page** `string`  |  下一页标识
 
 下一页标识。返回非空值时，将其原样传入下一次请求的 `page` 参数；无更多数据时不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询记忆库列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":true,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/memory_stores?limit=20\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"Bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n      \\\"memory_count\\\": 12,\\n      \\\"storage_bytes\\\": 34567,\\n      \\\"session_count\\\": 2,\\n      \\\"created_by\\\": {\\\"type\\\": \\\"user_actor\\\", \\\"user_id\\\": \\\"<USER_ID>\\\"},\\n      \\\"created_at\\\": \\\"2026-09-17T06:36:52Z\\\",\\n      \\\"updated_at\\\": \\\"2026-09-17T06:37:03Z\\\",\\n      \\\"metadata\\\": {}\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"<NEXT_PAGE>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"3QoDlTGB\"},{\"title\":\"Python\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"import os\\n\\nfrom arkruntime import Ark\\n\\nclient = Ark(\\n    api_key=os.environ[\\\"ARK_API_KEY\\\"],\\n    base_url=\\\"https://ark.cn-beijing.volces.com/api/v3\\\",\\n)\\n\\npage = client.memory_stores.list(limit=20)\\nprint(page)\",\"inputLanguage\":\"python\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n      \\\"memory_count\\\": 12,\\n      \\\"storage_bytes\\\": 34567,\\n      \\\"session_count\\\": 2,\\n      \\\"created_by\\\": {\\\"type\\\": \\\"user_actor\\\", \\\"user_id\\\": \\\"<USER_ID>\\\"},\\n      \\\"created_at\\\": \\\"2026-09-17T06:36:52Z\\\",\\n      \\\"updated_at\\\": \\\"2026-09-17T06:37:03Z\\\",\\n      \\\"metadata\\\": {}\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"<NEXT_PAGE>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"5qOJF7vP\"},{\"title\":\"Java\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"// pom.xml 依赖：\\n//   <dependency>\\n//     <groupId>com.volcengine</groupId>\\n//     <artifactId>ark-runtime</artifactId>\\n//     <version>0.9.0</version>\\n//   </dependency>\\nimport com.volcengine.ark.runtime.models.memory.ListMemoryStoresResponse;\\nimport com.volcengine.ark.runtime.service.ArkService;\\n\\npublic class Main {\\n    public static void main(String[] args) throws Exception {\\n        ArkService service = ArkService.builder()\\n                .apiKey(System.getenv(\\\"ARK_API_KEY\\\"))\\n                .baseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\")\\n                .build();\\n\\n        ListMemoryStoresResponse page = service.listMemoryStores(20, null, null, null);\\n        System.out.println(page);\\n\\n        service.shutdownExecutor();\\n    }\\n}\",\"inputLanguage\":\"java\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n      \\\"memory_count\\\": 12,\\n      \\\"storage_bytes\\\": 34567,\\n      \\\"session_count\\\": 2,\\n      \\\"created_by\\\": {\\\"type\\\": \\\"user_actor\\\", \\\"user_id\\\": \\\"<USER_ID>\\\"},\\n      \\\"created_at\\\": \\\"2026-09-17T06:36:52Z\\\",\\n      \\\"updated_at\\\": \\\"2026-09-17T06:37:03Z\\\",\\n      \\\"metadata\\\": {}\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"<NEXT_PAGE>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"suKZl5RN\"},{\"title\":\"Go\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"package main\\n\\nimport (\\n\\t\\\"context\\\"\\n\\t\\\"fmt\\\"\\n\\t\\\"os\\\"\\n\\n\\t\\\"github.com/volcengine/ark-runtime-go/arkruntime\\\"\\n\\tmemorymodel \\\"github.com/volcengine/ark-runtime-go/arkruntime/model/memory\\\"\\n)\\n\\nfunc main() {\\n\\tctx := context.Background()\\n    client := arkruntime.NewClientWithApiKey(\\n\\t\\tos.Getenv(\\\"ARK_API_KEY\\\"),\\n        arkruntime.WithBaseUrl(\\\"https://ark.cn-beijing.volces.com/api/v3\\\"),\\n\\t)\\n\\n\\tresp, err := client.ListMemoryStores(ctx, &memorymodel.MemoryStoresListParams{\\n\\t\\tLimit: memorymodel.NewOptInt32(20),\\n\\t})\\n\\tif err != nil {\\n\\t\\tpanic(err)\\n\\t}\\n\\tfmt.Println(resp)\\n}\",\"inputLanguage\":\"go\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"id\\\": \\\"memstore-<VALUE>\\\",\\n      \\\"type\\\": \\\"memory_store\\\",\\n      \\\"name\\\": \\\"<MEMORY_STORE_NAME>\\\",\\n      \\\"memory_count\\\": 12,\\n      \\\"storage_bytes\\\": 34567,\\n      \\\"session_count\\\": 2,\\n      \\\"created_by\\\": {\\\"type\\\": \\\"user_actor\\\", \\\"user_id\\\": \\\"<USER_ID>\\\"},\\n      \\\"created_at\\\": \\\"2026-09-17T06:36:52Z\\\",\\n      \\\"updated_at\\\": \\\"2026-09-17T06:37:03Z\\\",\\n      \\\"metadata\\\": {}\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"<NEXT_PAGE>\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"qksu7dvK\"}],\"key\":\"RPzMmEHz\"}]}"} />);
-```
 
 ---
 
@@ -36418,7 +41804,19 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **dream_status** `string`  |  Dream 任务状态
 
-仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。可选值：`pending`、`running`、`completed`、`failed`、`canceled`。
+仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。
+
+取值说明：
+
+* `pending`：等待执行。
+
+* `running`：执行中。
+
+* `completed`：已完成。
+
+* `failed`：失败。
+
+* `canceled`：已取消。
 
 **mountable** `boolean`  |  是否可挂载
 
@@ -36554,7 +41952,19 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **dream_status** `string`  |  Dream 任务状态
 
-仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。可选值：`pending`、`running`、`completed`、`failed`、`canceled`。
+仅 Dream 输出记忆库返回，表示创建该输出 Memory Store 的 Dream 当前状态；普通 Memory Store 不返回该字段。
+
+取值说明：
+
+* `pending`：等待执行。
+
+* `running`：执行中。
+
+* `completed`：已完成。
+
+* `failed`：失败。
+
+* `canceled`：已取消。
 
 **mountable** `boolean`  |  是否可挂载
 
@@ -36996,15 +42406,15 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **order_by** `string` `默认值 path`  |  排序字段
 
-指定列表排序方式。可选值：`path`、`updated_at`、`created_at`。
+指定列表排序方式。
 
-> **说明**
+取值说明：
 
-* > `path`：按路径字典序排列。
+* `path`：按路径字典序排列。
 
-* > `updated_at`：按更新时间倒序排列。
+* `updated_at`：按更新时间倒序排列。
 
-* > `created_at`：按创建时间倒序排列。
+* `created_at`：按创建时间倒序排列。
 
 **page** `string`  |  下一页标识
 
@@ -37654,7 +43064,19 @@ Dream 的创建时间排序方式。`asc` 表示升序，`desc` 表示降序。
 
 **status** `string[]`  |  状态过滤
 
-按 Dream 状态过滤。可以重复传入该 query 参数，匹配任一指定状态；省略时返回所有状态。可选值：`pending`、`running`、`completed`、`failed`、`canceled`。
+按 Dream 状态过滤。可以重复传入该 query 参数，匹配任一指定状态；省略时返回所有状态。
+
+取值说明：
+
+* `pending`：等待执行。
+
+* `running`：执行中。
+
+* `completed`：已完成。
+
+* `failed`：失败。
+
+* `canceled`：已取消。
 
 ## 响应参数
 
@@ -38320,7 +43742,7 @@ Dream 排除空闲间隔后的累计运行时长，单位为秒。暂未获得�
 
 `GET https://ark.cn-beijing.volces.com/api/v3/skills`
 
-查询方舟平台预置技能或自定义技能列表。
+查询方舟平台预置技能或自定义技能列表，结果按创建时间倒序排列；同时返回预置技能和自定义技能时，自定义技能排在前面。
 
 ## 鉴权
 
@@ -38758,7 +44180,7 @@ Dream 排除空闲间隔后的累计运行时长，单位为秒。暂未获得�
 
 `GET https://ark.cn-beijing.volces.com/api/v3/skills/{skill_id}/versions`
 
-查询指定技能的版本。
+查询指定技能的版本，结果按创建时间倒序排列。
 
 ## 鉴权
 
@@ -39236,6 +44658,14 @@ Dream 排除空闲间隔后的累计运行时长，单位为秒。暂未获得�
 
 创建时只保存配置，不会立即执行。设置定时计划后，平台在每个计划时间点创建独立 Session 执行任务；不设置计划时，只能通过立即运行接口手动触发。
 
+> **说明**
+
+* > 同一 Deployment 的多次运行可以并发：上一次运行尚未结束时，新的手动或定时触发仍会创建独立 Session。
+
+* > 每次运行的执行超时为 120 秒。
+
+* > 运行配置超过 1 MiB 时，请求返回 HTTP 413。
+
 ## 鉴权
 
 本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
@@ -39292,7 +44722,13 @@ Agent 引用对象。通过 `id` 指定 Agent，通过 `version` 固定每次运
 
 **initial_events** `object[]` `必选`  |  初始事件
 
-每次运行创建新 Session 后发送的启动事件模板。支持 `user.message` 事件，字段结构请参见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
+每次运行创建新 Session 后发送的启动事件模板。支持 `user.message` 事件；字段结构请参见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
+
+> **说明**
+
+> 数量 1～50 条，按数组顺序在会话创建后一次性投递；至少提供 1 条。当前仅支持 `user.message` 事件。
+
+> 事件结构不符合要求时，请求返回 400 `InvalidParameter`。投递失败时本次 Run 以 `initial_event_error` 失败，已创建的 Session 不会自动删除。
 
 用户消息 `object`
 
@@ -39340,7 +44776,7 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 
 **resources** `object[]`  |  挂载资源
 
-每次运行创建 Session 时挂载的文件、Memory Store 或 TOS 目录。Memory Store 最多填写 10 个。
+每次运行创建 Session 时挂载的文件、Memory Store 或 TOS 目录。
 
 > **说明**
 
@@ -39349,6 +44785,8 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 > 创建 Deployment 时，平台只校验 `file_id` 和 `mount_path` 的格式；文件是否存在、当前账号是否可访问，会在每次 Run 启动时校验。
 
 > 省略该字段即表示不挂载资源；显式传 `null` 会被拒绝。
+
+> 整个列表最多 500 项；Memory Store 最多 10 个。
 
 **type** `string` `必选`  |  资源类型
 
@@ -39400,7 +44838,11 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 
 **vault_ids** `string[]`  |  保管库 ID
 
-每次运行创建 Session 时绑定的 Vault ID 列表。省略时表示不绑定 Vault；显式传 `null` 会被拒绝。
+每次运行创建 Session 时绑定的 Vault ID 列表。
+
+> **说明**
+
+> 最多 50 个。省略时表示不绑定 Vault；显式传 `null` 会被拒绝。
 
 **tags** `object[]`  |  标签
 
@@ -39538,7 +44980,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -39602,7 +45050,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -39637,10 +45103,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"AGENT_ID\",\"value\":\"AGENT_ID\"},{\"label\":\"ENVIRONMENT_ID\",\"value\":\"ENVIRONMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"创建 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"AGENT_ID\",\"ENVIRONMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployments\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d @- <<EOF\\n{\\n    \\\"name\\\": \\\"工作日业务日报\\\",\\n    \\\"agent\\\": \\\"$AGENT_ID\\\",\\n    \\\"environment_id\\\": \\\"$ENVIRONMENT_ID\\\",\\n    \\\"initial_events\\\": [\\n      {\\n        \\\"type\\\": \\\"user.message\\\",\\n        \\\"content\\\": [\\n          {\\n            \\\"type\\\": \\\"text\\\",\\n            \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n          }\\n        ]\\n      }\\n    ],\\n    \\\"schedule\\\": {\\n      \\\"type\\\": \\\"cron\\\",\\n      \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n      \\\"timezone\\\": \\\"Asia/Shanghai\\\"\\n    }\\n}\\nEOF\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": [\\n      \\\"2026-10-21T01:00:00Z\\\",\\n      \\\"2026-10-22T01:00:00Z\\\"\\n    ]\\n  },\\n  \\\"status\\\": \\\"active\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"XPcUXfyW\"}],\"key\":\"TIQ8TuNA\"}]}"} />);
-```
 
 ---
 
@@ -39964,7 +45426,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -40028,7 +45496,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -40063,10 +45549,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"更新 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"name\\\": \\\"工作日午间业务日报\\\",\\n    \\\"schedule\\\": {\\n      \\\"type\\\": \\\"cron\\\",\\n      \\\"expression\\\": \\\"0 12 * * 1-5\\\",\\n      \\\"timezone\\\": \\\"Asia/Shanghai\\\"\\n    }\\n  }'\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日午间业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 12 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": [\\n      \\\"2026-10-21T04:00:00Z\\\",\\n      \\\"2026-10-22T04:00:00Z\\\"\\n    ]\\n  },\\n  \\\"status\\\": \\\"active\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:10:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"lIdMZzMj\"}],\"key\":\"BJ95KVhr\"}]}"} />);
-```
 
 ---
 
@@ -40216,7 +45698,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -40280,7 +45768,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -40315,10 +45821,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Deployment 详情\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": [\\n      \\\"2026-10-21T01:00:00Z\\\",\\n      \\\"2026-10-22T01:00:00Z\\\"\\n    ]\\n  },\\n  \\\"status\\\": \\\"active\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:00:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"HL9zDHlq\"}],\"key\":\"DUhvfqGP\"}]}"} />);
-```
 
 ---
 
@@ -40380,7 +45882,13 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 
 **status** `string`  |  运行状态
 
-按运行状态筛选。仅支持 `active` 和 `paused`，传其他值返回 400 错误。归档项是否进入结果由 `include_archived` 单独控制。
+按运行状态筛选。传其他值返回 400 错误。归档项是否进入结果由 `include_archived` 单独控制。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 ## 响应参数
 
@@ -40522,7 +46030,13 @@ Deployment 名称。
 
 `data.status`
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -40600,7 +46114,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `data.paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -40641,10 +46173,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 **next_page** `string`  |  下一页标识
 
 还有更多结果时返回。继续查询时，将该值原样传入 `page`，不要解析、修改或自行生成；最后一页不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Deployment 列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployments?status=active&limit=1\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"type\\\": \\\"deployment\\\",\\n      \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n      \\\"name\\\": \\\"工作日业务日报\\\",\\n      \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n      \\\"agent\\\": {\\n        \\\"type\\\": \\\"agent\\\",\\n        \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n        \\\"version\\\": 3\\n      },\\n      \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n      \\\"initial_events\\\": [\\n        {\\n          \\\"type\\\": \\\"user.message\\\",\\n          \\\"content\\\": [\\n            {\\n              \\\"type\\\": \\\"text\\\",\\n              \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n            }\\n          ]\\n        }\\n      ],\\n      \\\"schedule\\\": {\\n        \\\"type\\\": \\\"cron\\\",\\n        \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n        \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n        \\\"upcoming_runs_at\\\": [\\n          \\\"2026-10-21T01:00:00Z\\\",\\n          \\\"2026-10-22T01:00:00Z\\\"\\n        ]\\n      },\\n      \\\"status\\\": \\\"active\\\",\\n      \\\"resources\\\": [],\\n      \\\"vault_ids\\\": [],\\n      \\\"tags\\\": [\\n        {\\n          \\\"key\\\": \\\"business\\\",\\n          \\\"value\\\": \\\"daily-report\\\"\\n        }\\n      ],\\n      \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n      \\\"updated_at\\\": \\\"2026-10-20T01:00:00Z\\\"\\n    }\\n  ],\\n  \\\"next_page\\\": \\\"MTc2MDkyMjAwMDAwMDAwMDpkZXBsLTEwMDE\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"pskz9bdZ\"}],\"key\":\"iRdoLYYr\"}]}"} />);
-```
 
 ---
 
@@ -40796,7 +46324,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -40860,7 +46394,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -40895,10 +46447,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"恢复 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID/unpause\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": [\\n      \\\"2026-10-21T01:00:00Z\\\",\\n      \\\"2026-10-22T01:00:00Z\\\"\\n    ]\\n  },\\n  \\\"status\\\": \\\"active\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:20:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"PCGLIwQH\"}],\"key\":\"BFUjC39o\"}]}"} />);
-```
 
 ---
 
@@ -41050,7 +46598,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -41114,7 +46668,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -41149,10 +46721,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"暂停 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID/pause\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": [\\n      \\\"2026-10-21T01:00:00Z\\\",\\n      \\\"2026-10-22T01:00:00Z\\\"\\n    ]\\n  },\\n  \\\"status\\\": \\\"paused\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:15:00Z\\\",\\n  \\\"paused_reason\\\": {\\n    \\\"type\\\": \\\"manual\\\"\\n  }\\n}\",\"outputLanguage\":\"\",\"key\":\"ACAtUd9S\"}],\"key\":\"JXpofr5u\"}]}"} />);
-```
 
 ---
 
@@ -41304,7 +46872,13 @@ Deployment 名称。
 
 **status** `string`  |  运行状态
 
-Deployment 的调度状态。`paused` 不接受定时触发，但仍允许手动运行；`archived_at` 有值时已归档，无论该字段取值如何都不再接受任何触发。取值：`active` / `paused`。
+Deployment 的调度状态。`archived_at` 有值时表示 Deployment 已归档，无论 `status` 取值如何都不再接受任何触发。
+
+取值说明：
+
+* `active`：正常调度。
+
+* `paused`：已暂停，不接受定时触发，但仍允许手动运行。
 
 **tags** `object[]`  |  标签
 
@@ -41368,7 +46942,25 @@ Deployment 暂停的原因。*status* 为 `active` 时不返回该字段。
 
 `paused_reason.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **schedule** `object`  |  定时计划
 
@@ -41403,10 +46995,6 @@ cron 表达式使用的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `Americ
 `schedule.last_run_at`
 
 最近一次定时 Run 的理论计划时间，采用 RFC 3339 格式。尚未定时触发时不返回该字段；手动 Run 不更新该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"归档 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID/archive\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment\\\",\\n  \\\"id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"name\\\": \\\"工作日业务日报\\\",\\n  \\\"description\\\": \\\"汇总昨日业务数据并生成日报\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"environment_id\\\": \\\"env-20261018090500-d3e4f\\\",\\n  \\\"initial_events\\\": [\\n    {\\n      \\\"type\\\": \\\"user.message\\\",\\n      \\\"content\\\": [\\n        {\\n          \\\"type\\\": \\\"text\\\",\\n          \\\"text\\\": \\\"分析昨日业务数据，生成日报并列出异常指标。\\\"\\n        }\\n      ]\\n    }\\n  ],\\n  \\\"schedule\\\": {\\n    \\\"type\\\": \\\"cron\\\",\\n    \\\"expression\\\": \\\"0 9 * * 1-5\\\",\\n    \\\"timezone\\\": \\\"Asia/Shanghai\\\",\\n    \\\"upcoming_runs_at\\\": []\\n  },\\n  \\\"status\\\": \\\"active\\\",\\n  \\\"resources\\\": [],\\n  \\\"vault_ids\\\": [],\\n  \\\"tags\\\": [\\n    {\\n      \\\"key\\\": \\\"business\\\",\\n      \\\"value\\\": \\\"daily-report\\\"\\n    }\\n  ],\\n  \\\"created_at\\\": \\\"2026-10-20T01:00:00Z\\\",\\n  \\\"updated_at\\\": \\\"2026-10-20T01:25:00Z\\\",\\n  \\\"archived_at\\\": \\\"2026-10-20T01:25:00Z\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"phl8eN4T\"}],\"key\":\"gJqhEP59\"}]}"} />);
-```
 
 ---
 
@@ -41508,15 +47096,29 @@ Run 启动失败时返回的错误信息。Run 成功或尚未结束时不返回
 
 `error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **session_id** `string`  |  Session ID
 
 Session 和初始事件均受理成功时返回的 Session ID。Run 失败或尚未结束时不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"立即运行 Deployment\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body -X POST \\\"https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID/run\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment_run\\\",\\n  \\\"id\\\": \\\"drun-20261020093000-f6g7h\\\",\\n  \\\"deployment_id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"created_at\\\": \\\"2026-10-20T01:30:00Z\\\",\\n  \\\"trigger_context\\\": {\\n    \\\"type\\\": \\\"manual\\\"\\n  },\\n  \\\"session_id\\\": \\\"sesn-20261020093000-j8k9l\\\"\\n}\",\"outputLanguage\":\"\",\"key\":\"9k0IBx6X\"}],\"key\":\"zSemNp0Z\"}]}"} />);
-```
 
 ---
 
@@ -41582,7 +47184,13 @@ Run 记录只表示 Session 启动结果，不表示 Agent 任务的最终执行
 
 **trigger_type** `string`  |  触发方式
 
-按触发方式筛选返回的 Run。可选值：`manual`、`schedule`。
+按触发方式筛选返回的 Run。
+
+取值说明：
+
+* `manual`：手动触发。
+
+* `schedule`：定时触发。
 
 ## 响应参数
 
@@ -41672,7 +47280,25 @@ Run 启动失败时返回的错误信息。Run 成功或尚未结束时不返回
 
 `data.error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **session_id** `string`  |  Session ID
 
@@ -41683,10 +47309,6 @@ Session 和初始事件均受理成功时返回的 Session ID。Run 失败或尚
 **next_page** `string`  |  下一页标识
 
 还有更多结果时返回。继续查询时，将该值原样传入 `page`，不要解析、修改或自行生成；最后一页不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_ID\",\"value\":\"DEPLOYMENT_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Deployment Run 列表\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployment_runs?deployment_id=$DEPLOYMENT_ID&limit=2\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"data\\\": [\\n    {\\n      \\\"type\\\": \\\"deployment_run\\\",\\n      \\\"id\\\": \\\"drun-20261021090000-m1n2o\\\",\\n      \\\"deployment_id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n      \\\"agent\\\": {\\n        \\\"type\\\": \\\"agent\\\",\\n        \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n        \\\"version\\\": 3\\n      },\\n      \\\"created_at\\\": \\\"2026-10-21T01:00:05Z\\\",\\n      \\\"trigger_context\\\": {\\n        \\\"type\\\": \\\"schedule\\\",\\n        \\\"scheduled_at\\\": \\\"2026-10-21T01:00:00Z\\\"\\n      },\\n      \\\"error\\\": {\\n        \\\"type\\\": \\\"session_create_error\\\",\\n        \\\"message\\\": \\\"deployment run drun-20261021090000-m1n2o failed during session_create_error\\\"\\n      }\\n    },\\n    {\\n      \\\"type\\\": \\\"deployment_run\\\",\\n      \\\"id\\\": \\\"drun-20261020093000-f6g7h\\\",\\n      \\\"deployment_id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n      \\\"agent\\\": {\\n        \\\"type\\\": \\\"agent\\\",\\n        \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n        \\\"version\\\": 3\\n      },\\n      \\\"created_at\\\": \\\"2026-10-20T01:30:00Z\\\",\\n      \\\"trigger_context\\\": {\\n        \\\"type\\\": \\\"manual\\\"\\n      },\\n      \\\"session_id\\\": \\\"sesn-20261020093000-j8k9l\\\"\\n    }\\n  ]\\n}\",\"outputLanguage\":\"\",\"key\":\"vo4TDM37\"}],\"key\":\"UZcahIxI\"}]}"} />);
-```
 
 ---
 
@@ -41788,12 +47410,26 @@ Run 启动失败时返回的错误信息。Run 成功或尚未结束时不返回
 
 `error.type`
 
-错误分类。
+错误分类，取值如下：
+
+* `executor_unavailable`：执行器依赖不可用，无法启动 Run。
+
+* `agent_error`：Agent 物化或版本解析失败。
+
+* `model_resource_error`：模型资源授权范围解析失败。
+
+* `credential_error`：临时凭证获取失败。
+
+* `session_input_error`：Session 创建输入构造失败。
+
+* `session_create_error`：Session 创建失败。
+
+* `initial_event_error`：初始事件构造、发送或确认失败。
+
+* `persistence_error`：Run 终态持久化失败。
+
+* `execution_interrupted`：执行在完成前中断，例如实例重启。
 
 **session_id** `string`  |  Session ID
 
 Session 和初始事件均受理成功时返回的 Session ID。Run 失败或尚未结束时不返回该字段。
-
-```mixin-react
-return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":\"Response\",\"envItems\":[{\"label\":\"ARK_API_KEY\",\"value\":\"ARK_API_KEY\"},{\"label\":\"DEPLOYMENT_RUN_ID\",\"value\":\"DEPLOYMENT_RUN_ID\"}]},\"type\":\"multiple\",\"data\":[{\"title\":\"查询 Deployment Run 详情\",\"children\":[{\"title\":\"cURL\",\"debug\":{\"openDebug\":false,\"debugParams\":{\"envs\":[\"ARK_API_KEY\",\"DEPLOYMENT_RUN_ID\"],\"value\":[1]}},\"inputCode\":\"curl -sS --fail-with-body \\\"https://ark.cn-beijing.volces.com/api/v3/deployment_runs/$DEPLOYMENT_RUN_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $ARK_API_KEY\\\"\",\"inputLanguage\":\"bash\",\"outputCode\":\"{\\n  \\\"type\\\": \\\"deployment_run\\\",\\n  \\\"id\\\": \\\"drun-20261021090000-m1n2o\\\",\\n  \\\"deployment_id\\\": \\\"depl-20261020090000-a1b2c\\\",\\n  \\\"agent\\\": {\\n    \\\"type\\\": \\\"agent\\\",\\n    \\\"id\\\": \\\"agent-20261018090000-a1b2c\\\",\\n    \\\"version\\\": 3\\n  },\\n  \\\"created_at\\\": \\\"2026-10-21T01:00:05Z\\\",\\n  \\\"trigger_context\\\": {\\n    \\\"type\\\": \\\"schedule\\\",\\n    \\\"scheduled_at\\\": \\\"2026-10-21T01:00:00Z\\\"\\n  },\\n  \\\"error\\\": {\\n    \\\"type\\\": \\\"session_create_error\\\",\\n    \\\"message\\\": \\\"deployment run drun-20261021090000-m1n2o failed during session_create_error\\\"\\n  }\\n}\",\"outputLanguage\":\"\",\"key\":\"perPGBII\"}],\"key\":\"KRtxOGLg\"}]}"} />);
-```
