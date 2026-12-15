@@ -24,4 +24,18 @@ ARK_DOCS 把火山方舟和豆包的官方文档按产品整理成 Markdown，�
 
 例如，把 `seedance/` 目录提供给 Agent，然后说：**“请按 `seedance/skill.md` 接入 Seedance，帮我把这张照片做成一段 5 秒的视频。”**
 
-最近更新：2026-12-14
+## 同步官方文档
+
+在仓库根目录运行：
+
+```bash
+python3 scripts/sync_ma_docs.py
+python3 scripts/sync_ma_docs.py --api-reference
+python3 scripts/sync_lark_channel_docs.py
+python3 scripts/sync_seed_docs.py
+python3 scripts/sync_seed3d_api.py
+```
+
+最后一条需要已登录且有原文阅读权限的 `lark-cli`。生成工具按[来源清单](sources.json)同步；增补官方新页时，同时更新清单和产品索引。[MA 索引](MA/README.md)中的 BYOK 指南需另行核对飞书原文版本；飞书 Bot 权限说明需对照文末官方来源，再运行 `python3 scripts/check_feishu_bot_permissions.py`。
+
+最近更新：2026-12-15

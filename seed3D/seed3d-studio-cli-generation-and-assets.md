@@ -161,8 +161,15 @@ s3dcli task list --type model
 |参数 |类型 |说明 |
 |---|---|---|
 |`--type` |string |必填，`image` 或 `model` |
+|`--cursor` |string |可选，仅普通用户查询图片提交历史时可用。传入上一页返回的 `result.next_cursor` |
 
-`image` 返回图片 Submission 列表，每条提交中的 `tasks` 提供任务 ID；`model` 返回模型 Output 列表，条目包含 `task_id`。两种查询均固定请求首批 20 条，保留平台返回的结果和分页字段；当前命令没有 `--limit` 或 `--cursor`，不会自动查询全量历史。
+`--type image` 每页最多返回 20 次图片提交，每条提交的 `tasks` 包含任务 ID。如果 `result.has_more` 为 `true`，将下例中的 `<NEXT_CURSOR>` 替换为本页返回的 `result.next_cursor`，用同一账号查询下一页：
+
+```Bash
+s3dcli task list --type image --cursor <NEXT_CURSOR>
+```
+
+当 `result.has_more` 为 `false` 时，已到末页。`--type model` 仅返回第一页，最多包含 20 条模型产物，每条包含 `task_id`。模型历史和 Studio Agent 会话均不支持 `--cursor`。
 
 ### `task show`
 

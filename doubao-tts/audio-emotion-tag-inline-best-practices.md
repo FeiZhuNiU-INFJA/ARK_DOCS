@@ -16,9 +16,9 @@
 
    1. > 单向流式接口
 
-      1. > fidelity_boos=false ，支持全部82个标签；
+      1. > fidelity_boost=false ，支持全部82个标签；
 
-      2. > fidelity_boos=true ，仅支持36个闭集合标签；
+      2. > fidelity_boost=true ，仅支持36个闭集合标签；
 
    2. > 双向流式接口，仅支持36个闭集合标签，若传入该链路不支持的标签，标签不会生效，合成音频不会有对应效果；
 
@@ -32,7 +32,7 @@
 
 注意：在单向流式接口下标签范围取决于 fidelity_boost 的入参，不同入参支持的标签范围不同。
 
-## **1.1 当 fidelity_boos=false 时，支持82个情感标签**
+## **1.1 当 fidelity_boost=false 时，支持82个情感标签**
 
 * ### **支持情绪和基础属性控制类型：54个**
 
@@ -76,7 +76,7 @@
 |[exhales] |[呼气] |[laughing hysterically] |[失控狂笑] |
 |[exhales sharply] |[急促呼气] |[swallows] |[吞咽] |
 
-## **1.2 当 fidelity_boos=true 时，支持36个情感标签**
+## **1.2 当 fidelity_boost=true 时，支持36个情感标签**
 
 * ### **支持情绪和基础属性控制类型：19个**
 

@@ -39,7 +39,7 @@ Seedance-2.5 系列模型会根据输入素材和提示词意图判断任务类�
 |全模态生视频任务 |参考生视频 |`content` 中至少包含一个 `role` 为 `reference_image`、`reference_video` 或 `reference_audio` 的参考素材 |`ratio` / `duration` 无特殊限制 |
 |^^ |视频编辑 |`content` 中至少包含一个 `role` 为 `reference_video` 的参考视频，并通过提示词表达编辑意图 |* `ratio` 必须为 `adaptive`、`duration` 必须为 `-1`  | \
 | | | |<blockquote>模型根据提示词意图选定待编辑视频，并自动保持输出视频宽高比、时长和待编辑视频一致</blockquote> | \
-| | | |* 参考视频时长必须为 4-30 秒 |
+| | | |* 待编辑视频时长必须为 4-30 秒 |
 |^^ |视频延长 |`content` 中至少包含一个 `role` 为 `reference_video` 的参考视频，并通过提示词表达延长意图 |`ratio` 必须为 `adaptive` | \
 | | | |<blockquote>模型根据提示词意图选定待延长视频，并自动保持输出视频宽高比和待延长视频一致</blockquote> |
 
@@ -67,7 +67,7 @@ Seedance-2.5 系列模型会根据输入素材和提示词意图判断任务类�
 对于明确的视频编辑类任务，推荐以下**配置方法:**
 1. `omni_reference_task_type` 设置为 `edit`。
 2. `content` 中至少包含一个 `role` 为 `reference_video` 的参考视频。
-3. `ratio` 必须为 `adaptive`；`duration` 必须为 `-1`；参考视频时长必须为 4–30 秒。
+3. `ratio` 必须为 `adaptive`；`duration` 必须为 `-1`；被模型判定为待编辑的视频时长必须为 4–30 秒。
 4. 提示词中需包含至少一个关键词：编辑视频、增加/加上、删除/去掉、修改/替换/改成。
 
    > 提示词示例：@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐
@@ -3620,9 +3620,8 @@ Seedance-2.5 系列支持与 Seedance-2.0 系列相同的便利创作功能，�
 
 - **分辨率**：480p、720p、1080p、4K
 - **时长**：
-  - **非视频编辑任务**：单个视频时长 [2, 30] s。
-  - **[视频编辑任务](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_task_type_intro)**：单个视频时长 [4, 30] s。
-  - **总时长**：所有视频总时长不超过 30 s。
+  - 单段视频时长 [2, 30] s，所有视频总时长不超过 30 s。
+  - 在 **[视频编辑任务](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_task_type_intro)** 中，被模型判定为待编辑的视频时长必须为 [4, 30] s。
 - **单个视频尺寸**：
   - **宽高比（宽/高）**：[0.4, 2.5]
   - **宽高长度（px）**：[300, 6000]

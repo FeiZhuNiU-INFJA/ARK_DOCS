@@ -2,7 +2,7 @@
 
 > **Seed3D 3.0 可以用同一物体的 1–6 张参考图生成一个 3D 模型。**
 
-最近核对：2026-12-14。HTTP API 提前接入原文仍为版本 936，模型卡和两份 CLI 指南无变化。
+最近核对：2026-12-15。HTTP API 提前接入原文仍为版本 936。普通用户用 Studio CLI 查询图片历史时，每页最多 20 次提交；若 `result.has_more` 为 `true`，将 `result.next_cursor` 传给下一次 `s3dcli task list --type image --cursor <NEXT_CURSOR>`。模型历史只返回首页，Studio Agent 会话也不支持该游标。
 
 [官方模型卡快照](seed3d-3-0.md)列出的模型 ID 为 `doubao-seed3d-3-0`，主版本为 `261128`。3.0 支持五档几何精细度、4K / 8K 纹理；白模与 PBR 材质可以分别生成，再组合使用。
 

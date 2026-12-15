@@ -300,11 +300,9 @@
 
    * > **Seedance\-2.5 系列**：
 
-      * > **非视频编辑任务**：单个视频时长 `[2, 30]` s。
+      * > 单段视频时长 `[2, 30]` s，所有视频总时长不超过 30 s。
 
-      * > [**视频编辑任务**](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_task_type_intro)：单个视频时长 `[4, 30]` s。
-
-      * > **总时长**：所有视频总时长不超过 30 s。
+      * > 在 [**视频编辑任务**](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_task_type_intro) 中，被模型判定为待编辑的视频时长必须为 `[4, 30]` s。
 
    * > **Seedance\-2.0 系列**：单个视频时长 `[2, 15]` s，所有视频总时长不超过 15 s。
 
@@ -463,7 +461,7 @@ Seedance\-2.5 系列的**全模态参考生视频任务**包括参考生视频�
 
 * `reference`：参考生视频任务，即基于参考图片、参考视频或参考音频生成新视频。设置 `reference` 时，`ratio` 或 `duration` 无特殊限制。
 
-* `edit`：视频编辑任务，即对原视频的画面或音频进行编辑操作。设置 `edit` 时，`content` 中必须至少包含一个 `reference_video`，且视频时长必须为 4–30 秒；`ratio` 必须为 `adaptive`；`duration` 必须为 `-1`。
+* `edit`：视频编辑任务，即对原视频的画面或音频进行编辑操作。设置 `edit` 时，`content` 中必须至少包含一个 `reference_video`，且被模型判定为待编辑的视频时长必须为 4–30 秒；`ratio` 必须为 `adaptive`；`duration` 必须为 `-1`。
 
 * `extend`：视频延长任务，即对原视频向前或向后延长。设置 `extend` 时，`content` 中必须至少包含一个 `reference_video`；`ratio` 必须为 `adaptive`。
 

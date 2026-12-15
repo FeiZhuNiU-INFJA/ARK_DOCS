@@ -162,6 +162,12 @@
     "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-design-errors.md"
   },
   {
+    "path": "doubao-tts/seed-tts-3-0-voice-list.md",
+    "title": "SeedTTS 3.0 公开预置音色",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-voice-list?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/seed-tts-3-0-voice-list.md"
+  },
+  {
     "path": "doubao-tts/audio-emotion-tag-inline-best-practices.md",
     "title": "音频情感标签（Inline Tag）最佳实践",
     "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=zh",
