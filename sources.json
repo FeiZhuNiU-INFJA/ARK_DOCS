@@ -172,5 +172,23 @@
     "title": "音频情感标签（Inline Tag）最佳实践",
     "url": "https://docs.volcengine.com/docs/doubao-voice/audio-emotion-tag-inline-best-practices?lang=zh",
     "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/audio-emotion-tag-inline-best-practices.md"
+  },
+  {
+    "path": "ai-mediakit/ai-mediakit-skill-guide.md",
+    "title": "AI MediaKit Skill 用户指南",
+    "url": "https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-skill-guide?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/intelligent-processing/ai-mediakit-skill-guide.md"
+  },
+  {
+    "path": "ai-mediakit/ai-mediakit-cli-guide.md",
+    "title": "AI MediaKit CLI 用户指南",
+    "url": "https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/intelligent-processing/ai-mediakit-cli-guide.md"
+  },
+  {
+    "path": "ai-mediakit/video-generation-post-processing-quick-start.md",
+    "title": "视频生成后处理快速入门",
+    "url": "https://docs.volcengine.com/docs/intelligent-processing/video-generation-post-processing-quick-start?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/intelligent-processing/video-generation-post-processing-quick-start.md"
   }
 ]

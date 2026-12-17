@@ -1,0 +1,1 @@
+https://github.com/volcengine/mediakit-cli/tree/c22061de2d74c6abaed775f88debdb1eceb45c96/skills
