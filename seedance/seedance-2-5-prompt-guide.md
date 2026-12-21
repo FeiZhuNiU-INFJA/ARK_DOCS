@@ -21,7 +21,7 @@ Doubao-Seedance-2.5 系列包含 Seedance-2.5 和 Seedance-2.5-flash。本文介
 
    ```Bash
    npx --yes skills@latest add \
-     "https://arkdocs.tos-cn-beijing.volces.com/skills/" \
+     "https://asset.ark-doc-resources.cn/skills/" \
      --skill sd25-pe \
      --yes
    ```
@@ -47,34 +47,34 @@ Seedance-2.5 系列模型支持单段 **30 秒视频直出**，具备更强的�
 
 | **任务类型** | **Seedance-2.5 系列支持的 R2V 能力/任务** | **能力细化说明** |
 | --- | --- | --- |
-| **参考生视频** | **主体参考** - 参考人/物/场景/虚拟角色等主体的外观 ID/声音 | * 主体图参考 |\
-|  |  | * 主体音视频参考 |\
-|  |  | * 主体图+主体音色音频参考 |
-| ^^ | **运动参考** - 参考图/视频的运动/动态信息 | * 动作/表情/运镜/创意/特效等运动参考 |\
-|  |  | * 运动+主体参考 |
-| ^^ | **白模参考/渲染** - 输入粗粒度或者细粒度白模视频参考其动态信息、进行渲染 | * 白模参考 |\
-|  |  | * 白模参考+主体参考 |\
-|  |  | * 白模参考+主体参考+场景参考 |
-| ^^ | **风格参考** - 参考图/视频的风格 | * 风格图/视频参考 |\
-|  |  | * 风格图/视频参考+主体参考 |
-| ^^ | **音频参考** - 参考音频的音乐/台词/音色等声音信息 | * 音频（音乐/旋律/台词/音色）参考 |\
-|  |  | * 音频+主体参考 |
-| ^^ | **宫格分镜/故事板参考** - 参考分镜图的主体/构图/动作/剧情等信息 | * 多宫格分镜参考 |\
-|  |  | * 分镜+主体参考 |
-| ^^ | **关键帧参考** - 输入单/多个图作为关键帧生成视频 | * 关键帧分镜参考生视频 |\
-|  |  | * 首帧/首尾帧参考生视频 |
+| **参考生视频** | **主体参考** - 参考人/物/场景/虚拟角色等主体的外观 ID/声音 | 主体图参考 | \
+|  |  | 主体音视频参考 | \
+|  |  | 主体图+主体音色音频参考 |
+| ^^ | **运动参考** - 参考图/视频的运动/动态信息 | 动作/表情/运镜/创意/特效等运动参考 | \
+|  |  | 运动+主体参考 |
+| ^^ | **白模参考/渲染** - 输入粗粒度或者细粒度白模视频参考其动态信息、进行渲染 | 白模参考 | \
+|  |  | 白模参考+主体参考 | \
+|  |  | 白模参考+主体参考+场景参考 |
+| ^^ | **风格参考** - 参考图/视频的风格 | 风格图/视频参考 | \
+|  |  | 风格图/视频参考+主体参考 |
+| ^^ | **音频参考** - 参考音频的音乐/台词/音色等声音信息 | 音频（音乐/旋律/台词/音色）参考 | \
+|  |  | 音频+主体参考 |
+| ^^ | **宫格分镜/故事板参考** - 参考分镜图的主体/构图/动作/剧情等信息 | 多宫格分镜参考 | \
+|  |  | 分镜+主体参考 |
+| ^^ | **关键帧参考** - 输入单/多个图作为关键帧生成视频 | 关键帧分镜参考生视频 | \
+|  |  | 首帧/首尾帧参考生视频 |
 | **首尾帧生视频** | **首帧/首尾帧生视频** - 输入首帧一张图/首尾帧两张图生成视频 | 严格通过 `content.role = first_frame/last_frame` 来控制 |
-| **编辑视频** | **视频指令编辑** - 通过文本对视频画面进行增删改编辑，支持输入时间戳指定编辑生效时段 | * 增加：增加主体/服饰/运镜/特效/... |\
-|  |  | * 修改：修改主体/主体局部/风格/背景/颜色/材质/运镜/机位/... |\
-|  |  | * 删除：删除主体/字幕/水印/... |
+| **编辑视频** | **视频指令编辑** - 通过文本对视频画面进行增删改编辑，支持输入时间戳指定编辑生效时段 | 增加：增加主体/服饰/运镜/特效/... | \
+|  |  | 修改：修改主体/主体局部/风格/背景/颜色/材质/运镜/机位/... | \
+|  |  | 删除：删除主体/字幕/水印/... |
 | ^^ | **视频参考图编辑** - 通过文本+参考图对视频画面进行增删改编辑，支持输入时间戳指定编辑生效时段 | ^^ |
-| ^^ | **视频音频编辑** - 对视频声音进行增删改 | * 增加：增加人声/音乐/音效/... |\
-|  |  | * 修改：修改人声/音乐/音效/... |\
-|  |  | * 删除：删除人声/音乐/音效/... |
-| **延长视频** | **视频延长** - 向前/向后延续输入的视频，可要求画面/音频无缝衔接 | * 向前延长/向后延长 |\
-|  |  | * 向前/向后延长+主体参考 |
-| **其他** | **一键成片** - 输入多个图/视频生成短片，可添加文字/贴纸/转场/等 | * 素材一键成片 |\
-|  |  | * 素材+参考视频一键成片 |
+| ^^ | **视频音频编辑** - 对视频声音进行增删改 | 增加：增加人声/音乐/音效/... | \
+|  |  | 修改：修改人声/音乐/音效/... | \
+|  |  | 删除：删除人声/音乐/音效/... |
+| **延长视频** | **视频延长** - 向前/向后延续输入的视频，可要求画面/音频无缝衔接 | 向前延长/向后延长 | \
+|  |  | 向前/向后延长+主体参考 |
+| **其他** | **一键成片** - 输入多个图/视频生成短片，可添加文字/贴纸/转场/等 | 素材一键成片 | \
+|  |  | 素材+参考视频一键成片 |
 | ^^ | **视频无缝转场** - 输入两段视频，模型生成补全间隙实现无缝转场 | \- |
 | ^^ | **组合能力** - 上述提及能力的自由组合应用 | \- |
 
@@ -93,14 +93,14 @@ Seedance-2.5 系列从传入素材最终是否会锁定输出视频的属性，�
 
 | **任务类型** | 任务详细定义 | 对输出视频锁定的说明 | 任务触发条件 |
 | --- | --- | --- | --- |
-| **视频编辑** | 对原视频的画面或音频进行编辑操作（如替换视频主体、视频中对象增删改、局部画面重绘/修复等） | * **锁定输出视频的宽高比**，严格对齐用户待编辑视频的宽高比；参数 `ratio` 必须等于 `adaptive` | 1. 参数 `content.role` 需设置为 `reference_image` / `reference_video` / `reference_audio` |\
-|  |  | * **锁定输出视频的时长**，*基本对齐*用户待编辑视频的时长，参数 `duration` 必须为 **-1**<blockquote><p>存在多个输入视频时，由模型根据提示词意图判定待编辑视频。</p><p>受模型输入帧处理机制影响，输出视频时长可能与输入存在轻微差异（最大约 0.3 秒），但只是部分过渡帧被压缩，输出视频内容*基本对齐*输入、保持完整/不变。</p><p>如果使用 Seedance-2.5 系列生成的视频作为编辑输入，输出时长不会有差距。</p></blockquote> | 2. **提示词触发关键词，包含其一即可：** 编辑视频、增加/加上、删除/去掉、修改/替换/改成<blockquote>@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐</blockquote> |\
-|  |  | * 建议 **output_format** 使用 mov 格式 |  |
-| **首帧/首尾帧** | 输入 1 张图作为首帧生成视频，或输入 2 张图分别作为首帧和尾帧生成视频 | * **锁定输出视频的宽高比**，严格对齐用户输入的首帧图；参数 `ratio` 必须等于 `adaptive`<blockquote>如果输入尾帧与首帧画幅不一致，尾帧会被拉伸，因此建议输入画幅一致的首帧和尾帧</blockquote> | 参数 `content.role` 需设置为 `first_frame` / `last_frame` |\
-|  |  | * 时长，支持用户自定义 |  |
-| **视频延长** | 对原视频进行向前/向后延长 | * **锁定输出视频的宽高比**，严格对齐用户待延长视频的宽高比；参数 `ratio` 必须等于 `adaptive`<blockquote>存在多个输入视频时，由模型根据提示词意图判定待延长视频</blockquote> | 1. 参数 `content.role` 需设置为 `reference_image` / `reference_video` / `reference_audio` |\
-|  |  | * 时长，支持用户自定义 | 2. **提示词触发关键词，包含其一即可：** 向前/向后延长、延续、续写<blockquote>向后延长 @video1，@image1 的角色从天而降...；续写 @video1 前 5s，@video2 女人入画说...</blockquote> |\
-|  |  | * 建议 **output_format** 使用 mov 格式 |  |
+| **视频编辑** | 对原视频的画面或音频进行编辑操作（如替换视频主体、视频中对象增删改、局部画面重绘/修复等） | **锁定输出视频的宽高比**，严格对齐用户待编辑视频的宽高比；参数 `ratio` 必须等于 `adaptive` | 1. 参数 `content.role` 需设置为 `reference_image` / `reference_video` / `reference_audio` | \
+|  |  | **锁定输出视频的时长**，*基本对齐*用户待编辑视频的时长，参数 `duration` 必须为 **-1**<blockquote><p>存在多个输入视频时，由模型根据提示词意图判定待编辑视频。</p><p>受模型输入帧处理机制影响，输出视频时长可能与输入存在轻微差异（最大约 0.3 秒），但只是部分过渡帧被压缩，输出视频内容*基本对齐*输入、保持完整/不变。</p><p>如果使用 Seedance-2.5 系列生成的视频作为编辑输入，输出时长不会有差距。</p></blockquote> | 2. **提示词触发关键词，包含其一即可：** 编辑视频、增加/加上、删除/去掉、修改/替换/改成<blockquote>@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐</blockquote> | \
+|  |  | 建议 **output_format** 使用 mov 格式 |  |
+| **首帧/首尾帧** | 输入 1 张图作为首帧生成视频，或输入 2 张图分别作为首帧和尾帧生成视频 | **锁定输出视频的宽高比**，严格对齐用户输入的首帧图；参数 `ratio` 必须等于 `adaptive`<blockquote>如果输入尾帧与首帧画幅不一致，尾帧会被拉伸，因此建议输入画幅一致的首帧和尾帧</blockquote> | 参数 `content.role` 需设置为 `first_frame` / `last_frame` | \
+|  |  | 时长，支持用户自定义 |  |
+| **视频延长** | 对原视频进行向前/向后延长 | **锁定输出视频的宽高比**，严格对齐用户待延长视频的宽高比；参数 `ratio` 必须等于 `adaptive`<blockquote>存在多个输入视频时，由模型根据提示词意图判定待延长视频</blockquote> | 1. 参数 `content.role` 需设置为 `reference_image` / `reference_video` / `reference_audio` | \
+|  |  | 时长，支持用户自定义 | 2. **提示词触发关键词，包含其一即可：** 向前/向后延长、延续、续写<blockquote>向后延长 @video1，@image1 的角色从天而降...；续写 @video1 前 5s，@video2 女人入画说...</blockquote> | \
+|  |  | 建议 **output_format** 使用 mov 格式 |  |
 
 <span id="task-unlocked"></span>
 ### 无锁定：参考任务/多宫格分镜/关键帧
@@ -109,11 +109,11 @@ Seedance-2.5 系列从传入素材最终是否会锁定输出视频的属性，�
 
 | **R2V 能力** | 推理策略说明 | 示意图 |  |  |
 | --- | --- | --- | --- | --- |
-| **多宫格分镜/故事板** | * **生成画面不是严格对齐分镜图：** 输入多宫格分镜图（即多个分镜合并在一张图），生成视频画面不会严格对齐分镜图（比如分镜中具体的画面细节），分镜图主要提供大致的剧情参考 |![img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)|\
-|  | * **推荐使用相对简约的线稿分镜图**，并通过 prompt 补齐分镜图中没有的信息（如动作、运镜和风格等基础信息） | |
-| **关键帧** | * **生成画面对齐关键帧：** 将多张独立的分镜图（可能包含首/尾帧分镜图）作为关键帧输入，生成视频画面相对严格对齐输入图 |![img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png)|![img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png) |![img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png) |\
-|  | * 时长，支持用户自定义 |  ![img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png)|![img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png)|![img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png)|\
-||| ![img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png)|
+| **多宫格分镜/故事板** | **生成画面不是严格对齐分镜图：** 输入多宫格分镜图（即多个分镜合并在一张图），生成视频画面不会严格对齐分镜图（比如分镜中具体的画面细节），分镜图主要提供大致的剧情参考 |![img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)| | | \
+|  | **推荐使用相对简约的线稿分镜图**，并通过 prompt 补齐分镜图中没有的信息（如动作、运镜和风格等基础信息） | | | |
+| **关键帧** | **生成画面对齐关键帧：** 将多张独立的分镜图（可能包含首/尾帧分镜图）作为关键帧输入，生成视频画面相对严格对齐输入图 |![img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_002_DwRTdAYJhoPCYAxlq1Acypfcn9e.png)|![img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_003_Ey86dklhnoS8Q6xr1BBcCqUgnwb.png) |![img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_004_WVY6dMcTIoDWm1xfXZzcYXQdncd.png) | \
+|  | 时长，支持用户自定义 |  ![img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_005_Y3BsdKO7Vov0Foxl9PPceRkLned.png)|![img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_006_FbLvdj4Rao2njbxc0EicyNYFnxc.png)|![img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_007_P5SAdYqZjom7FSxE5eicG54hnOd.png)| \
+| | | ![img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_008_DIYudkBHno6uuOxX8lgckyoQnuh.png)| | |
 
 <span id="material-input"></span>
 # 素材输入建议
@@ -133,10 +133,10 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 | 主体音视频，建议输入多少个主体 |  1-5 主体效果较好；更多可尝试 6-10 主体，但稳定性下降、可能需要抽卡 |
 | 主体音视频，建议输入多长时间 |   5-10s 时长效果较好；更长时长稳定性下降、可能需要抽卡 |
 | 主体图，建议输入多少个主体 |   1-8 主体效果较好；更多可尝试 9-12 主体，但稳定性下降、可能需要抽卡 |
-| 不同视角主体图的输入效果差异 | * 1-5 主体，「单视图」「多视图」均可 |\
-|  | * 超过 5 主体，「单视图」效果较稳定；如需输入多视角，建议拆分为多张不同视图输入，而非输入一张包含多视角的图 |
-| 宫格图参考，建议输入多少个分镜 | * 多宫格目前更适用于 15 个以下分镜 |\
-|  | * 推荐火柴人/线稿分镜，不推荐在分镜图上写过多文字 |
+| 不同视角主体图的输入效果差异 | 1-5 主体，「单视图」「多视图」均可 | \
+|  | 超过 5 主体，「单视图」效果较稳定；如需输入多视角，建议拆分为多张不同视图输入，而非输入一张包含多视角的图 |
+| 宫格图参考，建议输入多少个分镜 | 多宫格目前更适用于 15 个以下分镜 | \
+|  | 推荐火柴人/线稿分镜，不推荐在分镜图上写过多文字 |
 | 白模参考，建议粗粒度还是细粒度 |  简单建模（粗粒度）参考效果较好，建议仅用简单几何体拼接表示人物/物体/动物等 |
 | 视频编辑，建议输入多长的视频 |   20s 以内效果较好；更长时长稳定性下降、可能需要抽卡 |
 | 视频参考图编辑，建议输入多少张图 |   1-5 张参考图效果较好；更多可尝试 6-8 张，但稳定性下降、可能需要抽卡 |
@@ -151,23 +151,10 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 <span id="prompt-basic"></span>
 ## 基础写作
 
-**`（R2V）素材指代`**
-
-明确每个图/视频/音频的编号（按照上传顺序）与用途（谁是形象、谁是音色、谁是动作、谁是场景...）。
-
-**`一句话概述`**
-
-主体 + 地点 + 事件 + 题材/风格 + 特殊运镜...
-
-**`具体情节描述`**
-
-镜头顺序/时间轴（均可）：用时间戳或「镜头 N」切分，逐段描述画面具体内容、运镜、动作、台词、音效等，尽量使用正向描述。
-
-反向描述支持：字幕、音频控制，比如「不要字幕」、「不要 bgm」。
-
-**`结尾`**
-
-补充说明一些贯穿始终的画面细节，比如机位/运镜，环境/场景，声音，氛围等。
+- **（R2V）素材指代**：明确每个图/视频/音频的编号（按照上传顺序）与用途（谁是形象、谁是音色、谁是动作、谁是场景...）。
+- **一句话概述**：主体 + 地点 + 事件 + 题材/风格 + 特殊运镜...
+- **具体情节描述**：镜头顺序/时间轴（均可）：用时间戳或「镜头 N」切分，逐段描述画面具体内容、运镜、动作、台词、音效等，尽量使用正向描述。反向描述支持：字幕、音频控制，比如「不要字幕」、「不要 bgm」。
+- **结尾**：补充说明一些贯穿始终的画面细节，比如机位/运镜，环境/场景，声音，氛围等。
 
 ```Plain Text
 写实自然纪录片风格，电影级真实光影，温暖的午后, 在森林草坡上, 一只圆滚滚的熊猫幼崽从坡上滚下来.
@@ -180,7 +167,7 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 低机位，轻微手持感，轻微跟随熊猫向右下方移动。景深自然，前景草叶轻微虚化，熊猫主体清晰，背景树林柔和虚化。自然环境音，风声、熊猫滚动时轻微柔软的扑通声, 整体温暖、真实、自然。
 ```
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_000_panda-cub-basic.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_000_panda-cub-basic.mp4)
 
 <span id="prompt-basic-reference"></span>
 ### 参考类（多素材映射）
@@ -283,11 +270,11 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 
   多宫格分镜 badcase 示例：
 
-![img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png)
+![img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_009_XAnedIcrLoYcTOxTbvccxrKznfh.png)
 
-![img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png)
+![img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_010_P4uodRd1VoGtlKxa3rccsEHonTd.png)
 
-![img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png)
+![img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_011_FLdHd8tNgoJaW2x2woccLQ67nnc.png)
 
 - **prompt 避免前后矛盾**：注意避免 prompt 前后矛盾或运镜、运动设计不合理等问题。
 - **宫格图并不会严格对齐分镜内容**，视频会有一定自主性发挥，如需严格按照分镜图生成时，推荐使用多关键帧参考方式。
@@ -314,14 +301,14 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 【全景固定镜头】少女转身缓步走出画面，窗前只剩男子独自伫立，双手插兜望向漫天风雪，房间空旷寂静。
 ```
 
-![img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)
+![img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_001_D1WGdoTCUosz6Nxs5cRc9hgyn2b.png)
 
-![img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png)
+![img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_013_A8ZfdshHnorwKHxxn9vcJZ36n5P.png)
 
 - **概念分镜使用**：如果分镜是概念分镜或关键帧设计，可以直接简写 prompt。
   - 示例：*「按照分镜图的顺序，构建一个完整的故事剧情，运镜合理连贯」*
 
-    ![img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png)
+    ![img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_014_To54dlVwsoe0grxwLOxcoOKWnbG.png)
 
 <span id="prompt-advanced-keyframe"></span>
 ### 关键帧参考
@@ -330,19 +317,19 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 
 - 示例：「**以图片 1 至图片 7 的顺序作为关键帧**，在云海群山间，蓝粉长尾灵鱼凌空遨游，镜头缓缓推向依山而建的古镇，聚焦山顶古塔；画面一转进入雅致中式厅堂，灵鱼穿窗飞入，落入厅堂中央圆池悠然游动；最终视角切至幽暗古寺，白须老僧背对而立，静静凝望巨幅画框，画内正是厅堂与池中灵鱼，新国风浮世绘插画风格」
 
-![img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png)
+![img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_015_LmUsdFzCfoUVGsx1uoXcS51TnUg.png)
 
-![img_016_O6GfdOchEokX1WxachycYQO6n2c.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_016_O6GfdOchEokX1WxachycYQO6n2c.png)
+![img_016_O6GfdOchEokX1WxachycYQO6n2c.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_016_O6GfdOchEokX1WxachycYQO6n2c.png)
 
-![img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png)
+![img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_017_VaV5dOFvGouMVhxrL75cZ8DLncb.png)
 
-![img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png)
+![img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_018_RX5ydLzxmonwNrx0u8CcZ1GLnDg.png)
 
-![img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png)
+![img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_019_KO88dDOFsoPElXxQd6tcoUdXnKf.png)
 
-![img_020_V606dSWxgoGbp0x0brxcIgBsnic.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_020_V606dSWxgoGbp0x0brxcIgBsnic.png)
+![img_020_V606dSWxgoGbp0x0brxcIgBsnic.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_020_V606dSWxgoGbp0x0brxcIgBsnic.png)
 
-![img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png)
+![img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_021_Z5mBdYZqGoVRYpxMcA4c4whvnVa.png)
 
 <span id="diff-from-2-0"></span>
 ## 与 Seedance-2.0 的差异点
@@ -368,21 +355,21 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 本案例使用的输入参考图：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-ref-01.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v01-ref-01.png)
 
 |Seedance-2.0 生成 |Seedance-2.5 生成 |延长处理后 |
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v01-style-diff-03.mov) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v01-style-diff-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v01-style-diff-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v01-style-diff-03.mov) | \
 | | | | \
 |> 相同参考图与提示词下的 2.0 输出 |> 相同输入下的 2.5 输出，风格差异明显 |> 以 2.0 视频为延长任务输入并输出 MOV，风格保持一致 |
 
 输出静帧对比（左为 Seedance-2.0 输出，右为 Seedance-2.5 输出）：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-out-20.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-out-25.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v01-out-20.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v01-out-25.png)
 
 三帧画面对比：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v01-compare.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v01-compare.png)
 
 <span id="904c71d1"></span>
 ## 情绪过度响应（眼睛发光）
@@ -397,7 +384,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v02-emotion-glow-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v02-emotion-glow-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v02-emotion-glow-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v02-emotion-glow-02.mp4) | \
 | | | \
 |> 强烈情绪描述导致瞳孔发光 |> 约束正常人眼不发光并改用常规情绪词后恢复 |
 
@@ -407,7 +394,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 案例使用的参考素材，从左至右为图片 1（医院住院部走廊场景）、图片 2（高砚）、图片 3（周晚星）、图片 4（患者甲）：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v02-ref-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v02-ref-02.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v02-ref-03.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v02-ref-04.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-ref-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-ref-02.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-ref-03.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-ref-04.png)
 
 **优化前提示词**
 
@@ -437,7 +424,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 优化前输出中瞳孔发黄光的画面细节：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v02-effect.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-effect.png)
 
 <span id="abe0c5a7"></span>
 ## 角色对应错误
@@ -450,7 +437,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v03-role-mismatch-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v03-role-mismatch-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v03-role-mismatch-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v03-role-mismatch-02.mp4) | \
 | | | \
 |> 先出场角色被其他参考角色替换 |> 按首次出场顺序调整参考素材与编号后对应正确 |
 
@@ -460,11 +447,11 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 案例使用的参考素材（按优化后提示词中的图片编号排序，从左至右依次为图片 1-8）：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-people-03.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-people-02.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-people-01.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-people-03.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-people-02.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-people-01.png)
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-child-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-child-02.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-child-03.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-child-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-child-02.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-child-03.png)
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-scene-station.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v03-scene-bedroom.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-scene-station.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v03-scene-bedroom.png)
 
 **优化前提示词**
 
@@ -527,7 +514,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v04-text-spelling-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v04-text-spelling-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v04-text-spelling-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v04-text-spelling-02.mp4) | \
 | | | \
 |> 单词 DIHETAO 被错拼为 DIHERTAO |> 拆分为独立字母并要求按顺序出现后拼写正确 |
 
@@ -553,7 +540,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-before.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-after.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-before.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/seedance-2-5-prompt-guide/seedance25-tire-after.mp4) | \
 | | | \
 |> “稳健抓地”被错写为“稳键抓地” |> 将展示文字制成图片作为参考素材后正确 |
 
@@ -565,9 +552,9 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 案例二使用的参考素材，从左至右为图片 1（商品图）与参考图 2-4（三处展示文字的正确文案）：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/seedance-2-5-prompt-guide/seedance25-tire.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/seedance-2-5-prompt-guide/seedance25-tire.png)
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v04-ref-text-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v04-ref-text-02.jpg) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v04-ref-text-03.jpg)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v04-ref-text-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v04-ref-text-02.jpg) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v04-ref-text-03.jpg)
 
 **优化前提示词**
 
@@ -601,7 +588,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-02.mp4) | \
 | | | \
 |> 台词后复述词语并追加语气描述，输出出现字幕 |> 按“角色台词（情绪）：内容”格式拆分描述后无字幕 |
 
@@ -611,7 +598,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 案例一使用的参考素材，从左至右为图片 1（山神殿场景）、图片 2（林秀兰）、图片 3（周婆婆）、图片 4（人物参考）：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v05-ref-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v05-ref-02.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v05-ref-03.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v05-ref-04.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v05-ref-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v05-ref-02.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v05-ref-03.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v05-ref-04.png)
 
 **优化前提示词**（台词后复述词语并追加情绪、动作描述，诱发字幕）：
 
@@ -657,7 +644,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-04.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-06.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-04.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-06.mp4) | \
 | | | \
 |> 参考视频含字幕，输出跟随生成字幕 |> 更换无字幕参考视频后输出正常 |
 
@@ -665,7 +652,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 
 |含字幕的参考视频 |去除字幕后的参考视频 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-03.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v05-subtitle-05.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-03.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v05-subtitle-05.mp4) | \
 | | | \
 |> 案例二的原参考视频，自带字幕 |> 去除字幕后的参考视频 |
 
@@ -720,7 +707,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 |输入视频 |优化前（编辑输出） |优化后（参考生成输出） |
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v07-edit-duration-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v07-edit-duration-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v07-edit-duration-03.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v07-edit-duration-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v07-edit-duration-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v07-edit-duration-03.mp4) | \
 | | | | \
 |> 任务输入视频 |> 编辑输出比原视频短约 0.33 秒 |> 参考生成模式下时长精确 |
 
@@ -728,17 +715,17 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 |调整后的输入视频 |编辑输出 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v07-edit-duration-04.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v07-edit-duration-05.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v07-edit-duration-04.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v07-edit-duration-05.mp4) | \
 | | | \
 |> 输入帧数调整为 161 帧（6 秒 17 帧） |> 输出同为 6 秒 17 帧，时长一致 |
 
 在剪辑软件中查看视频时间码的示例：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v07-time-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v07-time-02.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v07-time-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v07-time-02.png)
 
 时间码放大细节：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v07-time-03.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v07-time-04.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v07-time-03.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v07-time-04.png)
 
 示例提示词
 
@@ -759,7 +746,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v08-complex-task-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v08-complex-task-06.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v08-complex-task-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v08-complex-task-06.mp4) | \
 | | | \
 |> 一次生成承担全部复杂要求，输出出现红色轨迹线 |> 拆解为参考任务与编辑任务后输出正常 |
 
@@ -772,7 +759,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 |第 1 步输入 |第 1 步输出 |第 2 步输入 |第 2 步输出 |
 |---|---|---|---|
-|![sd25-v08-trajectory-01.png](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v08-trajectory-01.png) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v08-complex-task-03.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v08-complex-task-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v08-complex-task-06.mp4) | \
+|![sd25-v08-trajectory-01.png](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v08-trajectory-01.png) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v08-complex-task-03.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v08-complex-task-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v08-complex-task-06.mp4) | \
 | | | | | \
 |> 带轨迹标注的图片素材 |> 参考任务生成的帽子飞行动画 |> 待编辑的原视频（含红色轨迹标注），并以第 1 步的输出作为参考素材 |> 编辑任务输出，完成帽子佩戴效果 |
 
@@ -807,7 +794,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 |输入视频 |优化前（编辑输出） |优化后（参考生成输出） |
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v09-edit-aspect-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v09-edit-aspect-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v09-edit-aspect-03.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v09-edit-aspect-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v09-edit-aspect-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v09-edit-aspect-03.mp4) | \
 | | | | \
 |> 任务输入视频 |> 编辑填充新画幅，画面内容与时序不一致 |> 参考生成并补充剧情描述后内容一致 |
 
@@ -858,11 +845,11 @@ Shift + Enter 换行
 
 案例使用的输入图片，从左至右为原始高分辨率参考图、指纹状纹理特写与调整分辨率后的参考图：
 
-![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v10-fingerprint-01.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v10-fingerprint-02.png) ![](https://arkdocs.tos-cn-beijing.volces.com/images/video-generation/sd25-v10-fingerprint-03.png)
+![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v10-fingerprint-01.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v10-fingerprint-02.png) ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v10-fingerprint-03.png)
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v10-fingerprint-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-v10-fingerprint-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v10-fingerprint-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-v10-fingerprint-02.mp4) | \
 | | | \
 |> 高分辨率参考图引发指纹状纹理 |> 调整输入图片分辨率不超过输出分辨率后不再出现 |
 
@@ -885,7 +872,7 @@ Shift + Enter 换行
 
 |优化前 |优化后（方案一：提示词约束） |优化后（方案二：后期编辑） |
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a01-bgm-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a01-bgm-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a01-bgm-03.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a01-bgm-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a01-bgm-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a01-bgm-03.mp4) | \
 | | | | \
 |> 已写明禁止背景音乐，特效音仍被生成为背景音乐 |> 穷举音乐类同义词并在提示词首尾重复音频约束，仅保留角色人声 |> 后期分离人声并移除非人声部分（含音效） |
 
@@ -931,7 +918,7 @@ Audio: ONLY faint crickets and light wind at a low constant level, unchanged fro
 
 |翻译任务的输入视频 |优化前 |优化后 |
 |---|---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a02-audio-translate-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a02-audio-translate-02.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a02-audio-translate-03.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a02-audio-translate-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a02-audio-translate-02.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a02-audio-translate-03.mp4) | \
 | | | | \
 |> 多角色原语言视频 |> 翻译后残留原语言、角色声线串位 |> 按角色提供完整台词与时间轴后正常 |
 
@@ -967,7 +954,7 @@ Audio: ONLY faint crickets and light wind at a low constant level, unchanged fro
 
 |优化前 |优化后 |
 |---|---|
-|[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a03-ripple-noise-01.mp4) |[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-a03-ripple-noise-02.mp4) | \
+|[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a03-ripple-noise-01.mp4) |[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-a03-ripple-noise-02.mp4) | \
 | | | \
 |> 音频出现水波纹噪声 |> 移除提示词中水、波浪、回音相关描述后噪声减少 |
 
@@ -1012,54 +999,54 @@ prompt：以白模参考视频 `<video1>` 作为整支视频唯一的运镜、�
 
 **输入：视频、图**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_001_video-1.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_001_video-1.mp4)
 video1
 
-![img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png)
+![img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_022_AjpddkViSolsPfxJTv7c9uDEnCe.png)
 
 2pic
 
-![img_023_KTDddO41Vod4W1xxY2icesjzn0f.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_023_KTDddO41Vod4W1xxY2icesjzn0f.png)
+![img_023_KTDddO41Vod4W1xxY2icesjzn0f.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_023_KTDddO41Vod4W1xxY2icesjzn0f.png)
 
 3pic
 
-![img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png)
+![img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_024_A8AcdIHcQolmt7xFxTTcAhHonsb.png)
 
 4pic
 
-![img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg)
+![img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_025_FLzjd3zABo9HmqxDVEIcRwKZnLf.jpg)
 
 5pic
 
 **输入：视频、图（续）**
 
-![img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png)
+![img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_026_HFQid7k5AovyMhxXJcHcZc96nOc.png)
 
 6pic
 
-![img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png)
+![img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_027_J6vWd5GW0oH8LYxYXhYceCvxnVj.png)
 
 7pic
 
-![img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg)
+![img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_028_F0pkdLxQVok07Ax1Ge9cbDP5nxc.jpg)
 
 8pic
 
-![img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png)
+![img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_029_Ol7PdZ0choM5KRxCNaZcJBrDn2g.png)
 
 9pic
 
-![img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png)
+![img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_030_S0XidqVTDoTVw0xFaiIcsvY4nAe.png)
 
 10pic
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_002_10.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_002_10.mp4)
 
 同步对比视频：
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_003_8%E6%9C%883%E6%97%A5%281%29.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_003_8%E6%9C%883%E6%97%A5%281%29.mp4)
 
 <span id="fine-whitemodel"></span>
 #### 细粒度白模
@@ -1075,15 +1062,15 @@ video1
 
 **输入：视频**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_004_%E5%81%B7%E6%84%9F%E5%BE%88%E9%87%8D.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_004_%E5%81%B7%E6%84%9F%E5%BE%88%E9%87%8D.mp4)
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_005_seedance25-cyberpunk-rooftop-raccoon-render-6s-720p-20260804-baseline-run01_cgt-20260804112511-lpq4w.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_005_seedance25-cyberpunk-rooftop-raccoon-render-6s-720p-20260804-baseline-run01_cgt-20260804112511-lpq4w.mp4)
 
 **高难度白模预演**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_006_%E9%A3%9E%E8%88%B9-594%E9%9F%B3%E4%B9%90.mov)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_006_%E9%A3%9E%E8%88%B9-594%E9%9F%B3%E4%B9%90.mov)
 
 > 复杂 3D 白模的结构与镜头调度逐帧承接，渲染出成片质感。
 
@@ -1120,25 +1107,25 @@ image4: 主体 2 (老奶奶) 角色外观参考。
 
 **输入：图**
 
-![img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png)
+![img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_031_GDwhdxBqTooHB9xSGIpcQNz2nDb.png)
 
 image1
 
-![img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png)
+![img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_032_RkIdd31hTo7VtBxs5ZacIQY4nhH.png)
 
 image2
 
-![img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png)
+![img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_033_SAkwdVijHoYqmzxxvtncFt9pnsg.png)
 
 image3
 
-![img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png)
+![img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_034_ZdDydqSsIoiTbbx0na3cTYLanPg.png)
 
 image4
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_007_%E5%AE%88%E6%8A%A4%E6%9C%BA%E5%99%A8%E4%BA%BA_%E7%81%AB%E7%AE%AD%E5%8F%91%E5%B0%84_30s.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_007_%E5%AE%88%E6%8A%A4%E6%9C%BA%E5%99%A8%E4%BA%BA_%E7%81%AB%E7%AE%AD%E5%8F%91%E5%B0%84_30s.mp4)
 
 <span id="keyframe-reference"></span>
 ### 关键帧参考
@@ -1159,35 +1146,35 @@ image4
 
 **输入：图**
 
-![img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png)
+![img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_035_F1jNda7EvoU6s8xZOu6c3OW6ngg.png)
 
 图片 1
 
-![img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png)
+![img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_036_N5M0du2QZoBTRTxltFYcmgnCnsb.png)
 
 图片 2
 
-![img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png)
+![img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_037_F38XdqrFkokBhRxHyA0caAnCnmc.png)
 
 图片 3
 
 **输入：图（续）**
 
-![img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png)
+![img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_038_Oj26dVH9Po2wSzxHmp2cGRjcnTf.png)
 
 图片 4
 
-![img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png)
+![img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_039_NJ6rdj0RcoiL8ExidO7cWlLznvj.png)
 
 图片 5
 
-![img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png)
+![img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_040_FKETdT9WroMFs6xgJa1cl4lWnEf.png)
 
 图片 6
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_008_pixel_cgt-20260805221932-s8jkr.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_008_pixel_cgt-20260805221932-s8jkr.mp4)
 
 <span id="edit-examples"></span>
 ## 编辑视频
@@ -1203,11 +1190,11 @@ image4
 
 **输入：视频**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_009_%E5%AF%B9%E9%95%9C%E5%90%AB%E6%B3%AA%E5%87%9D%E8%A7%86.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_009_%E5%AF%B9%E9%95%9C%E5%90%AB%E6%B3%AA%E5%87%9D%E8%A7%86.mp4)
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_010_20260803T215035_2614ad0b51c3_%E8%A1%A8%E6%83%85%E5%8F%98%E5%8C%96.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_010_20260803T215035_2614ad0b51c3_%E8%A1%A8%E6%83%85%E5%8F%98%E5%8C%96.mp4)
 
 <span id="video-refimage-edit"></span>
 ### 视频参考图编辑
@@ -1226,26 +1213,26 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 
 **输入：视频、图**
 
-![img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png)
+![img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_041_TEd5dsNe8oQ8zAxxygRcgnqAnug.png)
 
 图片 1
 
-![img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png)
+![img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_042_AEsxdxoL2oCC5CxHuvMcSnoLnab.png)
 
 图片 2
 
 **输入：视频、图（续）**
 
-![img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png)
+![img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_043_Z0shdkGCbo0aTFxxJrfcN1h7n4d.png)
 
 图片 3
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_011_reference1.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_011_reference1.mp4)
 视频 1
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_012_output.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_012_output.mp4)
 
 <span id="video-audio-edit"></span>
 ### 视频音频编辑
@@ -1256,11 +1243,11 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 
 **输入：视频**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_013_30%E7%A7%92%E5%8A%A8%E6%BC%AB%E7%8B%AC%E7%99%BD.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_013_30%E7%A7%92%E5%8A%A8%E6%BC%AB%E7%8B%AC%E7%99%BD.mp4)
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_014_%E5%8A%A8%E6%BC%AB%E4%B8%AD%E6%96%87%E8%BE%93%E5%87%BA.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_014_%E5%8A%A8%E6%BC%AB%E4%B8%AD%E6%96%87%E8%BE%93%E5%87%BA.mp4)
 
 <span id="other-examples"></span>
 ## 其他
@@ -1280,15 +1267,15 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 
 **输入：视频**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_015_0615_%E5%8F%91%E8%8A%BD.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_015_0615_%E5%8F%91%E8%8A%BD.mp4)
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_016_seedance25-extend-bee-pollination-5s-720p-mov-20260803-baseline-run01_cgt-20260803215229-28wbd.mov)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_016_seedance25-extend-bee-pollination-5s-720p-mov-20260803-baseline-run01_cgt-20260803215229-28wbd.mov)
 
 拼接后的视频：
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_017_8%E6%9C%883%E6%97%A5.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_017_8%E6%9C%883%E6%97%A5.mp4)
 
 > 注意观察第 15s 附近，没有拼接痕迹
 
@@ -1303,45 +1290,45 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 
 **输入：图**
 
-![img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg)
+![img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_044_YmwkduFMtopY2zxd5WxcgISrnCd.jpg)
 
 图片 1
 
-![img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg)
+![img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_045_JRY2dVlgMohjLWxPTsUcosBbneb.jpg)
 
 图片 2
 
-![img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg)
+![img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_046_HJDQdOr6IoxSIdxqHItc1NvKn8t.jpg)
 
 图片 3
 
 **输入：图（续）**
 
-![img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg)
+![img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_047_MEbKdxSqxoCRuSxcC5QcBOyrnWf.jpg)
 
 图片 4
 
-![img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg)
+![img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_048_VhAtdRoM5osPffxjKuZcrpHInde.jpg)
 
 图片 5
 
-![img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg)
+![img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_049_Rp2Sdg6OUosVCKxsnjMcGC3Anhh.jpg)
 
 图片 6
 
 **输入：图（续）**
 
-![img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg)
+![img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_050_ScYudGz7So5oHoxJp8Icsk94nRc.jpg)
 
 图片 7
 
-![img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg)
+![img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/img_051_MLVNdsa65oMMAYxdVouc7pysndb.jpg)
 
 图片 8
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_018_8282ec97-0d00-4a2f-9896-9c1d88c600bc.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_018_8282ec97-0d00-4a2f-9896-9c1d88c600bc.mp4)
 
 <span id="video-transition"></span>
 ### 视频无缝转场
@@ -1352,15 +1339,15 @@ AI 特效仅做环境和质感强化：风吹衣摆、轻雾、接触点少量�
 
 **输入：视频**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_019_1.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_019_1.mp4)
 视频 1
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_020_2.mp4)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_020_2.mp4)
 视频 2
 
 **输出**
 
-[视频](https://arkdocs.tos-cn-beijing.volces.com/videos/video-generation/sd25-pe/vid_021_%E7%A7%AF%E6%9C%A8%E8%BD%AC%E5%9C%BA%E8%A7%86%E9%A2%91.mov)
+[视频](https://asset.ark-doc-resources.cn/videos/video-generation/sd25-pe/vid_021_%E7%A7%AF%E6%9C%A8%E8%BD%AC%E5%9C%BA%E8%A7%86%E9%A2%91.mov)
 
 <span id="summary"></span>
 # 总结

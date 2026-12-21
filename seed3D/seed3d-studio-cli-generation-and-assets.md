@@ -8,6 +8,55 @@
 
 命令直接以 `s3dcli` 开头，无需添加 `studio`、`console` 或 `generation` 前缀。已安装版本的参数可通过 `s3dcli COMMAND --help` 核对。
 
+## 项目管理
+
+Console 用户可以按名称搜索自己的项目，再按 ID 改名或删除。先运行 `s3dcli project --help` 确认已安装的版本包含这些命令。Agent 的 `project show` 仍只查看当前会话绑定的项目。
+
+```Bash
+s3dcli project list
+s3dcli project list --keyword <KEYWORD> --limit 20
+s3dcli project list --keyword <KEYWORD> --limit 20 --cursor <NEXT_CURSOR>
+```
+
+将整个占位符替换为实际值。`--keyword` 按项目标题的部分文字搜索，最多 128 个字符。`--limit` 默认 50，范围 1–100。结果在 `result.items` 中；如果有 `result.next_cursor`，用同一账号和关键词继续翻页。
+
+从目标条目的 `project.project_id` 复制 ID，替换 `<PROJECT_ID>`，不要用项目名称代替。同名项目请先核对 ID。
+
+```Bash
+s3dcli project rename <PROJECT_ID> --title "<NEW_TITLE>"
+```
+
+新名称去除首尾空白后须为 1–256 个字符，不含控制字符。成功时，`result.project` 返回该项目的新名称和 ID。
+
+```Bash
+s3dcli project delete <PROJECT_ID> --yes
+```
+
+请确认目标 ID 后再传 `--yes`；不传不会删除。成功时 `result.project_id` 是被删除的项目 ID。若写入超时，应先重新查询项目状态，再决定是否重试。
+
+## 模型分享管理
+
+对应网页「我的分享」，仅限 Console 用户管理自己的已有模型分享。先用 `s3dcli share --help` 确认安装版本支持。
+
+```Bash
+s3dcli share list
+s3dcli share list --limit 20 --cursor <NEXT_CURSOR>
+s3dcli share show <ASSET_ID>
+```
+
+将整个占位符替换为实际值。`share list` 的 `--limit` 默认 20，范围 1–50；结果在 `result.items`，每项包含 `asset_id`、`title`、`create_time`、`share_token`、`availability`。仅有效分享（`availability=Active`）还会包含 `url`。若有 `result.next_cursor`，使用同一站点和账号继续翻页。
+
+有效分享的 `availability` 为 `Active`，复制列表条目的 `url` 或详情的 `result.share.url` 即可得到已有分享链接。命令输出链接，不写入系统剪贴板。被平台下架时为 `Blocked`，不返回 `url`；未分享时详情的 `result.share` 为 `null`。`result.shareable` 表示资产是否允许分享，不代表已经分享。查询不会创建或重新开启分享。
+
+从列表复制要关闭的模型 `asset_id`，执行：
+
+```Bash
+s3dcli share revoke <ASSET_ID> --yes
+s3dcli share show <ASSET_ID>
+```
+
+关闭分享必须传 `--yes`，成功时返回 `result.asset_id` 和 `result.revoked=true`。关闭后原链接失效，模型资产仍保留。若结果未知，先用 `share show` 核实状态再决定是否重试。以上命令不支持托管 Agent 会话。
+
 ## 模型与推理接入点
 
 ### `models list`
@@ -34,6 +83,36 @@ s3dcli models list
 此命令不接受模型名或 EP ID，不能只开通某一个模型。登录、查询和生成命令都不会自动执行开通。
 
 输出同样位于 `result.items`。退出码 `0` 或 `ok=true` 表示这次请求成功，不表示每个模型已经可用：逐项检查 `status`、`endpoint_status`、`model_service_state` 及错误信息。仅有 `endpoint_id` 或绑定状态 `Success` 不足以判断就绪；模型服务可用、EP 为 `Running`、绑定为 `Success` 且没有错误时，才可据此判断该项就绪。遇到 `Creating`、`ModelPending` 等中间状态继续用 `models list` 查询。开通请求超时或结果未知时，也应先查询状态，再决定是否重新开通。
+
+### `models bind`
+
+仅限 Console 用户。先运行 `s3dcli models bind --help` 确认已安装版本支持该命令。它只为一个模型绑定已有接入点，不创建接入点，也不开通整组模型。
+
+从 `s3dcli models list` 复制目标模型的 `provider_model`，替换整个 `<PROVIDER_MODEL>`；将 `<ENDPOINT_ID>` 替换为同一账号下部署了该模型的目标接入点 ID。先只做校验：
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID> --check-only
+```
+
+退出码 0 表示已取得校验结果。若 `result.passed` 为 `false`，查看 `result.checks` 了解原因。只校验时不会写入，`--replace` 不生效。
+
+若 `result.passed` 为 `true`，查看 `result.current_endpoint_id`，选择以下一条命令。若该字段没有值，模型尚未绑定（`models list` 中该模型也没有 `endpoint_id`），可执行首次绑定：
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID>
+```
+
+模型已有绑定时，将 `<CURRENT_ENDPOINT_ID>` 替换为校验返回的 `result.current_endpoint_id`：
+
+```Bash
+s3dcli models bind --provider-model <PROVIDER_MODEL> --endpoint-id <ENDPOINT_ID> --replace <CURRENT_ENDPOINT_ID>
+```
+
+执行绑定命令时，校验未通过会返回 `ENDPOINT_VERIFICATION_FAILED`；当前绑定与预期不符会返回 `MODEL_ENDPOINT_STATE_CONFLICT`。这两种情况均以非零退出码结束，不写入绑定。
+
+运行 `s3dcli models list`，核对该模型的 `endpoint_id` 是否已变为目标 ID。若写入超时或遇到冲突，也应先查询当前绑定，不要直接重试。
+
+更换后，已提交的生成任务仍使用原接入点。更换绑定不会删除原接入点，也不会停止其计费。
 
 ## 图片与 3D 生成
 

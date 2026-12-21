@@ -61,12 +61,14 @@ Seed3D Studio 支持生成图片、构建 3D 模型和管理生成资产。可�
 |---|---|---|
 |登录、检查状态、验证访问、退出 |`auth login`、`auth status`、`auth verify`、`auth logout` |[身份与配置](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-auth-and-configuration) |
 |查看帮助和版本 |`help`、`version` |[身份与配置](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-auth-and-configuration) |
-|查看模型和开通整组模型 |`models list`、`models activate` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
+|查看模型、开通整组模型或为单个模型绑定已有接入点 |`models list`、`models activate`、`models bind` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
+|搜索、重命名或删除自己的项目 |`project list`、`project rename`、`project delete` |[项目管理](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#project-management) |
 |从文字或参考图生成图片 |`image submit` |[图片生成示例](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#image-submit) |
 |从单张图片生成 3D 模型，或用同一物体的多个视角生成 Seed3D\-3.0 模型 |`3d submit` |[单图和多视角输入示例](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#3d-submit) |
 |批量提交图片、3D 或 SimReady |`batch submit` |[批量提交](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-batch) |
 |查询生成任务 |`task list`、`task show` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
 |浏览、查看和下载生成资产 |`asset list`、`asset show`、`asset download` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
+|查看我的分享、获取已有链接或关闭分享 |`share list`、`share show`、`share revoke` |[模型分享管理](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#model-shares) |
 |从文字连续生成图片和 3D |`+text-to-3d` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
 |查看 SimReady 参数、提交构建 |`simready schema`、`simready submit` |[SimReady](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-simready) |
 |查找、查看和取消 SimReady 任务 |`simready task list`、`simready task show`、`simready task cancel` |[SimReady](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-simready) |

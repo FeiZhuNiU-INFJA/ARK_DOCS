@@ -5,7 +5,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/FeiZhuNiU-INFJA/ARK_DOCS?style=flat&label=Stars)](https://github.com/FeiZhuNiU-INFJA/ARK_DOCS/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/FeiZhuNiU-INFJA/ARK_DOCS?style=flat&label=Forks)](https://github.com/FeiZhuNiU-INFJA/ARK_DOCS/forks)
 
-ARK_DOCS 把火山引擎的官方文档按产品整理成 Markdown，方便开发者和 Agent 在本地查阅。仓库收录了 Managed Agents 的接入指南和 API 参考，也涵盖 Seedance 视频生成、Seedream 图像生成、Seed3D 建模、豆包音频生成和语音合成，以及 [AI MediaKit 媒体后处理](ai-mediakit/README.md)。
+本仓库的文档统一面向 Agent，按主题命名，供 Agent 在本地检索和引用。仓库收录了 Managed Agents 的接入指南和 API 参考，也涵盖 Seedance 视频生成、Seedream 图像生成、Seed3D 建模、豆包音频生成和语音合成，以及 [AI MediaKit 媒体后处理](ai-mediakit/README.md)。
 
 ## 怎么用
 
@@ -15,6 +15,8 @@ ARK_DOCS 把火山引擎的官方文档按产品整理成 Markdown，方便开�
 
 - “只更新 Seedance 的文档。”
 - “查一下方舟 Managed Agents 怎么接入飞书机器人。”
+
+开发飞书机器人卡片时，可查阅[标签速查](MA/feishu_card_tags.md)或[飞书卡片官方文档全集](MA/feishu_cards/README.md)。
 
 ## 把工具接入自己的 Agent
 
@@ -34,6 +36,8 @@ ARK_DOCS 把火山引擎的官方文档按产品整理成 Markdown，方便开�
 python3 scripts/sync_ma_docs.py
 python3 scripts/sync_ma_docs.py --api-reference
 python3 scripts/sync_lark_channel_docs.py
+python3 scripts/sync_feishu_card_tags.py
+python3 scripts/sync_feishu_card_docs.py
 python3 scripts/sync_seed_docs.py
 python3 scripts/sync_mediakit_skills.py
 python3 scripts/sync_seed3d_api.py
@@ -41,4 +45,4 @@ python3 scripts/sync_seed3d_api.py
 
 最后一条需要已登录且有原文阅读权限的 `lark-cli`。生成工具按[来源清单](sources.json)同步；增补官方新页时，同时更新清单和产品索引。[MA 索引](MA/README.md)中的 BYOK 指南需另行核对飞书原文版本；飞书 Bot 权限说明需对照文末官方来源，再运行 `python3 scripts/check_feishu_bot_permissions.py`。
 
-最近更新：2026-12-17
+最近全量核对：2026-12-21

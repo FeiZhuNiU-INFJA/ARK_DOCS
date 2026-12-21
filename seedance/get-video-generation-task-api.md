@@ -18,7 +18,7 @@
 
 * > 视频 URL 有效期为 24 小时，请及时下载或转存。
 
-* > Seedance 2.5 系列模型生成的视频 URL 下载次数上限为 100 次。
+* > Seedance\-2.6 和 Seedance\-2.5 系列生成的视频 URL 下载次数上限为 100 次。
 
 ## 鉴权
 
@@ -70,7 +70,7 @@
 
 `content.last_frame_url`
 
-视频的尾帧图像 URL。有效期为 24 小时，请及时下载或转存。 Seedance 2.5 系列模型生成的视频 URL 下载次数上限为 100 次。
+视频的尾帧图像 URL。有效期为 24 小时，请及时下载或转存。 Seedance\-2.6 和 Seedance\-2.5 系列生成的尾帧图像 URL 下载次数上限为 100 次。
 
 说明：[创建视频生成任务](https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api) 时设置 `"return_last_frame": true` 时，会返回该参数。
 
@@ -78,7 +78,7 @@
 
 `content.video_url`
 
-生成视频的 URL。有效期为 24 小时，请及时下载或转存。 Seedance 2.5 系列模型生成的视频 URL 下载次数上限为 100 次。
+生成视频的 URL。有效期为 24 小时，请及时下载或转存。 Seedance\-2.6 和 Seedance\-2.5 系列生成的视频 URL 下载次数上限为 100 次。
 
 推荐配置火山引擎 TOS 提供的数据订阅功能，将您的模型推理产物自动转存到自己的 TOS 桶中，便于长期备份或二次加工。详细介绍请参见 [TOS 数据订阅](https://docs.volcengine.com/docs/torch-object-storage/data-subscription?lang=zh)。
 
@@ -104,9 +104,9 @@
 
 错误提示信息。任务成功时返回 `null`，任务失败时返回错误数据，错误信息具体参见 [错误处理](https://ark.volcengine.com/region:cn-beijing/docs/error-codes#common-error-codes-agent)。
 
-> **注意**
+> **说明**
 
-> Seedance 2.5 系列模型在特定的任务类型中，需排队等待到任务被消费时，才会返回报错信息。详情参考 [报错机制](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_error_handling)。
+> Seedance 2.6 和 Seedance 2.5 系列模型在特定的任务类型中，需排队等待到任务被消费时，才会返回报错信息。详情参考 [报错机制](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6#2.5_error_handling)。
 
 **code** `string`  |  错误码
 
@@ -140,6 +140,8 @@
 
 **模型支持**：
 
+* `Seedance 2.6`
+
 * `Seedance 2.5 系列`
 
 * `Seedance 2.0 系列`
@@ -150,6 +152,8 @@
 
 **模型支持**：
 
+* `Seedance 2.6`
+
 * `Seedance 2.5 系列`
 
 **priority** `integer`  |  执行优先级
@@ -157,6 +161,8 @@
 当前任务的执行优先级，与创建任务时设置的 `priority` 一致。取值范围为 0～9，数值越大，优先级越高。
 
 **模型支持**：
+
+* `Seedance 2.6`
 
 * `Seedance 2.5`
 
@@ -184,6 +190,8 @@
 
 **模型支持**：
 
+* `Seedance 2.6`
+
 * `Seedance 2.5 系列`
 
 * `Seedance 2.0 系列`
@@ -210,9 +218,9 @@
 
 模型生成视频消耗的 token 数量，可作为计费对账依据。
 
-> **注意**
+> **说明**
 
-> `Seedance 2.5 系列`和`Seedance 2.0 系列`模型存在最低 token 用量限制，如果实际 token 用量 ＜ 最低 token 用量，本字段会返回最低 token 用量，平台按最低 token 用量计费。
+> Seedance\-2.6、Seedance\-2.5 系列和 Seedance\-2.0 系列在输入包含视频时存在最低 token 用量限制。如果实际 token 用量低于最低 token 用量，本字段返回最低 token 用量，平台按该用量计费。
 
 **total_tokens** `integer`  |  总 token 数
 

@@ -208,7 +208,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 * `false`：不返回富文本 OCR 结果。
 
-> **注意**
+> **说明**
 
 * > 支持识别的字体范围，详见 [Seedream\-5.5 OCR 支持字体](https://ark.volcengine.com/region:cn-beijing/docs/ocr-supported-fonts)。
 
@@ -513,7 +513,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 指定生成图像的文件格式。可选值：`png`、`jpeg`。
 
-> **注意**
+> **说明**
 
 * > 图层拆分场景下，`output_format` 仅控制底图的输出格式，图层始终以 `png` 格式输出。
 
@@ -797,7 +797,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 > 例如 `[225, 442, 796, 1414]` 表示图层左上角坐标为 `(225, 442)`，右下角坐标为 `(796, 1414)`。
 
-> **使用 bounding_box.absolute 还原图层**
+> **说明**
 
 > 使用 `bounding_box.absolute` 可将输出图层还原到其在输出底图坐标系中的边界框区域。计算方式如下：
 
@@ -823,7 +823,7 @@ Seedream\-5.5 / 5.0\-pro / 5.0\-flash 在开启图层拆分模式时（`layer_de
 
 > 例如 `[220, 432, 777, 1000]` 表示：图层左边界距离底图左边界 22.0% 底图宽度，上边界距离底图上边界 43.2% 底图高度，右边界距离底图左边界 77.7% 底图宽度，下边界与底图下边缘对齐。
 
-> **使用 bounding_box.normalized 还原图层**
+> **说明**
 
 > 使用 `bounding_box.normalized` 可将输出图层还原到目标画布中的边界框区域。设目标画布的宽高为 `W × H`：
 

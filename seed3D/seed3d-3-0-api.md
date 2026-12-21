@@ -2,7 +2,7 @@
 
 > **提前接入说明：开通模型权限后，可用方舟 API Key 通过 HTTP 创建和查询任务。**
 >
-> [飞书原文](https://bytedance.larkoffice.com/wiki/I2TGwtVv4iILRPkq0XBcS0Mgnue) · 原文版本：936。保留正文、参数表和调用示例；插图保留说明，原图见飞书。
+> [飞书原文](https://bytedance.larkoffice.com/wiki/I2TGwtVv4iILRPkq0XBcS0Mgnue) · 原文版本：939。保留正文、参数表和调用示例；插图保留说明，原图见飞书。
 
 > 本文档面向 Seed3D 3.0 API 提前接入客户，说明说明模型能力和接口的请求参数、响应参数与使用限制。
 > **模型正式发布前，参数配置信息可能发生变动，最终以官网公开文档为准。**

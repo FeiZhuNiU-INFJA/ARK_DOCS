@@ -23,7 +23,7 @@ Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成
 1. 运行以下命令安装 Skill。
 
    ```bash
-   npx --yes skills@latest add "https://arkdocs.tos-cn-beijing.volces.com/skills/" \
+   npx --yes skills@latest add "https://asset.ark-doc-resources.cn/skills/" \
      --skill seed-audio-1-5-pe \
      --yes
    ```
@@ -35,7 +35,7 @@ Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成
    <你的提示词内容>
    ```
 
-# 新手入门
+## 新手入门
 
 帮助您快速完成第一次音频生成任务。
 
@@ -45,7 +45,7 @@ Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成
 
 **控制台**
 
-[video](https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-tutorial-video.mp4)
+[video](https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-tutorial-video.mp4)
 
 **1. 准备工作**
 
@@ -108,7 +108,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 在 [使用示例](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#basic-usage) 章节获取更多任务的调用示例。
 
-# 模型优势
+## 模型优势
 
 > 海量效果示例请访问 [控制台模型详情页](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-audio-1-5)
 
@@ -154,7 +154,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 * 可直接对接 Seedance 生成的视频，一站式完成视频生成和翻配。
 
-# 模型能力
+## 模型能力
 
 Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
@@ -164,27 +164,29 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
 > [双向流式语音合成 WebSocket](https://docs.volcengine.com/docs/6561/2550782?lang=zh)。
 
-|模型名称 | |Seed\-Audio\-1.5 |
-|---|---|---|
-|Model ID | |doubao\-seed\-audio\-1\-5\-261128 |
-|**任务类型** |[文生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#text-to-audio) |◉ |
-||[多模态参考生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#omni-reference-to-audio) |\* 音频参考（**TA2A**）：文本 + 音频<br><br>\* 图片参考（**TI2A**）：文本 + 图片<br><br>\* 视频参考（**TV2A**）：文本 + 视频<br><br>\* 音视频参考（**TAV2A**）：文本 + 音频 + 视频 |
-||[音频分轨](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#separate-audio) |◉ |
-||[视频翻配](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#dubbing-video) |◉ |
-|**语种与音色** |生成场景语种 |21 种（覆盖中 / 英 / 日 / 韩 / 泰 / 阿等主流海外市场） |
-||视频翻配语种 |30 种（源语言：中 / 英） |
-||方言口音 |支持英音 / 美音 / 印度英语等主流海外口音；不支持纯方言 |
-||多角色对白 |支持单 prompt 定义多角色，模型自动完成时序编排 |
-||副语言嵌入 |支持在语音中嵌入笑声 / 叹息 / 停顿等副语言表达 |
-||[长时音色一致性](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#speaker-preset) |支持音色注册，跨请求 / 长音频不漂移 |
-|**时间戳控制** |全要素时间控制 |支持人声、音效、BGM 整条时间线可控。可通过 prompt 精确设定音频总时长、语音开始与结束时间，以及音效 / BGM 的出现时机、持续时长与衔接节奏。 |
-|**输出规格** |输出音频时长 |单次 ≤ 6 min<br><br>（音频分轨：单条音轨 ≤ 6 min，多条音轨累计 ≤ 36 min） |
-||[输出音频格式](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#output-config) |wav / mp3 / pcm / ogg_opus |
-||[字幕产物](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#subtitles) |srt / jsonl |
-||[水印](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#watermark) |◉ |
-|**参考素材数量上限** | |图片 ≤ 1 张，视频 ≤ 1 段，音频 ≤ 6 段 |
+|模型 / 能力 |Seed\-Audio\-1.5 |
+|---|---|
+|**Model ID** |doubao\-seed\-audio\-1\-5\-261128 |
+|**任务类型**<br><br> **↳ ** [文生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#text-to-audio) |◉ |
+|**任务类型**<br><br> **↳ ** [多模态参考生音频](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#omni-reference-to-audio) |音频参考（**TA2A**）：文本 + 音频<br><br>图片参考（**TI2A**）：文本 + 图片<br><br>视频参考（**TV2A**）：文本 + 视频<br><br>音视频参考（**TAV2A**）：文本 + 音频 + 视频 |
+|**任务类型**<br><br> **↳ ** [音频分轨](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#separate-audio) |◉ |
+|**任务类型**<br><br> **↳ ** [视频翻配](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#dubbing-video) |◉ |
+|**语种与音色**<br><br> **↳ 生成场景语种** |21 种 |
+|**语种与音色**<br><br> **↳ 视频翻配语种** |30 种 |
+|**语种与音色**<br><br> **↳ 方言口音** |支持英音 / 美音 / 印度英语等主流海外口音；不支持纯方言 |
+|**语种与音色**<br><br> **↳ 多角色对白** |支持单 prompt 定义多角色，模型自动完成时序编排 |
+|**语种与音色**<br><br> **↳ 副语言嵌入** |支持在语音中嵌入笑声 / 叹息 / 停顿等副语言表达 |
+|**语种与音色**<br><br> **↳ ** [长时音色一致性](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#speaker-preset) |支持音色注册，跨请求 / 长音频不漂移 |
+|**时间戳控制**<br><br> **↳ 全要素时间控制** |支持人声、音效、BGM 整条时间线可控。可通过 prompt 精确设定音频总时长、语音开始与结束时间，以及音效 / BGM 的出现时机、持续时长与衔接节奏。 |
+|**输出规格**<br><br> **↳ 输出音频时长** |单次 ≤ 6 min |
+|**输出规格**<br><br> **↳ ** [输出音频格式](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#output-config) |wav / mp3 / pcm / ogg_opus |
+|**输出规格**<br><br> **↳ ** [字幕产物](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#subtitles) |srt / jsonl |
+|**输出规格**<br><br> **↳ ** [水印](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#watermark) |◉ |
+|**参考素材数量上限** |图片 ≤ 1 张，视频 ≤ 1 段，音频 ≤ 6 段 |
 
-# 任务类型速查
+◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
+
+## 任务类型速查
 
 下表汇总 4 类任务的判定规则与输入输出，帮助您快速定位所属场景；各任务的介绍、效果预览、调用代码与注意事项详见下方 [使用示例](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#basic-usage) 章节。
 
@@ -192,20 +194,20 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
 > Seed\-Audio\-1.5 通过 **`content`****数组中素材的****`role`****字段** 区分任务类型，`role` 必须为每个素材显式指定，不提供默认值；同一次调用只能对应一种任务，混用不同任务的 `role` 会返回参数错误。
 
-|任务类型 |判定规则(`content[].role`) |输入 |输出 |
+|任务类型 |判定规则(**content[].role**) |输入 |输出 |
 |---|---|---|---|
 |[文生音频](https://docs.volcengine.com/docs/82379/2862262#text-to-audio) |只传提示词（`type=text`），不传参考素材，不涉及 `role` |提示词 |1 段音频<br><br>可选: 字幕（srt 句级 / jsonl 字级） |
-|[多模态参考生音频](https://docs.volcengine.com/docs/82379/2862262#omni-reference-to-audio) |参考素材的 `role` 按类型设为 `reference_audio` / `reference_image` / `reference_video` |提示词 + 以下 4 种参考素材组合之一:<br><br>\* 1 张图片<br><br>\* 1 段视频<br><br>\* ≤6 段音频<br><br>\* 1 段视频 + ≤6 段音频 |1 段音频<br><br>可选: 字幕（srt 句级 / jsonl 字级）<br><br>可选: 配音视频（仅 TV2A / TAV2A） |
+|[多模态参考生音频](https://docs.volcengine.com/docs/82379/2862262#omni-reference-to-audio) |参考素材的 `role` 按类型设为 `reference_audio` / `reference_image` / `reference_video` |提示词 + 以下 4 种参考素材组合之一:<br><br>1 张图片<br><br>1 段视频<br><br>≤6 段音频<br><br>1 段视频 + ≤6 段音频 |1 段音频<br><br>可选: 字幕（srt 句级 / jsonl 字级）<br><br>可选: 配音视频（仅 TV2A / TAV2A） |
 |[音频分轨](https://docs.volcengine.com/docs/82379/2862262#separate-audio) |音频的 `role` 设为 `separate_audio` |提示词 + 1 段音频 |多条音轨(最多 6 条) |
 |[视频翻配](https://docs.volcengine.com/docs/82379/2862262#dubbing-video) |视频的 `role` 设为 `dubbing_video` |1 段视频(+ `dubbing_config` 指定目标语种) |1 段音频<br><br>可选: 源语言与目标语言字幕（srt 与 jsonl 均为句级）<br><br>可选: 配音视频 |
 
-# 使用示例
+## 使用示例
 
-## 文生音频
+### 文生音频
 
 通过提示词描述目标内容，生成一段包含人声、背景音乐、音效与环境声的完整音频。适合旁白、广告、广播剧等从零创作场景。也可以单独生成纯音乐或环境音效。
 
-> **注意**
+> **说明**
 
 > 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
@@ -215,7 +217,7 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
 |输入：文本 |输出：音频 |
 |---|---|
-|音频以悠长线条合成器开始，电子鼓组进入……（完整提示词见下方代码） |[audio](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-t2a-cn.wav)<br> |
+|音频以悠长线条合成器开始，电子鼓组进入……（完整提示词见下方代码） |[audio](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-t2a-cn.wav)<br> |
 
 **Curl**
 
@@ -246,9 +248,9 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
   }'
 ```
 
-## 多模态参考生音频
+### 多模态参考生音频
 
-> **注意**
+> **说明**
 
 > 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
@@ -275,13 +277,13 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 * **用法 3｜结合参考音频替换视频音色**：在参考视频基础上叠加参考音频，按指定音色为视频重新配音，支持同语种参考与跨语种参考（如英语 → 墨西哥西语）。
 
-### 音视频参考（视频配音）
+#### 音视频参考（视频配音）
 
 以下展示音视频参考（TAV2A）示例：输入提示词、参考视频和参考音频，按参考音频的音色为视频配音。
 
 |输入：文本 |输入：视频、音频 |输出：视频、音频 |
 |---|---|---|
-|旁白必须绑定参考音频中的人物音色……（完整提示词见下方代码） |**参考视频**<br><br>[video](https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4)<br><br><br> <br><br>**参考音频**<br><br>[参考旁白音频](https://arkdocs.tos-cn-beijing.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav)<br> |**生成视频**<br><br>[video](https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-output-video.mp4)<br><br><br> <br><br>**生成音频**<br><br>[生成后的怀表旁白音频](https://arkdocs.tos-cn-beijing.volces.com/files/audio-generation/seed-audio-1-5-tav2a-output-audio.wav)<br> |
+|旁白必须绑定参考音频中的人物音色……（完整提示词见下方代码） |**参考视频**<br><br>[video](https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4)<br><br><br> <br><br>**参考音频**<br><br>[参考旁白音频](https://asset.ark-doc-resources.cn/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav)<br> |**生成视频**<br><br>[video](https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-tav2a-output-video.mp4)<br><br><br> <br><br>**生成音频**<br><br>[生成后的怀表旁白音频](https://asset.ark-doc-resources.cn/files/audio-generation/seed-audio-1-5-tav2a-output-audio.wav)<br> |
 
 **Curl**
 
@@ -299,14 +301,14 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
       {
         "type": "video_url",
         "video_url": {
-          "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4"
+          "url": "https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-tav2a-reference-video.mp4"
         },
         "role": "reference_video"
       },
       {
         "type": "audio_url",
         "audio_url": {
-          "url": "https://arkdocs.tos-cn-beijing.volces.com/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"
+          "url": "https://asset.ark-doc-resources.cn/files/audio-generation/seed-audio-1-5-tav2a-reference-audio.wav"
         },
         "role": "reference_audio"
       }
@@ -327,7 +329,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
   }'
 ```
 
-## 音频分轨
+### 音频分轨
 
 输入一段音频并用提示词指定拆分策略，输出人声、音效、背景音乐等最多 6 条音轨。适合二次剪辑、重新混音或后期处理场景。
 
@@ -343,7 +345,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 |输入：文本 |输入：音频 |输出：多条音轨 |
 |---|---|---|
-|请将这段音频分成三轨：所有人声和说话声一轨；所有背景音乐一轨；所有非音乐类音效一轨。 |[待分轨音频](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-input.wav)<br> |**人声**<br><br>[人声音轨](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-speaker.wav)<br><br><br> <br><br>**背景音乐**<br><br>[背景音乐音轨](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-bgm.wav)<br><br><br> <br><br>**非音乐类音效**<br><br>[非音乐类音效音轨](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-sfx.wav)<br> |
+|请将这段音频分成三轨：所有人声和说话声一轨；所有背景音乐一轨；所有非音乐类音效一轨。 |[待分轨音频](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-input.wav)<br> |**人声**<br><br>[人声音轨](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-speaker.wav)<br><br><br> <br><br>**背景音乐**<br><br>[背景音乐音轨](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-bgm.wav)<br><br><br> <br><br>**非音乐类音效**<br><br>[非音乐类音效音轨](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-sfx.wav)<br> |
 
 **Curl**
 
@@ -361,7 +363,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
       {
         "type": "audio_url",
         "audio_url": {
-          "url": "https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-input.wav"
+          "url": "https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-separate-zh-ac47febb38b0-input.wav"
         },
         "role": "separate_audio"
       }
@@ -374,13 +376,13 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
   }'
 ```
 
-## 视频翻配
+### 视频翻配
 
 输入一段带音轨的视频，模型克隆原说话人的音色、情绪与副语言特征，生成目标语言配音。配音时长匹配画面时间戳，翻配过程仅替换音轨、不修改画面，并支持输出源语言与目标语言字幕。适用于视频出海与多语种本地化场景。
 
 * **支持语种**：支持将中文或英文源视频翻配为 30 个目标语种。翻配时，通过 `dubbing_config.target_language` 指定目标语言，完整清单详见 [多语种支持](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5#language-support)。
 
-* **一键翻配 Seedance 视频**：支持直接翻配 [Doubao-Seedance-2.5 系列教程](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5) 系列模型生成的视频，复用同一个方舟 API Key，快速生成多语种配音版本。
+* **一键翻配 Seedance 视频**：支持直接翻配 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-and-2-6) 系列模型生成的视频，复用同一个方舟 API Key，快速生成多语种配音版本。
 
 > **说明**
 
@@ -398,7 +400,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 * **已有目标语言字幕**：使用 [按目标语言字幕配音](https://docs.volcengine.com/docs/82379/2862262#dub-with-custom-subtitle)。模型跳过翻译，直接按字幕文本和时间轴配音。
 
-### 自动翻译配音
+#### 自动翻译配音
 
 模型自动识别源视频中的中文或英文语音，将原文翻译为指定的目标语言，再按译文配音。该方式支持通过 `dubbing_config.glossaries` 传入术语词或热词列表（最多 20 个词对），保障品牌名、人名等专有名词的翻译与识别准确性。
 
@@ -408,7 +410,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 |输入：源视频 |输出：翻配视频、音频 |
 |---|---|
-|[video](https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4)<br> |[video](https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-output-fr.mp4)<br><br><br> <br><br>[audio](https://arkdocs.tos-cn-beijing.volces.com/audio/audio-generation/seed-audio-1-5-dubbing-output-fr.wav)<br> |
+|[video](https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4)<br> |[video](https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-dubbing-output-fr.mp4)<br><br><br> <br><br>[audio](https://asset.ark-doc-resources.cn/audio/audio-generation/seed-audio-1-5-dubbing-output-fr.wav)<br> |
 
 以下 cURL 示例将英语视频自动翻配为法语视频。
 
@@ -424,7 +426,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
       {
         "type": "video_url",
         "video_url": {
-          "url": "https://arkdocs.tos-cn-beijing.volces.com/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4"
+          "url": "https://asset.ark-doc-resources.cn/videos/audio-generation/seed-audio-1-5-dubbing-input-en.mp4"
         },
         "role": "dubbing_video"
       }
@@ -447,7 +449,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
   }'
 ```
 
-### 按目标语言字幕配音
+#### 按目标语言字幕配音
 
 通过 `dubbing_config.custom_subtitle` 传入一份目标语言字幕。模型跳过翻译，严格按照字幕文本和时间轴配音，不改写文本、不重排时间轴，也不自动压缩或调整语速。
 
@@ -474,7 +476,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 }
 ```
 
-### 配置人声增强
+#### 配置人声增强
 
 以上两种方式均支持通过 `dubbing_config.dialogue_enhancement` 开启人声增强（无额外计费）。人声增强会在保留背景音乐和环境氛围的前提下压低背景音，使配音人声相对背景更清晰、更突出。
 
@@ -496,7 +498,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 |`medium` |有人声时减弱背景，停顿时恢复背景 |人声与背景音乐或环境声明显竞争的素材 |
 |`high` |大幅压低背景，使人声最突出，但不完全移除背景 |街头、展会、活动现场等人声被噪声严重掩盖的素材 |
 
-## 引用固定音色
+### 引用固定音色
 
 在多模态参考生音频任务中，Seed\-Audio\-1.5 支持通过音色 ID 引用固定音色。
 
@@ -510,7 +512,7 @@ Seed\-Audio\-1.5 支持两类音色：
 
 * **自有音色**：通过 Files API 注册的音色文件，以 file ID 唯一标识，引用格式为 `file://<FILE_ID>`。
 
-### 使用预置音色
+#### 使用预置音色
 
 使用平台预置的精品音色，精品音色详情（speaker ID、试听样例等）请参考 [豆包语音合成模型 2.0 音色列表](https://docs.volcengine.com/docs/DoubaoVoice/Tonelist-1?lang=zh)。
 
@@ -524,7 +526,7 @@ Seed\-Audio\-1.5 支持两类音色：
 }
 ```
 
-### 使用自有音色
+#### 使用自有音色
 
 通过 Files API 注册自有音色，再在音频生成 API 请求中引用。
 
@@ -596,7 +598,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 
 * > 一次请求中，可同时使用预置音色与自有音色。注意音色也会占用参考音频的额度（音频 + 音色 ≤ 6 段）。
 
-## 输出配置
+### 输出配置
 
 通过 API 参数控制输出音频的格式、采样率、语音效果参数，以及是否输出成品视频、字幕文件和水印。
 
@@ -620,7 +622,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 }
 ```
 
-### 音频格式与采样率
+#### 音频格式与采样率
 
 通过以下参数控制输出音频的封装格式和采样率。
 
@@ -641,7 +643,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
    }
    ```
 
-### 语速、音量、音调
+#### 语速、音量、音调
 
 **文生音频**与**多模态参考生音频**任务，支持在 `audio_config` 中传入以下参数，控制生成语音的语速、音量和音调。
 
@@ -661,7 +663,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 }
 ```
 
-### 输出成品视频
+#### 输出成品视频
 
 **视频翻配**与含视频参考的**多模态参考生音频（TV2A / TAV2A）**  任务，可通过 `include.video_url` 同步输出配音后的成品视频；不传该字段时仅输出音频。成品视频格式与输入视频保持一致。
 
@@ -675,7 +677,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 }
 ```
 
-### 字幕产物
+#### 字幕产物
 
 **文生音频**、**多模态参考生音频**与**视频翻配**任务，支持通过 `include` 指定输出字幕文件。
 
@@ -698,7 +700,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 }
 ```
 
-### 水印
+#### 水印
 
 通过 `watermark` 控制是否在生成音频中添加水印.
 
@@ -712,7 +714,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 }
 ```
 
-# 提示词技巧
+## 提示词技巧
 
 **生成场景**（文生音频、多模态参考生音频）注意在提示词中写清以下信息：
 
@@ -730,11 +732,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/files \
 
 完整的提示词编写指南及案例详见 [Seed-Audio-1.5 提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/seed-audio-1-5-prompt-guide)。
 
-# 多语种支持
+## 多语种支持
 
 Seed\-Audio\-1.5 覆盖多语种的生成与翻配。**生成场景**（文生音频、多模态参考生音频）与**视频翻配场景**支持的语种存在差异。
 
-## 生成场景
+### 生成场景
 
 适用于文生音频与多模态参考生音频。
 
@@ -742,15 +744,15 @@ Seed\-Audio\-1.5 覆盖多语种的生成与翻配。**生成场景**（文生�
 
 中 `zh`、英 `en`、日 `ja`、韩 `ko`、墨西哥西班牙语 `es-MX`、德 `de`、法 `fr`、巴葡 `pt-BR`、泰 `th`、印尼 `id`、越南 `vi`、马来 `ms`、阿语 `ar`、西班牙西语 `es-ES`、葡葡 `pt-PT`、菲律宾语 `fil`、意大利语 `it`、俄罗斯语 `ru`、荷兰语 `nl`、波兰语 `pl`、土耳其语 `tr`
 
-## 视频翻配场景
+### 视频翻配场景
 
 支持将 **中 ** **`zh`** 或 **英 ** **`en`** 源视频翻配至以下 30 个目标语种：
 
 中 `zh`、英 `en`、日 `ja`、韩 `ko`、德 `de`、法 `fr`、巴葡 `pt-BR`、泰 `th`、印尼 `id`、越南 `vi`、马来 `ms`、菲律宾语 `fil`、意大利语 `it`、俄罗斯语 `ru`、荷兰语 `nl`、波兰语 `pl`、土耳其语 `tr`、瑞典语 `sv`、西班牙西语 `es-ES`、墨西哥西班牙语 `es-MX`、阿语 `ar`、葡葡 `pt-PT`、芬兰 `fi`、丹麦 `da`、挪威 `no`、捷克 `cs`、匈牙利 `hu`、希腊 `el`、罗马尼亚 `ro`、印度 `hi`
 
-# 使用限制
+## 使用限制
 
-## 多模态输入
+### 多模态输入
 
 **文本提示词**
 
@@ -758,7 +760,7 @@ Seed\-Audio\-1.5 覆盖多语种的生成与翻配。**生成场景**（文生�
 
 * 每次请求最多传入 1 条。
 
-> **注意**
+> **说明**
 
 > 生成纯音乐或环境音效时，无需提供台词。需要生成对白时，请在提示词中写明具体台词。模型不会自行补写台词。
 
@@ -830,19 +832,19 @@ Seed\-Audio\-1.5 覆盖多语种的生成与翻配。**生成场景**（文生�
 
 * 视频数量：最多 1 段。
 
-## 保存时间
+### 保存时间
 
 音频 / 视频 / 字幕 URL：保存 24 小时（超时后无法访问），下载次数上限 100 次，请及时下载或转存。
 
-## 限流说明
+### 限流说明
 
 同一主账号下，使用同一模型（不区分版本）的请求受到以下限制：
 
 * **同步接口**：最大 RPM 120; 最大并发 5
 
-## 常见问题
+### 常见问题
 
-### 如何控制生成音频的时长？
+#### 如何控制生成音频的时长？
 
 不同任务类型的控制方式如下：
 
