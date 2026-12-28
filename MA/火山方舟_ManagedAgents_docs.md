@@ -189,6 +189,8 @@
 
 Managed Agents 按照 Agent 运行过程中实际消耗的 Tokens、Agent 运行时时长和工具调用次数三项累加计费。详情请参见 [Managed Agents 计费说明](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing#managed-agents)。
 
+除默认的方舟账单外，使用豆包工作的企业也可以使用豆包 AI 额度直连计费。详情请参见 [计费与用量](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage)。
+
 <a id="doc-2553714"></a>
 
 ---
@@ -981,9 +983,9 @@ Agent 是可版本化、可复用的智能体配置资产，定义角色、能�
 
 - **模型和系统提示词**：选择一个 **模型**，并编写 **系统提示词**，为 Agent 设定角色、做事风格与工作原则。
 
-- **Skills**：从 **火山 SkillHub** 中挂载预置 **Skill**，或本地上传自定义 **Skill**，扩展 Agent 的领域能力。
+- **Skills**：从 **社区精选** 或 **Ark 预置** 中选择预置 **Skill**，或本地上传自定义 **Skill**，扩展 Agent 的领域能力。
 
-- **Tools**：勾选内置的 **Agent Toolset**（如 `bash`、`edit`、`read`、`write` 等基础工具），让 Agent 能够读写文件、执行命令。
+- **Tools**：通用 Agent 与 Seedance Managed Agent 勾选内置的 **Agent Toolset**（如 `bash`、`edit`、`read`、`write` 等基础工具），让 Agent 能够读写文件、执行命令；Codex Agent 与 DeepSeek Harness Agent 的内置工具由运行时提供，`tools` 中配置的是平台工具集（如 `agent_toolset_20261001`，提供 `web_search`、`web_fetch`）。
 
 - **MCPs**：以 URL 形式接入远程 **MCP Server**，把外部系统能力接入 Agent。
 
@@ -1070,29 +1072,29 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 > 来源：[https://docs.volcengine.com/docs/82379/2662833?lang=zh](https://docs.volcengine.com/docs/82379/2662833?lang=zh)
 
-应用实验室中的存量零代码应用可以一键迁移至 **方舟 Managed Agents**。迁移完成后，你会直接进入一个可以发送消息的 Session，不需要手动创建 Agent、Environment 或 Session。
+应用实验室中的存量零代码应用可以通过控制台 **我的应用** 页面的 **迁移至 MA**（一键迁移入口）迁移至 **方舟 Managed Agents**。迁移配置会在 **快速开始** 中生成，按页面提示确认后创建 Agent、Environment 和测试 Session。
 
-一键迁移只支持零代码应用（`BotType=NoCode`）。高代码应用（`BotType=ProCode`）不支持一键迁移，需要按手动重建方案处理。一键迁移一次只能处理一个应用，不支持批量迁移。
+一键迁移只支持零代码应用（`BotType=NoCode`），一次处理一个应用。高代码应用（`BotType=ProCode`）的“迁移至 MA”按钮为禁用状态，请按手动重建方案处理。
 
 ## 迁移方式与适用范围
 
-已发布的存量零代码应用仍可继续通过 Bot API 调用。应用实验室不再提供新建零代码应用的入口，具体变化以控制台和后续公告为准。需要继续使用相近能力时，可以从存量应用发起一键迁移。
+已发布的存量零代码应用仍可继续通过 Bot API 调用。应用实验室不再提供新建零代码应用的入口。自 2026 年 12 月 31 日 10:00（UTC+8）起，创建和更新接口同步停用；2027 年 2 月 24 日 10:00（UTC+8）起，应用实验室及 Bot API 正式下线，详细安排见[应用实验室及 Bot API 下线公告](https://ark.volcengine.com/region:cn-beijing/docs/app-lab-bot-api-deprecation)。需要继续使用相近能力时，打开 [我的应用](https://ark.volcengine.com/region:cn-beijing/assistant?projectName=default) 页面，在存量零代码应用卡片上点击 **迁移至 MA**。
 
 | 场景                               | 是否支持一键迁移   | 处理方式                                          |
 | ---------------------------------- | ------------------ | ------------------------------------------------- |
 | 存量零代码应用（`BotType=NoCode`） | 支持               | 从存量应用发起迁移                                |
 | 高代码应用（`BotType=ProCode`）    | 不支持             | 按手动重建方案处理                                |
 | 一次迁移多个应用                   | 不支持             | 逐个应用发起迁移                                  |
-| 新建应用                           | 不适用             | 通过 QuickStart 新建                              |
+| 新建应用                           | 不适用             | 通过快速开始新建                                  |
 | 需要完全自定义 Agent、工具和调用链 | 不建议依赖默认迁移 | 按手动重建方案处理，或直接使用 Managed Agents API |
 
 ## 选择迁移方式
 
-- **保留现有配置**：已有零代码 Bot，希望保留名称、描述、系统提示词和角色配置，并立即进入可对话页面，优先使用一键迁移。
+- **保留现有配置**：已有零代码 Bot，希望保留名称、描述、系统提示词和角色配置，优先使用一键迁移；迁移完成后可进入测试 Session。
 
 - **高代码或深度定制**：高代码应用，或需要精确控制新 Agent 的模型、工具、MCP、技能和调用链，按手动重建方案处理。
 
-- **全新 Agent**：直接打开 QuickStart，不经过 Bot 迁移。
+- **全新 Agent**：打开控制台 [快速开始](https://ark.volcengine.com/region:cn-beijing/managed-agents/quickstart?projectName=default) 页面，点击 **自定义创建**，不经过 Bot 迁移。
 
 原应用能力与 Managed Agents 能力并非一一对应。迁移前，先确认哪些配置可以自动转换，哪些能力需要迁移后重新配置。
 
@@ -1101,7 +1103,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 | 应用 ID（Bot ID）              | Agent 的 `tags`                              | 一键迁移写入 `Key=Id`、`Value=<源 Bot ID>` 的来源标签，不覆盖新 Agent 自身的 ID。                                                                                   |
 | 应用名称和描述                 | Agent 的 `name` 和 `description`             | 一键迁移原样保留。                                                                                                                                                  |
 | 系统提示词                     | Agent 的 `system`                            | 原样保留，包括换行，不自动改写或追加。                                                                                                                              |
-| 推理接入点                     | Agent 的 `model.id`                          | 解析接入点对应的模型，并检查 Managed Agents 是否支持；不支持时使用 Seed 2.1 Turbo 兜底。                                                                            |
+| 推理接入点                     | Agent 的 `model.id`                          | 解析接入点对应的模型，并检查 Managed Agents 是否支持；模型不可选或查询失败时，按页面提示确认替换为 Seed 2.1 Turbo。                                                 |
 | 联网内容插件（仅单聊）         | 内置 `web_search` 和 `web_fetch` 工具        | 不会自动迁移。迁移后按需要启用工具，并重新配置内容源、问题改写、引用条数和来源展示。                                                                                |
 | 知识库插件（仅单聊）           | 记忆存储、MCP 或自定义工具                   | 不会自动迁移。少量静态参考内容可以整理到记忆存储；需要检索、重排或来源引用时，通过 MCP 或自定义工具接入原知识服务。                                                 |
 | 计算器、网页解析插件（仅单聊） | 内置工具、MCP 或自定义工具                   | 不会自动迁移。计算任务可以评估 `bash` 或自定义工具；普通网页抓取可以评估 `web_fetch`。PDF、视频等特定解析能力需要单独验证。                                         |
@@ -1110,13 +1112,13 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 ## 迁移前确认
 
-一键迁移会自动完成 Agent、Environment 和 Session 的准备，迁移前不需要导出配置或手动创建资源。开始前，确认以下事项：
+迁移前不需要导出配置或手动创建资源。迁移配置会在快速开始中生成；Agent、Environment 和 Session 需要在快速开始中按提示确认创建。开始前，确认以下事项：
 
-- 应用类型为 `BotType=NoCode`。高代码应用不支持一键迁移。
+- 确认应用类型为 `BotType=NoCode`。
 
 - 当前账号有权限使用 Managed Agents。服务未开通时，按页面提示完成开通；开通成功后自动继续。
 
-- **模型兼容性**：原接入点对应的模型不在 Managed Agents 支持范围时，迁移会改用 Seed 2.1 Turbo（`doubao-seed-2-1-turbo-260628`）。
+- **模型兼容性**：若原接入点对应的模型不可选或查询失败，点击 **迁移至 MA** 后会弹出“确认替换模型”提示。确认后替换为 Seed 2.1 Turbo（`doubao-seed-2-1-turbo-260628`，界面显示 `doubao-seed-2-1-turbo（260628）`），其余角色保留原模型。
 
 - **能力差异**：原应用的插件、知识库和群聊交互不会自动等效迁移，迁移后需要检查并补充配置。
 
@@ -1124,40 +1126,50 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 迁移过程涉及以下核心对象：
 
-| 概念            | 说明                                                                                    |
-| --------------- | --------------------------------------------------------------------------------------- |
-| **Bot**         | 应用实验室中的存量零代码应用，通过 Bot API 调用。                                       |
-| **Agent**       | Managed Agents 中的行为定义，包含模型、系统提示词、工具、技能、MCP 和多智能体协作配置。 |
-| **Environment** | Agent 执行任务时使用的运行环境，由迁移流程自动准备。                                    |
-| **Session**     | Agent 在指定 Environment 中运行的一次会话，迁移完成后直接进入该 Session。               |
-| **Tags**        | Agent 上的来源标签，用于记录源 Bot ID 和源配置更新时间。                                |
+| 概念            | 说明                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| **Bot**         | 应用实验室中的存量零代码应用，通过 Bot API 调用。                                         |
+| **Agent**       | Managed Agents 中的行为定义，包含模型、系统提示词、工具、技能、MCP 和多智能体协作配置。   |
+| **Environment** | Agent 执行任务时使用的运行环境；迁移时在快速开始中选择创建新环境或复用已有环境。          |
+| **Session**     | Agent 在指定 Environment 中运行的一次会话；迁移流程创建后，从快速开始页面打开该 Session。 |
+| **Tags**        | Agent 上的来源标签，用于记录源 Bot ID 和源配置更新时间。                                  |
+
+> **说明**
+
+> 常见误解：迁移只保留名称、描述、系统提示词、模型和 Tags，不会自动启用原应用插件，也不会自动发送测试问题。创建测试 Session 后，需要进入会话手动发送问题验证。
 
 ## 一键迁移操作流程
 
-从存量应用发起迁移后，系统会自动完成以下步骤：
+从存量零代码应用发起迁移后，按以下步骤完成：
 
-1. 检查 Managed Agents 服务开通状态。未开通时，按页面提示完成开通；开通成功后自动继续迁移。
+1. 打开 [我的应用](https://ark.volcengine.com/region:cn-beijing/assistant?projectName=default) 页面，找到需要迁移的存量零代码应用，点击卡片上的 **迁移至 MA**。高代码应用的按钮为禁用状态。
 
-2. 读取并校验应用配置。应用类型、模型或群聊配置不满足要求时，不会创建资源。
+2. 如果原应用角色模型不可选或查询失败，在 **确认替换模型** 弹窗中确认是否替换为 `doubao-seed-2-1-turbo（260628）`；其余角色保留原模型。
 
-3. 自动创建 Agent。群聊应用会同时创建主 Agent 和子 Agent，并建立协作关系。
+3. 页面跳转到控制台 [快速开始](https://ark.volcengine.com/region:cn-beijing/managed-agents/quickstart?projectName=default) 页面，并在“创建并测试智能体”面板中自动填入迁移配置附件 `bot-migration.yaml` 和迁移指令。检查输入内容后点击 **发送**。
 
-4. 自动准备 Environment 和 Session。
+4. 快速开始读取迁移配置并展示 **信息确认** 卡。核对 Agent 名称、描述、模型、系统提示词、工具、MCP、多智能体和 Tags 后，点击 **确定** 创建 Agent。
 
-5. 进入可以直接发送消息的页面。
+5. Agent 创建后，在 **选择运行环境** 中选择 **创建新环境（推荐）** 或复用已有环境，点击 **提交**。
 
-迁移过程中不需要额外确认配置，也不需要分别创建 Agent、Environment 和 Session。
+6. 在 **信息确认** 卡中核对环境配置（使用新环境时，默认类型为云环境、网络无限制、base 镜像、规格 1x），点击 **确定** 创建 Environment。
+
+7. 在 **信息确认** 卡中核对 Session 标题、绑定的 Agent 和 Environment，点击 **确定** 创建 Session。
+
+8. Session 创建完成后，快速开始展示迁移结果，并提供 Agent 详情页和测试 Session 入口；点击测试 Session 进入会话。
+
+迁移过程中需要确认模型替换（如有）、点击发送迁移指令、确认创建 Agent、选择运行环境、确认创建 Environment 和 Session；不需要手动填写 Agent、Environment 和 Session 配置。
 
 开通和模型处理规则如下：
 
-| 情况                  | 处理方式                               |
-| --------------------- | -------------------------------------- |
-| 已开通 Managed Agents | 直接继续迁移。                         |
-| 未开通 Managed Agents | 按页面提示完成服务开通。               |
-| 开通成功              | 自动继续当前迁移。                     |
-| 开通取消或失败        | 不创建迁移资源，可以稍后重新发起。     |
-| 模型受支持            | 使用原应用对应的模型。                 |
-| 模型不受支持          | 按页面提示改用 Seed 2.1 Turbo 后继续。 |
+| 情况                  | 处理方式                                                 |
+| --------------------- | -------------------------------------------------------- |
+| 已开通 Managed Agents | 直接继续迁移。                                           |
+| 未开通 Managed Agents | 按页面提示完成服务开通。                                 |
+| 开通成功              | 自动继续当前迁移。                                       |
+| 开通取消或失败        | 不创建迁移资源，可以稍后重新发起。                       |
+| 模型受支持            | 使用原应用对应的模型。                                   |
+| 模型不受支持          | 在“确认替换模型”弹窗中确认替换为 Seed 2.1 Turbo 后继续。 |
 
 迁移失败时，按阶段处理已经创建的资源：
 
@@ -1167,11 +1179,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 | 服务开通取消或失败 | 不创建迁移资源。                                   |
 | 创建过程中部分失败 | 保留已创建的资源，继续完成未完成步骤，不重复创建。 |
 
-全部步骤完成后，进入可对话的 Session。
+全部步骤完成后，快速开始会展示迁移结果。点击测试 Session 入口即可进入可对话的 Session。
 
 ## 自动迁移的配置
 
-一键迁移会把你确认后的应用配置转换为 QuickStart 可读取的 YAML 或结构化描述，再由 QuickStart 自动提交。这个描述仅用于 QuickStart 自动创建资源，不是新的公开迁移 API。以下示例用于说明转换结果，不需要手动编写或上传。
+点击 **迁移至 MA** 并完成模型替换确认（如有）后，系统会生成 `bot-migration.yaml`，并在快速开始页面填入迁移指令。该配置仅用于快速开始创建资源，不是公开迁移 API。以下示例说明转换结果，不需要手动编写或上传。只关心迁移操作时，可以直接看 [迁移完成后检查](https://www.volcengine.com/docs/82379/2662833#verify)。
 
 最终创建仍遵循 Managed Agents 的创建 Agent 接口：`name` 和 `model` 必填，`description`、`system` 和 `tags` 可选。
 
@@ -1181,16 +1193,16 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 
 单聊应用按以下规则转换：
 
-| Bot 来源字段                                 | 迁移描述字段            | Managed Agents 字段 | 转换规则                                                                          |
-| -------------------------------------------- | ----------------------- | ------------------- | --------------------------------------------------------------------------------- |
-| `Name`                                       | `MainAgent.Name`        | `name`              | 原样保留。                                                                        |
-| `Description`                                | `MainAgent.Description` | `description`       | 原样保留；空值不自动补写。                                                        |
-| `NoCodeRuntimeConfig.LLMConfig.SystemPrompt` | `MainAgent.System`      | `system`            | 原样保留，包括换行，不自动改写或追加。                                            |
-| `NoCodeRuntimeConfig.LLMConfig.EndpointId`   | `MainAgent.Model.Id`    | `model.id`          | 解析接入点对应的模型并检查 Managed Agents 是否支持；不支持时使用 Seed 2.1 Turbo。 |
-| `Id`                                         | `MainAgent.Tags[]`      | `tags[]`            | 新增 `Key=Id`、`Value=<源 Bot ID>`；不覆盖新 Agent ID。                           |
-| `UpdateTime`                                 | `MainAgent.Tags[]`      | `tags[]`            | 新增 `Key=UpdateTime`、`Value=<源配置更新时间>`；不覆盖新 Agent 的更新时间。      |
+| Bot 来源字段                                 | 迁移描述字段            | Managed Agents 字段 | 转换规则                                                                                                          |
+| -------------------------------------------- | ----------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Name`                                       | `MainAgent.Name`        | `name`              | 原样保留。                                                                                                        |
+| `Description`                                | `MainAgent.Description` | `description`       | 原样保留；空值不自动补写。                                                                                        |
+| `NoCodeRuntimeConfig.LLMConfig.SystemPrompt` | `MainAgent.System`      | `system`            | 原样保留，包括换行，不自动改写或追加。                                                                            |
+| `NoCodeRuntimeConfig.LLMConfig.EndpointId`   | `MainAgent.Model.Id`    | `model.id`          | 解析接入点对应的模型并检查 Managed Agents 是否支持；模型不可选或查询失败时，按页面提示确认替换为 Seed 2.1 Turbo。 |
+| `Id`                                         | `MainAgent.Tags[]`      | `tags[]`            | 新增 `Key=Id`、`Value=<源 Bot ID>`；不覆盖新 Agent ID。                                                           |
+| `UpdateTime`                                 | `MainAgent.Tags[]`      | `tags[]`            | 新增 `Key=UpdateTime`、`Value=<源配置更新时间>`；不覆盖新 Agent 的更新时间。                                      |
 
-转换结果示例：
+单 Agent 转换结果示例
 
 ```yaml
 MainAgent:
@@ -1222,8 +1234,8 @@ MainAgent:
 | `UpdateTime`                                       | `MainAgent.Tags[]`     | 主 Agent 的 `tags[]`                       | 新增 `Key=UpdateTime`、`Value=<源配置更新时间>`；不覆盖新 Agent 的更新时间。 |
 | 第一个角色经校验后的模型                           | `MainAgent.Model.Id`   | 主 Agent 的 `model.id`                     | 群聊原始配置没有主 Agent 模型时，沿用第一个角色已校验的模型。                |
 | 固定协调提示词                                     | `MainAgent.System`     | 主 Agent 的 `system`                       | 使用固定协调提示词，不取任一角色的系统提示词。                               |
-| 子 Agent 创建结果                                  | QuickStart 内部关联    | 主 Agent 的 `multiagent.agents[]`          | 使用新建子 Agent 返回的真实 Agent ID，不能使用源 character ID。              |
-| 固定模式                                           | QuickStart 内部关联    | `multiagent.type`                          | 固定为 `coordinator`。                                                       |
+| 子 Agent 创建结果                                  | 快速开始自动关联       | 主 Agent 的 `multiagent.agents[]`          | 使用新建子 Agent 返回的真实 Agent ID，不能使用源 character ID。              |
+| 固定模式                                           | 快速开始自动关联       | `multiagent.type`                          | 固定为 `coordinator`。                                                       |
 
 `tags[]` 中的源 character ID 只用于来源追溯。主 Agent 关联子 Agent 时，注意以下字段：
 
@@ -1231,7 +1243,7 @@ MainAgent:
 
 - `multiagent.agents[].type` 使用 `agent`。
 
-转换结果示例（3 个角色）：
+群聊转换结果示例（3 个角色）
 
 ```yaml
 MainAgent:
@@ -1276,7 +1288,7 @@ SubAgents:
 
 - YAML 不包含最终的 `multiagent.agents[].id`，因为真实 Agent ID 要在子 Agent 创建后回填。
 
-- 主、子 Agent 均省略 `tools`，沿用 QuickStart 默认工具配置；这不表示原应用的插件已经等效迁移。
+- 主、子 Agent 均省略 `tools`，沿用快速开始默认工具配置；这不表示原应用的插件已经等效迁移。
 
 - 空数组、缺少关键字段或超过 20 个子 Agent 上限时，迁移不会创建资源，也不会截断角色。
 
@@ -1287,6 +1299,10 @@ SubAgents:
 - 每次委派创建一次性子 Thread。
 
 - 只支持一层委派。
+
+> **说明**
+
+> `coordinator` 是兼容模式，仅用于维护已有配置，不推荐新业务使用。新业务建议使用 `multiagent_20261001`。迁移后如需使用新的 Multi Agent 能力，参见 [Multi Agent](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent)。
 
 > **说明**
 
@@ -1308,17 +1324,17 @@ SubAgents:
 
 > **说明**
 
-> 默认工具不等于插件已迁移：迁移描述省略 `tools`，新 Agent 会沿用 QuickStart 的默认工具配置。默认工具可用不代表原应用的联网内容插件、知识库或外部调用已经等效迁移。进入新 Session 前，检查新 Agent 实际启用的工具和权限。
+> 默认工具不等于插件已迁移：迁移配置不指定 `tools`，新 Agent 会沿用快速开始默认工具配置，并在信息确认卡中展示（通用 Agent 默认为 `agent_toolset_20260916`）。默认工具可用不代表原应用的联网内容插件、知识库或外部调用已经等效迁移。进入新 Session 前，检查新 Agent 实际启用的工具和权限。
 
 ## 迁移完成后检查
 
-迁移完成后，页面会直接进入可对话的 Session。建议按以下清单检查：
+迁移完成后，快速开始会展示本次迁移结果和运行资源。点击测试 Session 入口可以进入可对话的 Session。建议按以下清单检查：
 
 1. Session 可以直接发送消息，Agent 能正常回复。
 
 2. Agent 的名称、描述和系统提示词与源应用一致。
 
-3. 模型符合解析结果；使用了 Seed 2.1 Turbo 兜底时，确认这是预期选择。
+3. 模型符合解析结果；在“确认替换模型”弹窗中替换为 Seed 2.1 Turbo 时，确认这是预期选择。
 
 4. `tags` 中的源 Bot ID 和源配置更新时间正确，新 Agent 自身的 ID 和更新时间没有被覆盖。
 
@@ -1336,15 +1352,17 @@ SubAgents:
 
 ### 通过控制台手动重建
 
-1. 打开 [Agents](https://ark.volcengine.com/region:cn-beijing/managed-agents/agents?projectName=default)[ 页面](https://ark.volcengine.com/region:cn-beijing/managed-agents/agents?projectName=default)，创建 Agent。
+完整界面操作参见文档 [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console)。
+
+1. 打开 [智能体（Agents）](https://ark.volcengine.com/region:cn-beijing/managed-agents/agents?projectName=default)[ 页面](https://ark.volcengine.com/region:cn-beijing/managed-agents/agents?projectName=default)，单击 **创建智能体**。
 
 2. 将原应用的名称、描述和系统提示词填写到 Agent 的对应配置中。
 
 3. 选择 Managed Agents 支持的模型，并按能力映射表重新配置工具、技能、MCP 和知识来源。
 
-4. 创建 Environment，配置 Agent 运行所需的网络、依赖包、环境变量和产物存储。
+4. 在 [环境页面](https://ark.volcengine.com/region:cn-beijing/managed-agents/environments?projectName=default) 创建 Environment，配置 Agent 运行所需的网络、依赖包、环境变量和产物存储。
 
-5. 创建绑定 Agent 与 Environment 的 Session，使用原应用的典型问题完成回归测试。
+5. 在 [会话页面](https://ark.volcengine.com/region:cn-beijing/managed-agents/sessions?projectName=default) 创建绑定 Agent 与 Environment 的 Session，使用原应用的典型问题完成回归测试。
 
 6. 记录 `agent_id` 和 `environment_id`。业务服务使用这两个 ID 创建 Session，再通过 Session 事件接口发送消息和订阅事件。
 
@@ -1360,7 +1378,7 @@ SubAgents:
 
 当前没有 Bot 迁移专用的服务端 API。本节使用 Managed Agents 的普通创建和会话 API 手动重建资源，不会触发控制台的一键迁移流程。
 
-如果你已经在业务代码中调用 Bot API，新的调用链路需要先创建 Agent 和 Environment，再创建 Session、发送事件并订阅事件流。Bot ID 不能直接替换为 Agent ID。
+如果业务代码已经调用 Bot API，新的调用链路需要先创建 Agent 和 Environment，再创建 Session、发送事件并订阅事件流。Bot ID 不能直接替换为 Agent ID。
 
 > **保护 API Key**
 
@@ -1383,7 +1401,7 @@ session_id + user.message -> 触发 Agent 执行 -> Session 事件流
 
 创建 Agent 后，记录返回的 `agent_id`。创建 Environment 后，记录返回的 `environment_id`。创建 Session 后，记录返回的 `session_id`。业务服务后续发送消息和订阅事件，都围绕 `session_id` 执行。
 
-你可以直接复用 [快速入门（代码）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code) 中的端到端示例：
+可直接复用 [快速入门（代码）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code) 中的端到端示例：
 
 - **创建 Agent**：参考 [创建 Agent](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code#create_agent)。
 
@@ -1445,7 +1463,7 @@ session.status_idle    stop_reason.type = end_turn
 
 ### 原应用使用的模型不受支持时怎么处理？
 
-迁移会解析推理接入点对应的模型，并检查 Managed Agents 是否支持。不支持时，页面会提示改用 Seed 2.1 Turbo，确认后继续迁移。迁移完成后，可以在控制台按需要调整模型。
+迁移会解析推理接入点对应的模型，并检查 Managed Agents 是否支持。模型不可选或查询失败时，页面会弹出“确认替换模型”提示，确认后替换为 Seed 2.1 Turbo，其余角色保留原模型。迁移完成后，可以在控制台按需要调整模型。
 
 ### 群聊应用可以一键迁移吗？
 
@@ -1461,7 +1479,7 @@ session.status_idle    stop_reason.type = end_turn
 
 ### 旧插件、知识库和联网搜索配置会一起迁移吗？
 
-不会自动等效迁移。迁移描述不包含 `tools`，新 Agent 沿用 QuickStart 默认工具配置。联网内容插件、知识库插件、计算器和网页解析插件都需要在迁移后重新配置和验证。
+不会自动等效迁移。迁移配置不指定 `tools`，新 Agent 沿用快速开始默认工具配置（通用 Agent 默认为 `agent_toolset_20260916`）。联网内容插件、知识库插件、计算器和网页解析插件都需要在迁移后重新配置和验证。
 
 ### 迁移后如何计费？
 
@@ -1471,7 +1489,31 @@ Managed Agents 与 Bot API 使用同一套方舟账号和 API Key 体系。Manag
 
 ### 还能创建新的零代码应用吗？
 
-不能。应用实验室不再提供新建零代码应用的入口，具体变化以控制台和后续公告为准。已发布的存量应用仍可继续通过 Bot API 调用。
+不能。应用实验室不再提供新建零代码应用的入口。已发布的存量应用仍可继续通过 Bot API 调用。
+
+## 后续阅读
+
+- [快速入门（代码）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code)：通过 API 创建 Agent、Environment 和 Session 的端到端示例。
+
+- [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console)：在控制台手动创建和调试 Agent 的完整界面操作。
+
+- [Multi Agent](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent)：了解 `multiagent_20261001` 与 `coordinator` 的协作模式。
+
+- [Managed Agents 计费](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing#managed-agents)：查看模型 token、运行时长和工具调用计费。
+
+## 清理测试资源
+
+如果只是验证迁移流程，确认不再需要测试资源后，按 Session、Agent、Environment 的顺序删除：
+
+- 调用 [删除会话](https://ark.volcengine.com/region:cn-beijing/docs/delete-session-api) 删除测试 Session。
+
+- 调用 [删除智能体](https://ark.volcengine.com/region:cn-beijing/docs/delete-agent-api) 删除测试 Agent。
+
+- 调用 [删除环境](https://ark.volcengine.com/region:cn-beijing/docs/delete-environment-api) 删除测试 Environment。
+
+> **警告**
+
+> 只删除本次创建、且记录了精确 ID 的资源。删除操作不可恢复，不要按名称模糊匹配批量删除。已经接入业务代码的 Agent 和 Environment 不要删除。
 
 <a id="doc-2553716"></a>
 
@@ -1666,7 +1708,7 @@ CURRENT_AGENT=$(curl -sS --fail-with-body \
   -H "Authorization: Bearer $ARK_API_KEY") || exit 1
 AGENT_VERSION=$(jq -er '.version' <<<"$CURRENT_AGENT") || exit 1
 
-UPDATE_RESPONSE=$(curl -sS --fail-with-body -X POST \
+UPDATE_RESPONSE=$(curl -sS --fail-with-body \
   "https://ark.cn-beijing.volces.com/api/v3/agents/$AGENT_ID" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
@@ -1796,25 +1838,29 @@ Skills 是可复用的能力包，用于给 Agent 补充领域知识、操作流
 
 ## 获取 Skills
 
-方舟 Managed Agents 支持两类 Skills 来源：
+方舟 Managed Agents 支持三类 Skills 来源：
 
-- **预置 Skills**：从 SkillHub 选择。
+- **社区精选**：从 SkillHub 选择公共 Skills（`type=skill_hub`）。
 
-- **自定义 Skills**：通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 接口上传本地 Skills。
+- **Ark 预置**：从平台预置 Skills 选择（`type=ark`）。
 
-### 方式 1：从 SkillHub 选择预置 Skills
+- **自定义 Skills**：通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 接口上传本地 Skills（`type=custom`）。
 
-如果你使用的是平台预置 Skills，可以直接在 Agent 的 `skills` 配置中引用对应 Skill。预置 Skills 适合通用场景，例如文档处理、结构化内容生成或固定工作流编排。
+### 方式 1：从社区精选选择 SkillHub Skills
 
-由于预置 Skills 由平台统一维护，你不需要自己上传文件，也不需要关心版本包结构。选择完成后，把对应 Skill ID 写入 Agent 的 `skills` 数组即可。
+如果你要使用 SkillHub 中的公共 Skills，可以在 Agent 的 Skills 选择器中选择 **社区精选** 页签，或前往 [SkillHub 页面](https://console.volcengine.com/skillhub) 查看 Skill ID。选择完成后，把对应 Skill ID 写入 Agent 的 `skills` 数组，`type` 使用 `skill_hub`。
 
-如果你需要查询预置 Skill 的 ID，请前往 [SkillHub 页面](https://console.volcengine.com/skillhub) 查看。
+### 方式 2：从 Ark 预置选择平台预置 Skills
 
-### 方式 2：上传自定义 Skills
+如果你要使用平台预置 Skills，可以在 Agent 的 Skills 选择器中选择 **Ark 预置** 页签，或在 **Skills** 页面的 **预置** 页签查看。平台预置 Skills 由平台统一维护，你不需要自己上传文件，也不需要关心版本包结构；选择完成后，把对应 Skill ID 写入 Agent 的 `skills` 数组，`type` 使用 `ark`。
+
+如需通过 API 查询 Ark 预置 Skill ID，可以调用 [查询技能列表](https://ark.volcengine.com/region:cn-beijing/docs/list-skills-api) 并传入 `source=ark`。
+
+### 方式 3：上传自定义 Skills
 
 如果预置 Skills 无法覆盖你的场景，可以先通过 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 接口上传本地 Skills，再在 Agent 中引用返回的 `skill_id`。
 
-当前支持两种上传方式：
+通过 API 创建自定义 Skills 时，支持两种上传方式：
 
 - **按文件上传**：逐个上传同一个 Skill 目录中的文件，并保留目录结构。
 
@@ -1905,11 +1951,15 @@ curl https://ark.cn-beijing.volces.com/api/v3/skills \
 
 创建成功后，请保存响应中的 `version`（服务端在当前最大版本号的基础上加 1）。该技能的 `latest_version`、`name` 和 `description` 会同步更新为新版本内容；在 Agent 的 `skills` 中引用该 Skill 时，可以用 `version` 指定要使用的版本。
 
+Skill 更新后，已有 Session 不会自动使用新版本。已有 Session 使用创建时冻结的 Agent 版本和 Skill 版本；要让已有 Session 使用新 Skill，先调用 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api) 更新 Agent 生成新版本，再通过 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api) 升级 Session。
+
 ## 在 Agent 上引用 Skills
 
 获取 Skills 后，你需要在 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 或 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api) 的 `skills` 字段中引用 Skill。
 
-- **预置 Skills**：从 SkillHub 选择后，把对应 Skill ID 写入 `skills`。
+- **社区精选**：从 SkillHub 选择后，把对应 Skill ID 写入 `skills`，`type` 使用 `skill_hub`。
+
+- **Ark 预置**：从 Ark 预置选择后，把对应 Skill ID 写入 `skills`，`type` 使用 `ark`。
 
 - **自定义 Skills**：先调用 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 上传，拿到 `skill_id` 后再写入 `skills`。如果需要指定自定义 Skill 的版本，请显式传入 `version`，否则通常使用默认版本。
 
@@ -1954,13 +2004,13 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
 
 其中：
 
-- `s-yepozmp9tsf2adf*****` 表示你从 [SkillHub 页面](https://console.volcengine.com/skillhub) 查到的预置 Skill ID。
+- `s-yepozmp9tsf2adf*****` 表示你从 [SkillHub 页面](https://console.volcengine.com/skillhub) 查到的社区精选 Skill ID。
 
 - `skill-yyyyMMddHHmmss-a1b2****e5` 表示 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 返回的自定义 Skill ID。
 
 ## 使用建议
 
-- 对稳定、通用的能力，优先选择 SkillHub 中的预置 Skills。
+- 对稳定、通用的能力，优先选择社区精选或 Ark 预置中的 Skills。
 
 - 对团队私有流程、内部规范或自定义操作手册，使用自定义 Skills。
 
@@ -2146,7 +2196,13 @@ Vaults 的创建方法、`mcp_oauth` / `static_bearer` 等凭据类型，以及�
 
 ### 使用基础工具集
 
-当任务需要处理文件、运行命令或获取网页信息时，新建 Agent 使用当前基础工具集 `agent_toolset_20260916`。典型场景包括整理输入文件、生成并运行代码，以及检索和汇总公开信息。
+不同智能体类型使用的基础工具集不同：
+
+- 通用 Agent 与 Seedance Managed Agent 使用 `agent_toolset_20260916`，提供 `bash`、`read`、`write`、`edit`、`glob`、`grep`、`web_fetch`、`web_search`。
+
+- Codex Agent 与 DeepSeek Harness Agent 需要平台搜索工具时使用 `agent_toolset_20261001`，只提供 `web_search`、`web_fetch`；Codex 与 DeepSeek Harness 的内置工具由运行时提供，不在 `tools` 中配置。`agent_toolset_20260916` 不适用于这两种智能体类型。
+
+当任务需要处理文件、运行命令或获取网页信息时，通用 Agent 与 Seedance Managed Agent 使用当前基础工具集 `agent_toolset_20260916`。典型场景包括整理输入文件、生成并运行代码，以及检索和汇总公开信息。
 
 把 `agent_toolset_20260916` 加到 Agent 后，以下工具默认全部启用。
 
@@ -2161,7 +2217,7 @@ Vaults 的创建方法、`mcp_oauth` / `static_bearer` 等凭据类型，以及�
 | Web Fetch  | `web_fetch`  | 抓取指定 URL 内容。      |
 | Web Search | `web_search` | 发起联网搜索。           |
 
-不同版本的基础工具集包含相同的工具。历史取值仅用于兼容已有 Agent 配置，新建 Agent 使用 `agent_toolset_20260916`。
+不同版本的基础工具集包含相同的工具。历史取值仅用于兼容已有 Agent 配置，通用 Agent 与 Seedance Managed Agent 使用 `agent_toolset_20260916`。
 
 > **说明**
 
@@ -2269,9 +2325,11 @@ printf 'Agent ID: %s\n' "$AGENT_ID"
 
 创建 Agent 前，先确定任务必须使用哪些工具、哪些工具可以修改数据，以及哪些调用需要业务应用确认。显式配置 `default_config.enabled` 和 `permission_policy`，再通过 `configs` 覆盖单个工具，可以避免不同工具类型的默认行为造成权限范围偏差。
 
+以下配置以通用 Agent 与 Seedance Managed Agent 的 `agent_toolset_20260916` 为例；Codex Agent 与 DeepSeek Harness Agent 的内置工具不在此配置，需要平台搜索工具时使用 `agent_toolset_20261001`。
+
 > **说明**
 
-> 不要通过省略 `tools`、传入空数组 `[]`，或只配置 MCP、自定义工具等其他工具来关闭主 Agent 的基础工具。主 Agent 在未找到基础工具集配置时会回退为启用全部基础工具，并使用 `always_allow`；如需限制工具范围，请显式配置 `agent_toolset_20260916`，将 `default_config.enabled` 设为 `false`，再逐项启用必要工具。详细行为请参见 [核对默认工具范围](https://www.volcengine.com/docs/82379/2553719#tool-defaults-and-boundaries) 。
+> 不要通过省略 `tools`、传入空数组 `[]`，或只配置 MCP、自定义工具等其他工具来关闭主 Agent 的基础工具。通用 Agent 与 Seedance Managed Agent 在未找到基础工具集配置时会回退为启用全部基础工具，并使用 `always_allow`；如需限制工具范围，请显式配置 `agent_toolset_20260916`，将 `default_config.enabled` 设为 `false`，再逐项启用必要工具。Codex Agent 与 DeepSeek Harness Agent 的内置工具由运行时提供，不适用该回退规则；需要平台搜索工具时，请显式配置 `agent_toolset_20261001`。详细行为请参见 [核对默认工具范围](https://www.volcengine.com/docs/82379/2553719#tool-defaults-and-boundaries) 。
 
 ### 启用全部基础工具
 
@@ -2521,11 +2579,11 @@ Worker 执行期间持续调用 Heartbeat 维持 Work 租约；完整的 Poll、
 
 更新请求中 `tools` 的取值语义如下：
 
-| 取值          | 配置结果                                                                                                                     | 使用建议                               |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| 省略或 `null` | 保留当前 `tools` 配置。                                                                                                      | 只修改其他 Agent 字段时使用。          |
-| 空数组 `[]`   | 只清空已保存的 `tools` 配置，不会关闭主 Agent 的基础工具。主 Agent 运行时仍会回退为启用全部基础工具，并使用 `always_allow`。 | 如需限制基础工具，改用显式工具集配置。 |
-| 非空数组      | 使用请求中的数组整体替换当前配置。                                                                                           | 先读取并合并所有需要保留的工具。       |
+| 取值          | 配置结果                                                                                                                                                                                                         | 使用建议                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 省略或 `null` | 保留当前 `tools` 配置。                                                                                                                                                                                          | 只修改其他 Agent 字段时使用。          |
+| 空数组 `[]`   | 只清空已保存的 `tools` 配置，不会关闭主 Agent 的基础工具。通用 Agent 与 Seedance Managed Agent 运行时仍会回退为启用全部基础工具，并使用 `always_allow`；Codex Agent 与 DeepSeek Harness Agent 不适用该回退规则。 | 如需限制基础工具，改用显式工具集配置。 |
+| 非空数组      | 使用请求中的数组整体替换当前配置。                                                                                                                                                                               | 先读取并合并所有需要保留的工具。       |
 
 ## 排查工具问题
 
@@ -2553,17 +2611,18 @@ Worker 执行期间持续调用 Heartbeat 维持 Work 租约；完整的 Poll、
 
 4. 使用相同的明确测试任务比较新旧 Session，避免把任务差异误判为版本问题。
 
-| 工具类型   | 配置检查                                                                                                                   | 任务触发条件                                                                                                     |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 基础工具   | `tools` 中包含 `type: "agent_toolset_20260916"`；根据 `default_config.enabled` 和 `configs` 的覆盖结果确认目标工具已启用。 | 测试任务明确要求读取实际文件、执行命令或访问网页，并提供文件路径、命令目标或检索主题。纯文本问答不要求调用工具。 |
-| MCP 工具   | `mcp_servers[].name` 与 `tools[].mcp_server_name` 一致；根据 `default_config` 和 `configs` 确认目标 MCP 工具已启用。       | 测试任务明确要求访问对应外部系统，并提供项目、记录或其他业务标识。                                               |
-| 自定义工具 | `tools` 中包含 `type: "custom"`，并保存了正确的 `name`、`description` 和 `input_schema`。`description` 需要说明适用条件。  | 测试任务明确要求执行该业务操作，并提供 `input_schema` 中的必需信息。                                             |
+| 工具类型                                        | 配置检查                                                                                                                                                                                                             | 任务触发条件                                                                                                     |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 基础工具（通用 Agent、Seedance Managed Agent）  | `tools` 中包含 `type: "agent_toolset_20260916"`；根据 `default_config.enabled` 和 `configs` 的覆盖结果确认目标工具已启用。                                                                                           | 测试任务明确要求读取实际文件、执行命令或访问网页，并提供文件路径、命令目标或检索主题。纯文本问答不要求调用工具。 |
+| 平台工具（Codex Agent、DeepSeek Harness Agent） | `tools` 中包含 `type: "agent_toolset_20261001"`；根据 `default_config.enabled` 和 `configs` 的覆盖结果确认 `web_search`、`web_fetch` 已启用。Codex 与 DeepSeek Harness 的内置工具由运行时提供，不在 `tools` 中配置。 | 测试任务明确要求访问网页或检索公开信息。                                                                         |
+| MCP 工具                                        | `mcp_servers[].name` 与 `tools[].mcp_server_name` 一致；根据 `default_config` 和 `configs` 确认目标 MCP 工具已启用。                                                                                                 | 测试任务明确要求访问对应外部系统，并提供项目、记录或其他业务标识。                                               |
+| 自定义工具                                      | `tools` 中包含 `type: "custom"`，并保存了正确的 `name`、`description` 和 `input_schema`。`description` 需要说明适用条件。                                                                                            | 测试任务明确要求执行该业务操作，并提供 `input_schema` 中的必需信息。                                             |
 
 Agent 会根据任务内容和工具说明判断是否调用工具。单次未调用不能直接证明配置无效；应先使用明确要求目标能力的测试任务复现。
 
 #### 核对默认工具范围
 
-主 Agent 与子 Agent 在未配置基础工具集时采用不同的运行时行为：
+以下行为适用于通用 Agent 与 Seedance Managed Agent 的平台内置工具集；Codex Agent 与 DeepSeek Harness Agent 的内置工具由运行时提供，不适用上述回退规则。主 Agent 与子 Agent 在未配置基础工具集时采用不同的运行时行为：
 
 | 配置                                                 | 主 Agent                                            | 子 Agent                                                   | 建议                                 |
 | ---------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------ |
@@ -2831,6 +2890,8 @@ Managed Agents 的运行方式分云托管和自托管两种：本页只介绍�
 
 - 更新或归档自定义环境后，已有 Session 继续使用创建时保存的配置；归档后不能再用它创建新 Session。
 
+- 需要让已有 Session 使用更新后的 Environment 配置时，调用 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api) 更新环境配置。
+
 - 删除自定义环境前，必须先删除所有关联 Session（包括已终止和已归档的 Session）。
 
 ## 环境配置的两种来源
@@ -3049,7 +3110,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 将产物写入自己的 TOS Bucket 时，需要满足以下条件：
 
-- 目标 Bucket 已在方舟项目中完成授权，详情请参见 [用户对象存储（TOS）授权](https://ark.volcengine.com/region:cn-beijing/docs/project-configuration#4eb1b277)。
+- 目标 Bucket 已在方舟项目中完成授权，详情请参见 [用户对象存储（TOS）授权](https://ark.volcengine.com/region:cn-beijing/docs/project-configuration#tos-authorization)。
 
 - Bucket 与 Managed Agents 服务须部署在同一地域，跨地域 Bucket 会在预检查阶段被拒绝。
 
@@ -3769,7 +3830,7 @@ curl -sS "https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/$SANDBOX_ID
 CUA="https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/$SANDBOX_ID/cua/v1"
 
 # 1. 提交任务，wait_ms=0 表示异步受理
-TASK_ID=$(curl -sS -X POST "$CUA/tasks" \
+TASK_ID=$(curl -sS "$CUA/tasks" \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
@@ -3778,7 +3839,7 @@ TASK_ID=$(curl -sS -X POST "$CUA/tasks" \
 
 # 2. 长轮询直到任务离开 in_progress
 while :; do
-  OUTCOME=$(curl -sS -X POST "$CUA/tasks/$TASK_ID/watch" \
+  OUTCOME=$(curl -sS "$CUA/tasks/$TASK_ID/watch" \
     -H "Authorization: Bearer $ARK_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{"wait_ms": 5000}' | jq -r '.data.outcome')
@@ -4171,7 +4232,7 @@ printf 'Environment ID: %s\n' "$ENVIRONMENT_ID"
 
 > **说明**
 
-> 自托管环境的 `config` 必须将 `type` 设为 `self_hosted`。依赖包（`packages`）、环境变量（`env`）和网络策略（`networking`）由企业自行管理，不在 Environment 配置中定义。
+> 自托管环境的 `config` 必须将 `type` 设为 `self_hosted`。依赖包（`packages`）、环境变量（`env`）和网络策略（`networking`）由企业自行管理，不在 Environment 配置中定义。更新自托管环境时，可以修改名称、描述和元数据，不支持修改运行配置；请求包含 `config.networking` 时返回 HTTP 409 `Conflict`，包含其他不允许的运行配置字段时返回 HTTP 400 `InvalidParameter`。字段规则详情请参见 [更新环境](https://ark.volcengine.com/region:cn-beijing/docs/update-environment-api)。
 
 响应示例：
 
@@ -6436,7 +6497,7 @@ Session 创建后，你可以查询状态、筛选列表、更新标题和标签
 
 > **说明**
 
-> 创建 Session 与发送首个事件的方法，详情请参见 [启动 Session](https://ark.volcengine.com/region:cn-beijing/docs/start-session)；需要为 Session 生成分析报告、查看证据引用或继续追问时，详情请参见 [会话分析](https://ark.volcengine.com/region:cn-beijing/docs/session-analysis)。
+> 创建 Session 与发送首个事件的方法，详情请参见 [启动 Session](https://ark.volcengine.com/region:cn-beijing/docs/start-session)。需要为 Session 生成分析报告、查看证据引用或继续追问时，详情请参见 [会话分析](https://ark.volcengine.com/region:cn-beijing/docs/session-analysis)。
 
 ## 准备工作
 
@@ -6474,6 +6535,8 @@ Session 创建后，你可以查询状态、筛选列表、更新标题和标签
 
 - Session 初始化或资源恢复失败后，状态从 `initializing` 变为 `failed`。
 
+- 部分 `failed` 状态可由平台自动恢复为 `running`（例如运行租约恢复）。恢复前不要删除或归档 Session；如果长时间保持 `failed`，可以新建 Session。
+
 - 收到 `user.message` 或 `user.tool_confirmation` 等用户事件后，状态从 `idle` 变为 `running`。
 
 - Agent 一轮工作结束（`end_turn`）或需要等用户输入时，状态从 `running` 变为 `idle`（`requires_action`，详情请参见 [Session 事件流](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)）。
@@ -6482,7 +6545,7 @@ Session 创建后，你可以查询状态、筛选列表、更新标题和标签
 
 - 服务端受理运行配置升级后，状态从 `idle` 变为 `upgrading`。升级完成或回滚后，状态恢复为 `idle`。
 
-- Session 可以从任意状态变为 `terminated`。终止后不再接收事件，但记录与事件历史保留。
+- Session 可因终止或不可恢复错误变为 `terminated`；处于 `upgrading` 时，需要等待升级完成或回滚恢复为 `idle` 后再处理终止。终止后不再接收事件，但记录与事件历史保留。
 
 > **说明**
 
@@ -6598,7 +6661,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/sessions?agent_id=agent-202607011
 | 修改标题或标签                     | [更新 Session 标题和标签](https://ark.volcengine.com/region:cn-beijing/docs/update-session-api) | 不改变 Session 的运行状态                         |
 | 修改 Agent 或 Environment 运行配置 | [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api)               | 先从 `idle` 变为 `upgrading`，结束后恢复为 `idle` |
 
-升级接口保持原 `session_id` 不变，也不支持换绑其他 Agent 或 Environment。发起升级前，Session 必须处于 `idle`，并且上一轮任务以 `end_turn` 结束。接口返回 `upgrading` 后，轮询 `GET /sessions/{session_id}`；状态恢复为 `idle` 表示升级流程已结束。
+升级接口保持原 `session_id` 不变，也不支持换绑其他 Agent 或 Environment。发起升级前，Session 必须处于 `idle`，并且上一轮任务以 `end_turn` 或 `retries_exhausted` 结束。接口返回 `upgrading` 后，轮询 `GET /sessions/{session_id}`；状态恢复为 `idle` 表示升级流程已结束。
 
 > **说明**
 
@@ -6634,7 +6697,7 @@ curl -sS --fail-with-body \
 
 > **删除 Session 操作不可逆。** 删除会永久移除 Session 记录、所有事件和 Session 内置沙箱。如果 Session 绑定了独立沙箱实例，删除 Session 只会解除绑定，不会删除实例。
 
-> `status` 为 `idle`（空闲）或 `terminated`（已终止）的 Session 可以直接删除。其他状态会返回 `InvalidAction`。如果 `status` 为 `running`（运行中），先发送 [中断事件](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)，等待 `status` 恢复为 `idle` 后再删除。
+> `status` 为 `idle`（空闲）或 `terminated`（已终止）的 Session 可以直接删除。其他状态会返回 `InvalidAction`。如果 `status` 为 `running`（运行中），先发送 [中断事件](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)，等待 `status` 恢复为 `idle` 后再删除。`status` 为 `failed`（运行失败）的 Session 不能直接删除或归档；如果平台自动恢复为 `running` 或 `idle`，再按对应状态处理；长期失败请新建 Session。
 
 **Curl**
 
@@ -8610,6 +8673,63 @@ Session 运行期间，平台在使用凭据时重新解析当前值。更新或
 
 对于已启用自动刷新的 `mcp_oauth`、`env_oauth` 凭据，读取操作会在访问令牌进入 5 分钟刷新窗口时触发自动刷新。刷新成功后，平台持久化新的访问令牌和过期时间；OAuth 服务同时轮换 `refresh_token` 时，平台也会保存新的 `refresh_token`。
 
+### 诊断 OAuth 刷新失败
+
+要检查 `mcp_oauth` 类型的凭证当前是否可用，可调用 [验证 MCP OAuth 凭证有效性](https://ark.volcengine.com/region:cn-beijing/docs/validate-mcp-oauth-api) 接口。
+
+如果凭证中保存了刷新令牌（`refresh_token`），平台会检查访问令牌的过期时间。默认情况下，只有访问令牌已过期或距过期不足 5 分钟时，平台才会用刷新令牌向 OAuth 授权服务器请求新的访问令牌。未记录过期时间时，平台不会发起刷新请求。
+
+探测时，平台使用访问令牌向 `mcp_server_url` 发送 MCP `initialize` 请求。缺少地址或访问令牌时，平台跳过探测。验证结论见响应的顶层 `status` 字段。
+
+| `status`  | 含义                                                                                  | 下一步                                                    |
+| --------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `valid`   | 凭证当前可用                                                                          | 无需操作                                                  |
+| `invalid` | 凭证已失效：MCP 探测判定凭证无效（例如返回 401/403），或 OAuth 刷新被拒绝             | 提示终端用户重新授权并更新凭证                            |
+| `unknown` | 无法判定：刷新或探测遇到临时性错误，或未执行实际探测（例如凭证不是 `mcp_oauth` 类型） | 临时性错误可稍后重试；非 `mcp_oauth` 类型不会执行实际探测 |
+
+校验可能触发真实的 OAuth 刷新，并会向 MCP 服务器发起真实探测，不是只读检查。刷新成功时，平台会保存新的访问令牌；如果 OAuth 服务轮换了 `refresh_token`，也会一并更新。
+
+调用前，将示例 URL 中的保管库 ID 和凭证 ID 替换为实际值。
+
+**Curl**
+
+```Bash
+curl "https://ark.cn-beijing.volces.com/api/v3/vaults/vlt-yyyyMMddHHmmss-pqrs****st/credentials/vcrd-yyyyMMddHHmmss-uvwx****xy/mcp_oauth_validate" \
+  -X POST \
+  -H "Authorization: Bearer $ARK_API_KEY"
+```
+
+响应中的 `mcp_probe` 记录探测方法和收到的 HTTP 响应，`refresh` 记录访问令牌刷新状态。未收到 HTTP 响应时，`http_response` 仍返回对象（`status_code` 为 `0`，`body` 和 `content_type` 为空字符串，`body_truncated` 为 `false`）：
+
+```json
+{
+  "type": "vault_credential_validation",
+  "credential_id": "vcrd-yyyyMMddHHmmss-uvwx****xy",
+  "vault_id": "vlt-yyyyMMddHHmmss-pqrs****st",
+  "validated_at": "2026-07-15T10:00:00Z",
+  "has_refresh_token": false,
+  "status": "invalid",
+  "mcp_probe": {
+    "method": "initialize",
+    "http_response": {
+      "status_code": 401,
+      "content_type": "application/json",
+      "body": "{\"error\":\"invalid_token\"}",
+      "body_truncated": false
+    }
+  },
+  "refresh": {
+    "status": "no_refresh_token",
+    "http_response": {
+      "status_code": 0,
+      "content_type": "",
+      "body": "",
+      "body_truncated": false
+    }
+  }
+}
+```
+
 ## 其他操作
 
 - **列出 Vault、凭据**：调用 `GET /vaults` 或 `GET /vaults/{vault_id}/credentials`；分页返回，按最新优先排序。
@@ -8713,14 +8833,14 @@ curl -sS --fail-with-body \
     {
       "task_id": "task-yyyyMMddHHmmss-5432****21",
       "tool": {
-        "name": "video_generate",
+        "name": "bash",
         "tool_use_id": "toolu_02",
-        "description": "Generate a city night video"
+        "description": "Run tests in the background"
       },
       "session_id": "sesn-yyyyMMddHHmmss-abcd****de",
       "session_thread_id": "sthr-yyyyMMddHHmmss-abcd****de",
       "state": "running",
-      "summary": "生成一段城市夜景视频",
+      "summary": "在后台运行测试",
       "created_at": 1789032810494,
       "started_at": 1789032813926
     }
@@ -8894,7 +9014,13 @@ export ENVIRONMENT_ID="<ENVIRONMENT_ID>"
 | 每周一 10:30    | `30 10 * * 1` | 每周一运行          |
 | 每月 1 日 08:00 | `0 8 1 * *`   | 当月 1 日运行       |
 
-星期字段支持数字 `0-7`（`0` 和 `7` 都表示周日，其余对应周一至周六），也支持英文简写 `SUN`、`MON`、`TUE`、`WED`、`THU`、`FRI`、`SAT`（不区分大小写），并可与范围、步长组合使用，例如 `5-7`（周五到周日）、`1,7`（周一和周日）、`1-7/2`（周一、周三、周五、周日）。
+星期字段支持以下写法：
+
+- **数字**：`0-7`，其中 `0` 和 `7` 都表示周日，其余对应周一至周六。
+
+- **英文简写**：`SUN`、`MON`、`TUE`、`WED`、`THU`、`FRI`、`SAT`，不区分大小写。
+
+- **组合用法**：支持范围、步长，例如 `5-7`（周五到周日）、`1,7`（周一和周日）、`1-7/2`（周一、周三、周五、周日）。
 
 `schedule.timezone` 必须是有效的 IANA 时区，例如 `Asia/Shanghai`、`UTC` 或 `America/New_York`。
 
@@ -8937,15 +9063,15 @@ EOF
 
 示例中的关键配置如下：
 
-- `agent`：填写 Agent ID。服务端会固定请求受理时的当前有效版本。
+- `agent`：可直接传 Agent ID，也可传对象 `{"type": "agent", "id": "<AGENT_ID>", "version": 1}`；省略 `version` 时服务端固定受理时的最新有效版本，显式传 `version` 时固定该版本。
 
 - `environment_id`：指定每次运行使用的 Environment。
 
-- `initial_events`：指定每次 Session 启动后收到的第一条用户消息。
+- `initial_events`：指定每次运行创建新 Session 后发送的初始用户消息。
 
-- `schedule.expression`：设置工作日 09:00 触发。
+- `schedule.type`：固定为 `cron`；`schedule.expression` 设置工作日 09:00 触发，`schedule.timezone` 指定 cron 表达式使用的时区。
 
-- `schedule.timezone`：指定 cron 表达式使用的时区。
+- `resources`：按需挂载文件、记忆库或 TOS 目录；字段与限制见 [创建 Deployment API](https://ark.volcengine.com/region:cn-beijing/docs/create-deployment-api)。
 
 创建成功返回 `deployment` 对象。记录 `id`，后续查询、运行和管理都要使用：
 
@@ -9011,6 +9137,42 @@ export SESSION_ID="<SESSION_ID>"
 
 ## 查询运行结果
 
+### 查询 Deployment 列表
+
+只有名称、没有 Deployment ID 时，先查询当前账号和项目中的 Deployment 列表。
+
+列表默认不包含已归档项，怀疑已归档时可传入 `include_archived=true`。
+
+支持按名称搜索，按 Agent、状态或创建时间筛选；完整参数和分页方式见 [查询 Deployment 列表 API](https://ark.volcengine.com/region:cn-beijing/docs/list-deployments-api)。
+
+```Bash
+curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/deployments?status=active&limit=1" \
+  -H "Authorization: Bearer $ARK_API_KEY"
+```
+
+### 查询 Deployment 详情
+
+确认定时计划是否会触发时，查询 Deployment 详情：
+
+```Bash
+curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/deployments/$DEPLOYMENT_ID" \
+  -H "Authorization: Bearer $ARK_API_KEY"
+```
+
+重点看以下字段：
+
+- `status`：`active` 或 `paused`；已暂停时看 `paused_reason`，区分手动暂停和因错误暂停（`error` 时包含 `error.type` 和 `error.message`）。
+
+- `schedule`：是否配置了定时计划；`schedule.upcoming_runs_at` 是接下来最多 5 个**理论计划时间**（不含调度抖动），用来核对表达式和时区是否符合预期。
+
+- `schedule.last_run_at`：最近一次定时 Run 的理论计划时间；手动补跑不会更新该字段。
+
+> **说明**
+
+> `schedule.upcoming_runs_at` 暂停时仍可能返回，不能据此判断任务正在调度；归档后返回空数组。
+
+完整字段见 [查询 Deployment 详情 API](https://ark.volcengine.com/region:cn-beijing/docs/get-deployment-api)。
+
 ### 查询 Run 详情
 
 查询指定 Run 的触发来源和启动结果：
@@ -9055,7 +9217,7 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/deployment_r
 }
 ```
 
-`error.type` 表示失败阶段，取值为 `executor_unavailable`、`agent_error`、`model_resource_error`、`credential_error`、`session_input_error`、`session_create_error` 或 `initial_event_error`。`error.message` 包含 Run ID；如果失败发生在 Session 创建之后，还包含 Session ID。
+`error.type` 表示失败阶段，见 [查询 Run 详情 API](https://ark.volcengine.com/region:cn-beijing/docs/get-deployment-run-api)。`error.message` 含 Run ID，Session 创建后失败时还含 Session ID。
 
 排查时按下面的字段组合判断状态：
 
@@ -9073,6 +9235,18 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/deployment_r
 curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/deployment_runs?deployment_id=$DEPLOYMENT_ID&limit=2" \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
+
+- **查某个任务**：传入 `deployment_id` 限定范围。
+
+- **查启动失败**：追加 `has_error=true`，只返回启动失败的记录。
+
+- **核对定时触发或手动补跑**：用 `trigger_type`（`manual`/`schedule`）区分。
+
+> **说明**
+
+> 首次确认定时任务是否触发时不要加 `has_error=true`；没有失败记录不代表没有触发，只代表没有启动失败的 Run。
+
+时间范围、分页等完整参数见 [查询 Deployment Run 列表 API](https://ark.volcengine.com/region:cn-beijing/docs/list-deployment-runs-api)。
 
 定时 Run 的 `trigger_context.type` 为 `schedule`，`scheduled_at` 表示原定触发时间，不包含实际调度延迟。手动 Run 的类型为 `manual`，不返回 `scheduled_at`。
 
@@ -9141,7 +9315,7 @@ curl -sS --fail-with-body -X POST "https://ark.cn-beijing.volces.com/api/v3/depl
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
-归档会停止后续触发。归档后，Deployment 不能更新、恢复或手动运行，但仍可以查询 Deployment、历史 Run 和关联 Session。
+归档会停止后续触发。归档后，Deployment 不能更新、恢复或手动运行，但仍可以查询 Deployment、历史 Run 和关联 Session；`schedule.upcoming_runs_at` 返回空数组。
 
 > **注意**
 
@@ -9359,7 +9533,7 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/sessions/$SO
 
 本文介绍如何在方舟 Managed Agents 中上传和挂载输入文件、在 Session 运行时管理文件资源，以及查询 Agent 生成的产物。
 
-Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengine.com/region:cn-beijing/docs/file-api) 或 [TOS 对象存储](https://www.volcengine.com/docs/6349/74820?lang=zh) 上传的文件，再将文件作为 Session 资源挂载到沙箱环境目录中。Agent 可以读取这些输入文件，并将最终产物写入 `/mnt/session/outputs/`。
+Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengine.com/region:cn-beijing/docs/file-api) 或 [TOS 对象存储](https://www.volcengine.com/docs/torch-object-storage/what-is-tos?lang=zh) 上传的文件，再将文件作为 Session 资源挂载到沙箱环境目录中。Agent 可以读取这些输入文件，并将最终产物写入 `/mnt/session/outputs/`。
 
 > **说明**
 
@@ -9392,7 +9566,7 @@ Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengi
 
 - **使用 TOS 上传**：
 
-  以下示例使用 TOS Python SDK 上传本地文件，更多使用方式，请参考 [TOS 官方文档](https://www.volcengine.com/docs/6349/74820?lang=zh) 。
+  以下示例使用 TOS Python SDK 上传本地文件，更多使用方式，请参考 [TOS 官方文档](https://www.volcengine.com/docs/torch-object-storage/what-is-tos?lang=zh) 。
 
   ```python
   import os
@@ -10233,7 +10407,7 @@ Dream 适合批量筛选、合并和重组信息，不保证按文件路径或�
 
 3. 没有自定义上下文压缩策略时，不传 `context_management`，由运行时使用平台默认行为。
 
-创建 Session 后，系统只将显式保存的策略冻结到 Agent 配置快照中。后续更新基础 Agent 不会改变已有 Session。查询 Agent 或 Session 时，响应可能展示平台当前默认策略或默认阈值，当前默认阈值为 `192000` token。
+创建 Session 后，系统只将显式保存的策略冻结到 Agent 配置快照中。后续更新基础 Agent 不会改变已有 Session。查询 Agent 或 Session 时，通用 Agent 与 Seedance Managed Agent 的响应可能展示平台当前默认策略或默认阈值，当前默认阈值为 `192000` token；Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值，未显式配置时按各自运行时默认策略执行。
 
 > **说明**
 
@@ -10261,9 +10435,19 @@ Dream 适合批量筛选、合并和重组信息，不保证按文件路径或�
 }
 ```
 
-`compact_threshold` 控制自动压缩何时触发。只有需要固定触发阈值时才传入该字段；省略该字段或传 `null` 时，运行时使用平台默认阈值，查询响应会展示当前默认值。当前平台默认阈值为 `192000` token。
+`compact_threshold` 控制自动压缩何时触发。只有需要固定触发阈值时才传入该字段；省略该字段或传 `null` 时，运行时使用默认阈值。通用 Agent 与 Seedance Managed Agent 的查询响应会展示当前默认值 `192000` token；Codex Agent 与 DeepSeek Harness Agent 不展示该默认值，按各自运行时默认策略执行。
 
-`instructions` 用于指导系统生成压缩摘要。只有需要改变摘要关注点时才填写；没有自定义要求时，可以省略、传 `null` 或传空字符串。
+`instructions` 用于指导系统生成压缩摘要。只有需要改变摘要关注点时才填写；没有自定义要求时，可以省略、传 `null` 或传空字符串。DeepSeek Harness Agent 不支持自定义压缩指令，传入非空值会返回 400 `InvalidParameter`，使用运行时内置压缩提示词；Seedance Managed Agent 使用内置压缩提示词。
+
+不同智能体类型的阈值与提示词规则如下：
+
+| 智能体类型                           | `compact_threshold` 取值范围                              | `instructions`                                                                  |
+| ------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 通用 Agent 与 Seedance Managed Agent | 50000～模型上下文窗口的 80%                               | 支持；Seedance Managed Agent 使用内置压缩提示词                                 |
+| Codex Agent                          | 1～模型上下文窗口的 100%                                  | 支持；也可通过 `base_agent_runtime.compact_prompt` 配置，两者同时配置时必须一致 |
+| DeepSeek Harness Agent               | 50000～模型上下文窗口的 80%，且不超过主模型窗口减去 16384 | 不支持；传入非空值返回 400，使用运行时内置压缩提示词                            |
+
+Codex Agent 还支持通过 `base_agent_runtime.model_auto_compact_token_limit` 配置自动压缩阈值；与 `context_management[].compact_threshold` 同时配置时必须相等。
 
 完整请求字段、取值规则和响应结构，详情请参见 [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api) 和 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api)。
 
@@ -10283,7 +10467,7 @@ Dream 适合批量筛选、合并和重组信息，不保证按文件路径或�
 
 > **说明**
 
-> 阈值必须不超过模型上下文窗口的 80%；超过上限时请求返回 400 `InvalidParameter`。
+> `compact_threshold` 的取值范围随智能体类型不同：通用 Agent 与 Seedance Managed Agent 为 50000～模型上下文窗口的 80%，Codex Agent 为 1～模型上下文窗口的 100%，DeepSeek Harness Agent 为 50000～模型上下文窗口的 80% 且不超过主模型窗口减去 16384。超过上限时请求返回 400 `InvalidParameter`。
 
 ## 为 Session 配置上下文压缩
 
@@ -10318,17 +10502,17 @@ Session 覆写支持以下三种传值方式：
 
 ## 查询配置
 
-查询 Agent 或 Session 时，响应会显示上下文管理策略。当前平台默认阈值为 `192000` token：
+查询 Agent 或 Session 时，通用 Agent 与 Seedance Managed Agent 的响应会显示上下文管理策略，当前平台默认阈值为 `192000` token；Codex Agent 与 DeepSeek Harness Agent 不返回默认阈值：
 
 - 已显式保存 `compact_threshold` 时，响应返回保存的阈值。
 
-- 已保存 `compaction` 策略但未保存 `compact_threshold` 时，响应保留已保存的 `instructions`，并显示平台当前默认阈值。
+- 已保存 `compaction` 策略但未保存 `compact_threshold` 时，通用 Agent 与 Seedance Managed Agent 的响应保留已保存的 `instructions` 并显示平台当前默认阈值；Codex Agent 与 DeepSeek Harness Agent 不返回该默认阈值。
 
-- 未保存自定义上下文压缩策略，或已通过 `[]` 清除自定义策略时，响应可显示一条 `compaction` 策略和平台当前默认阈值。
+- 未保存自定义上下文压缩策略，或已通过 `[]` 清除自定义策略时，通用 Agent 与 Seedance Managed Agent 的响应可显示一条 `compaction` 策略和平台当前默认阈值；Codex Agent 与 DeepSeek Harness Agent 不返回该默认值。
 
 - 多智能体 Session 中，每个成员的 `context_management` 来自该成员创建时冻结的配置快照；响应展示默认值时，也不会改写成员快照。
 
-查询响应中显示的默认值仅用于展示，不会写回 Agent 版本或 Session 快照。客户端如果把查询结果原样用于创建或更新请求，默认阈值 `192000` 会被保存为显式配置，之后不再跟随平台默认值变化。要继续使用平台默认阈值，创建或更新时省略 `compact_threshold` 或传 `null`。
+查询响应中显示的默认值仅用于展示，不会写回 Agent 版本或 Session 快照；该默认展示值只适用于通用 Agent 与 Seedance Managed Agent。客户端如果把通用 Agent 与 Seedance Managed Agent 的查询结果原样用于创建或更新请求，默认阈值 `192000` 会被保存为显式配置，之后不再跟随平台默认值变化。要继续使用平台默认阈值，创建或更新时省略 `compact_threshold` 或传 `null`。
 
 压缩真正发生时，Session 事件流会返回 `agent.thread_context_compacted` 事件。该事件用于确认线程上下文已经完成摘要压缩，详情请参见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
 
@@ -10336,7 +10520,7 @@ Session 覆写支持以下三种传值方式：
 
 - `context_management` 最多包含一项，`type` 固定为 `compaction`。
 
-- 显式配置的 `compact_threshold` 不能小于 50000；其他字段取值、长度限制和错误码以对应 API Reference 为准。
+- 显式配置的 `compact_threshold` 下限：通用 Agent、Seedance Managed Agent 与 DeepSeek Harness Agent 为 50000，Codex Agent 为 1。
 
 - Agent 更新只影响之后创建的 Session，不改写已有 Session 的配置快照。
 
@@ -11416,7 +11600,7 @@ curl -sS --fail-with-body \
 
 更新主 Agent 后，已有 Session 不会自动使用新配置。只有同时满足以下条件时，才升级 Session：
 
-- Session 当前为 `idle`，且上一轮以 `end_turn` 结束。
+- Session 当前为 `idle`，且上一轮以 `end_turn` 或 `retries_exhausted` 结束。
 
 - 所有 Thread 都已结束当前工作。
 
@@ -11702,17 +11886,17 @@ Agent、Environment、身份和默认资源变更只影响新建 Session。已�
 
 真实消息验证清单：
 
-1. 单聊：分别使用机器人身份和用户身份发送文本。用户身份首次发送会先收到授权提示，完成授权后确认原消息得到回复。
+1. **单聊**：分别使用机器人身份和用户身份发送文本。用户身份首次发送会先收到授权提示，完成授权后确认原消息得到回复。
 
-2. 群聊：发送普通消息确认不触发 Agent（渠道的最近活跃时间不变）；使用 `@机器人` 发送消息，确认回复落在配置的位置。
+2. **群聊**：发送普通消息确认不触发 Agent（渠道的最近活跃时间不变）；使用 `@机器人` 发送消息，确认回复落在配置的位置。
 
-3. 群话题 Session：在群聊和群话题中分别发送消息，确认两者使用不同 Session。
+3. **群话题 Session**：在群聊和群话题中分别发送消息，确认两者使用不同 Session。
 
-4. 重复事件：重复投递同一飞书事件，确认 Agent 不重复执行。
+4. **重复事件**：重复投递同一飞书事件，确认 Agent 不重复执行。
 
 5. 配置更新：更新身份或资源配置，确认已有 Session 保持原配置，新建 Session 使用新配置；发送 `/new` 后确认创建新 Session。
 
-6. 凭据与应用变更：更换 App Secret 后确认新请求使用新凭据，换绑飞书应用后确认新消息使用新绑定；已受理任务按原配置完成处理。
+6. **凭据与应用变更**：更换 App Secret 后确认新请求使用新凭据，换绑飞书应用后确认新消息使用新绑定；已受理任务按原配置完成处理。
 
 渠道按飞书应用、租户和会话位置映射 Session：
 
@@ -12420,6 +12604,12 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions/sesn-20260702070355-xxxxx
 ```
 
 中断后，当前 Outcome 会停止，`span.outcome_evaluation_end.result` 将标记为 `interrupted`。你可以在中断后启动一个新的 Outcome。
+
+### Session 升级与 Outcome
+
+Outcome 评估进行中（Session 处于 `running`）时不能直接发起 Session 升级。需要等待当前 Outcome 结束或中断，Session 进入 `idle` 或 `requires_action` 后再升级。
+
+升级会改变 Agent 版本或 Environment 配置，可能影响正在进行的 Outcome 评估一致性，建议在同一个 Outcome 周期内不要升级。如果升级期间前一轮 Outcome 尚未结束，升级完成后应重新发起 Outcome，不要沿用上一轮结果。
 
 ### 多个 Outcome 串联
 
@@ -19298,7 +19488,7 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 
 文档 ID（`doc_id`）可在知识库详情页 **原始文档** 列表的 **文档名称 / ID** 列查看。不要用文档名称代替 `doc_id`，也不要猜测不存在的文档 ID。
 
-预置 `viking-knowledge-search` Skill 支持按 `doc_id` 精确过滤检索结果；实际效果建议在 Session 中验证，更复杂的过滤条件以 [Viking 知识库检索接口文档](https://www.volcengine.com/docs/84313/1350012) 为准。
+预置 `viking-knowledge-search` Skill 支持按 `doc_id` 精确过滤检索结果；实际效果建议在 Session 中验证，更复杂的过滤条件以 [Viking 知识库检索接口文档](https://www.volcengine.com/docs/vector-database-vikingdb/search-knowledge-new) 为准。
 
 > **注意**
 
@@ -19409,198 +19599,120 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 
 > 来源：[https://docs.volcengine.com/docs/82379/2702316?lang=zh](https://docs.volcengine.com/docs/82379/2702316?lang=zh)
 
-将已在火山方舟中构建好的 Agent 接入豆包工作后，企业员工可以自行添加，企业管理员也可以在方舟控制台发布或在豆包工作后台统一分发。你无需重复开发应用入口，即可复用豆包工作和飞书的对话、任务过程展示与产物交付能力。
+在火山方舟中创建并调试好 Agent 后，可以把它发布到豆包工作，供企业员工在 **新工作任务** 或 **AI 同事** 中使用。本文介绍发布和使用步骤、常见案例和豆包 AI 点数计费。
 
-## 场景说明
+## 功能简介
 
-你已经在火山方舟中完成 Agent 的开发和调试，希望在豆包工作中使用，或者把它分发给其他企业员工，而不是再开发一套对话页面、任务列表和流式输出界面。
+火山 Managed Agents 是火山方舟提供的云端托管 Agent 服务。企业可以用它开发和管理自己的 Agent，再通过渠道发布到豆包工作。Managed Agents 已经和豆包工作打通，可以在豆包工作中直接使用，并按豆包 AI 点数计费。在豆包工作中，企业员工可以通过以下入口使用 Agent：
 
-根据你的角色选择一条接入路径，无需同时执行两条：
+- **在豆包工作或 AI 同事中使用**：企业员工在 **新工作任务** 中输入 `@`，或在 **AI 同事** 的 **企业提供** 区域选择 Agent 对话。
 
-| 维度     | 员工自行添加                                     | 管理员统一分发                                                                                                     |
-| -------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| 操作角色 | 具备方舟 Agent 和 API Key 管理权限的企业员工     | Agent 开发者和企业管理员                                                                                           |
-| 添加入口 | **插件·技能·伙伴** \> **工作伙伴** \> **+ 创建** | **方舟控制台** \> **Managed Agents** \> **渠道** \> **添加**，或 **企业管理后台** \> **伙伴&小队管理** \> **添加** |
-| 凭证方式 | API Key                                          | 控制台发布无需 API Key；后台添加需要 API Key                                                                       |
-| 使用范围 | 默认仅添加者                                     | 管理员配置的成员或部门                                                                                             |
-| 使用入口 | **新工作任务** 中 `@` 伙伴                       | **新工作任务** 中 `@` 伙伴                                                                                         |
+一份豆包 AI 额度包（企业用量或飞书 AI 扩容包）可以同时用于以下两个入口：
 
-管理员的两条添加方式任选其一：控制台发布会在表单中完成豆包授权和豆包/飞书配置；后台添加需要单独准备 API Key。
+| 服务入口         | 使用方式                                                                                 | 计费说明                                     |
+| ---------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **豆包工作**     | 员工日常办公的入口，在 **新工作任务** 中 `@` Agent 处理任务                              | 默认消耗豆包 AI 点数，无需额外开通           |
+| **豆包 AI 同事** | 以 AI 同事的形式出现在 **AI 同事** 的 **企业提供** 区域，可以被 `@` 派活，也能在群里协作 | 可以配置可用范围和使用入口，消耗豆包 AI 点数 |
 
-豆包工作的伙伴通用操作参见 [在豆包工作中使用伙伴和小队](https://www.doubao.com/work/docs/zh-cn/articles/559204524686-workmates)。本文中的“员工自行添加”面向已购买豆包团队订阅或企业订阅、并已开通方舟 Agent 接入功能的企业，不适用于豆包个人版。
+同一次会话里，模型调用、工具调用和沙箱运行时都会折算成点数。方舟会统计用量，但不计费，也不产出客户账单。
 
-## 核心概念
+### 核心概念
 
-| 概念                    | 说明                                                                                     |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| **Managed Agents**      | 火山方舟提供的托管 Agent 运行框架，负责 Agent 配置、会话、工具调用和运行环境。           |
-| **Agent**               | 可复用的智能体配置，包含模型、系统提示词、技能和工具。豆包工作导入的是这项配置。         |
-| **渠道**                | 方舟 Managed Agents 中用于把 Agent 发布到豆包工作、飞书等外部入口的配置。                |
-| **资源项目（Project）** | 方舟资源的隔离边界。API Key 只能访问所属项目内的资源，后台添加时 Key 需与 Agent 同项目。 |
-| **API Key**             | 连接方舟账号时使用的鉴权凭证。它属于敏感信息，泄漏后可能造成资源越权访问和费用损失。     |
-| **工作伙伴**            | 豆包工作中的 Agent 使用入口，可以由员工自行添加，也可以由管理员统一提供。                |
-| **可用范围**            | 管理员分发时使用的访问范围，决定哪些企业员工可以看到并使用工作伙伴。                     |
+| 概念               | 说明                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| **Managed Agents** | 火山方舟提供的托管 Agent 服务。Agent 的配置、会话、工具调用和运行环境都由平台负责。                           |
+| **Agent**          | 一份可复用的智能体配置，包含模型、系统提示词、技能和工具。                                                    |
+| **渠道**           | 方舟 Managed Agents 中用来把 Agent 发布到豆包工作、飞书等外部入口的配置。                                     |
+| **AI 同事**        | 豆包工作中使用 Agent 的入口。企业发布的 Agent 会出现在 **AI 同事** 的 **企业提供** 区域，来源显示为火山方舟。 |
+| **可用范围**       | 管理员发布时设置的可见范围，决定哪些企业员工可以看到并使用这个 AI 同事。                                      |
+| **豆包 AI 点数**   | 豆包工作、飞书等入口共用的计费额度。通过豆包工作或飞书使用 Managed Agents 时，按实际用量扣减点数。            |
 
-## 前置条件
+## 用户及使用路径
 
-- 已开通火山方舟 Managed Agents，详情参见 [概述](https://ark.volcengine.com/region:cn-beijing/docs/overview)。
+| 角色         | 需要做什么                                                                                       | 操作位置                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Agent 开发者 | 开发并调试 Agent，准备技能、运行环境和业务需要的凭证，再把访问 Agent 的 API Key 提供给企业管理员 | 方舟 MaaS 控制台                                                                                 |
+| 企业管理员   | 在方舟控制台通过渠道把 Agent 发布到豆包工作，并配置可用范围和发布入口                            | 方舟 MaaS 控制台                                                                                 |
+| 企业员工     | 在豆包工作中找到 Agent，并给它派发任务                                                           | 豆包工作客户端：在 **新工作任务** 中输入 `@`，或在 **AI 同事** 的 **企业提供** 区域单击 **对话** |
 
-- 已在方舟中创建并调试 Agent。首次使用时，可参见 [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console)。
+企业通过渠道把 Agent 发布到豆包工作后，员工可以在豆包工作或 AI 同事中使用。
 
-- 员工自行添加时，你已登录豆包工作，所在企业已购买豆包团队订阅或企业订阅、已开通方舟 Agent 接入功能，并且你具备在 Agent 所在项目中创建 API Key 的权限。
+## 在豆包工作中使用
 
-- 管理员统一分发时，企业管理员已获得 [企业管理后台](https://www.doubao.com/work/docs/zh-cn/articles/190521670177-admin-console) 的智能体管理权限，并具备在方舟控制台 **渠道** 中发布 Agent 的权限；使用后台添加方式时，Agent 开发者还需要提供目标 Agent 和同一项目下的专用 API Key。
+### 前置条件
 
-- 待导入 Agent 不需要登录或授权第三方服务即可完成基础任务。如果 Agent 使用的第三方服务需要授权，先完成相应服务的登录或授权。
+- 已完成火山引擎账号注册、实名认证和企业认证。
+
+- 已开通火山方舟 Managed Agents。详情请参见 [Managed Agents 概述](https://ark.volcengine.com/region:cn-beijing/docs/overview)。
+
+- 已在方舟中创建并调试好 Agent。首次使用时，详情请参见 [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console)。
+
+- 已准备好 Agent 所在项目的 API Key。API Key 必须和 Agent 在同一个项目。如果 Agent 开发者和企业管理员不是同一个人，使用企业认可的密钥管理工具交接 API Key，不要通过群聊、工单或截图传递。
+
+- 企业已购买豆包团队订阅或企业订阅，并且还有可用的豆包 AI 点数。支持的订阅类型详情请参见 [支持的订阅与可用额度](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage#billing-plans)。
+
+- 待发布的 Agent 不需要登录或授权第三方服务，就能完成基础任务。如果 Agent 用到了需要授权的第三方服务，先完成对应服务的登录或授权。
 
 > **说明**
 
-> 当前只支持接入基于 Managed Agents 开发和配置的 Agent，不支持直接导入任意已有 Agent 服务。
+> 当前只支持接入基于 Managed Agents 开发和配置的 Agent，不能直接导入任意已有的 Agent 服务。
 
 > **注意**
 
-> API Key 可以访问所属项目中其权限范围内的资源。建议使用独立项目和专用 API Key，避免与其他应用共享凭证。如果 Agent 开发者和企业管理员不是同一人，使用企业批准的密钥管理工具交接 API Key，不要通过群聊、工单或截图传递。
+> API Key 可以访问所在项目中有权限访问的资源。一旦泄漏，别人可能越权访问资源，或者产生额外费用。建议为 Agent 单独建一个项目，并使用专用 API Key，不要和其他应用共用凭证。API Key 只在方舟控制台或官方授权页面填写，不要写进 Agent 的系统提示词、环境变量说明或对话消息。
 
-## 路径一：员工自行添加
+### 第 1 步：开通服务
 
-企业员工可以把自己在方舟中维护的 Agent 加入豆包工作。添加后，工作伙伴默认仅本人可用。
+1. 打开 [火山方舟服务开通页面](https://ark.volcengine.com/region:cn-beijing/openManagement?advancedActiveKey=manageAgent)，切换到 **Managed Agents** 标签页，单击 **开通服务**。也可以从火山方舟控制台左侧导航进入 **开通管理** \> **Managed Agents**。
 
-### 第 1 步：准备 Agent 和 API Key
+2. 按页面提示完成开通。开通前需要先完成实名认证和企业认证，入口在控制台右上角头像 \> **账号管理** \> **实名认证**。
 
-1. 在方舟 **Managed Agents** \> **Agents** 中打开目标 Agent，检查配置并运行一次测试任务。
+### 第 2 步：开发 Agent
 
-2. 确认 Agent 所在项目，在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 中创建专用 API Key。
+1. 在方舟控制台进入 **Managed Agents** \> **Agents**，单击 **创建 Agent**。按页面引导选择智能体类型、模型，填写系统提示词，并按需配置 Skills、Tools、MCPs，然后创建运行环境。操作步骤详情请参见 [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console)。
 
-3. 记录 Agent 名称，并安全保存 API Key。
+2. 在 **Sessions** 页面创建 Session 调试 Agent，确认它能完成目标任务。需要的话，再为 Agent 配置 [技能](https://ark.volcengine.com/region:cn-beijing/docs/skills)、[MCP](https://ark.volcengine.com/region:cn-beijing/docs/mcp) 或 [Vaults 凭据](https://ark.volcengine.com/region:cn-beijing/docs/use-vaults-authentication)。
 
-   > **说明**
+3. 在 Agent 所在项目的 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 中创建一个专用 API Key，记下 Agent 名称或 ID，并把 API Key 交给企业管理员。API Key 必须和 Agent 在同一个项目。
 
-   > API Key 必须与 Agent 位于同一项目，否则列表中不会出现目标 Agent。
+### 第 3 步：发布到豆包工作
 
-### 第 2 步：导入 Agent
+1. 打开方舟控制台的 [渠道](https://ark.volcengine.com/region:cn-beijing/managed-agents/channels) 页面，单击 **新增渠道**，**渠道类型** 选择 **豆包工作**。
 
-1. 打开豆包工作，单击左侧 **插件·技能·伙伴**，切换到 **工作伙伴** 页面，再单击右上角 **+ 创建** \> **接入火山方舟 Agent**。
+2. 按向导完成配置：
 
-2. 填写 API Key，选择目标 Agent 并完成添加。
+   - 选择已有的 API Key，或者新建一个 API Key。
 
-### 第 3 步：在豆包工作中使用
+   - 完成豆包工作授权，并创建豆包工作 AI 同事。
 
-1. 打开 **新工作任务**，在输入框中输入 `@`，搜索并选择刚添加的伙伴。
+   - 配置渠道策略、可用范围、发布入口和默认资源。
 
-2. 发送测试任务，检查回复、任务状态和产物。
+3. 核对发布摘要后提交。第一次发布只选择测试成员；验证通过后，再按企业的发布流程扩大可用范围。
 
-例如，数据分析 Agent 可以使用以下任务：
-
-> 汇总这份销售数据中的主要变化，列出三个异常指标，并给出下一步核查建议。
-
-### 第 4 步：按需在飞书中使用
-
-1. 在工作伙伴详情中选择 **飞书对话**，按指引完成添加或授权。
-
-2. 在飞书中发送测试任务，核对工作伙伴和授权账号。
-
-   > **说明**
-
-   > 豆包工作与飞书中的会话入口可能不同。不要假设两端共享同一个可见会话列表。
-
-## 路径二：管理员统一分发
-
-管理员可以选择以下任一方式分发 Agent。控制台发布在表单中完成豆包授权和豆包/飞书配置；后台添加需要单独准备 API Key。两种方式发布后都需要确认伙伴的可用范围。
-
-### 方式一：在方舟控制台发布
-
-1. 打开方舟控制台 **Managed Agents**，进入 **渠道**，单击 **添加**。
-
-2. 按表单指引完成 3 步配置，每一步完成后单击 **下一步**：
-
-   - 完成豆包授权。
-
-   - 补充豆包和飞书配置。
-
-   - 选择 Agent 及其配置。
-
-3. 按表单完成发布。发布后如需调整伙伴信息或可用范围，在豆包工作 **企业管理后台** \> **伙伴&小队管理** 中处理。首次发布只选择测试成员，验证通过后再按企业发布流程扩大范围。
-
-4. 打开豆包工作 **新工作任务**，输入 `@` 搜索目标伙伴，发送测试任务验证。
-
-### 方式二：在豆包工作后台添加
-
-#### 第 1 步：准备 Agent 和 API Key
-
-1. Agent 开发者在方舟 **Managed Agents** \> **Agents** 中测试目标 Agent。
-
-2. 在 Agent 所在项目的 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 中创建企业集成专用 API Key。
-
-3. 如果企业管理员不是 Agent 开发者，使用企业批准的密钥管理工具交接 API Key。
-
-   > **注意**
-
-   > 不要与个人调试或其他应用共享该 API Key，以免撤销访问时影响其他业务。
-
-#### 第 2 步：连接方舟账号
-
-1. 打开豆包工作 **企业管理后台** \> **伙伴&小队管理**。
-
-2. 单击 **添加** \> **接入火山方舟 Agent**。
-
-3. 填写 API Key，选择目标 Agent。
-
-#### 第 3 步：设置范围并发布
-
-1. 设置工作伙伴的名称、说明和 **可用范围**。
-
-2. 首次仅选择测试成员或测试部门，检查后发布。
-
-   > **说明**
-
-   > 可用范围过大会让仍在调试的 Agent 直接出现在企业员工的工作伙伴列表中。首次发布只选择测试成员；验证通过后，再按企业发布流程扩大范围。
-
-### 验证分发结果
-
-1. 使用测试成员账号打开 **新工作任务**，在输入框中输入 `@`，搜索并选择目标伙伴。
-
-2. 发送测试任务，检查回复、任务状态和产物。
-
-3. 使用范围外账号打开 **新工作任务**，确认在 `@` 搜索结果中找不到目标伙伴。
-
-### 确认飞书入口
-
-飞书入口取决于添加方式：
-
-- 通过方舟控制台发布：表单中已完成豆包和飞书配置，企业员工无需额外操作即可在飞书中使用同款伙伴。
-
-- 通过豆包工作后台添加：在工作伙伴详情中选择 **飞书对话**，按指引完成添加或授权。
+4. 发布成功后，在渠道详情中确认入口状态。授权、可用范围、入口和资源绑定等规则详情请参见 [平台托管发布到豆包工作](https://ark.volcengine.com/region:cn-beijing/docs/publish-agent-to-doubao-workmates)。
 
 > **说明**
 
-> 豆包工作与飞书中的会话入口可能不同。不要假设两端共享同一个可见会话列表。
+> 可用范围设置得太大，仍在调试的 Agent 会直接出现在企业员工的 AI 同事列表里。第一次发布只选测试成员，验证通过后再扩大范围。
 
-> **注意**
+### 验证发布结果
 
-> 只在豆包工作的方舟账号连接窗口中填写 API Key。不要把 API Key 填进 Agent 的系统提示词、环境变量说明、工作伙伴介绍或对话消息；这些内容可能进入运行上下文或被其他人看到。
+1. 用测试成员账号打开豆包工作客户端，在 **新工作任务** 的输入框中输入 `@`，搜索并选择目标 AI 同事，然后发送一条测试任务，检查回复、任务状态和产物。
 
-## 验证结果
+2. 打开左侧的 **AI 同事** 页面，在 **企业提供** 区域确认能看到目标 AI 同事，来源显示为 **火山方舟**。单击 **对话** 也可以发起任务。
 
-完成所选路径的检查，并满足公共检查项，说明基础接入链路已经跑通：
+3. 换一个不在可用范围内的账号，打开 **新工作任务** 和 **AI 同事**，确认找不到目标 AI 同事。
 
-- **员工自行添加**：在 **新工作任务** 中输入 `@` 后，可以搜索并选择目标伙伴。
+4. 如果还要在飞书中使用，在渠道配置中开启 **同时发布到飞书**，并完成飞书配置。飞书入口的配置详情请参见 [平台托管发布到豆包工作](https://ark.volcengine.com/region:cn-beijing/docs/publish-agent-to-doubao-workmates)。
 
-- **管理员统一分发**：管理员可以在方舟控制台 **渠道** 或豆包工作后台找到目标 Agent；测试成员可以在 **新工作任务** 中通过 `@` 选择目标伙伴，范围外成员无法搜索到它。
+### 高级配置：运行环境和凭据
 
-- **公共检查**：发送任务后可以看到回复和任务状态变化，任务执行过程中没有鉴权或工具调用错误；Agent 生成文件时，豆包工作可以展示并打开对应产物。
+通过渠道发布时，可以在资源绑定中选择默认环境、默认记忆和默认凭证库。如果要把 Agent 固定绑定到某个自托管环境或 Vault，可以在 Agent 的 metadata 中设置以下字段：
 
-## 计费说明
-
-从豆包工作、飞书侧发起的调用支持基于飞书 AI 包扣费，不产生方舟侧账单。
-
-## 高级配置：指定运行环境和凭据
-
-Agent 的 metadata 支持以下字段，用于把工作伙伴绑定到指定的自托管环境和 Vault 凭据：
-
-| 字段        | 类型   | 说明                                                                                         |
-| ----------- | ------ | -------------------------------------------------------------------------------------------- |
-| `env_id`    | String | Agent 使用的自托管环境（Self\-hosted Environment）ID。创建 Session 时写入 `environment_id`。 |
-| `vault_ids` | String | Agent 使用的 Vault ID 列表。字段值是 JSON 序列化后的字符串，创建 Session 前会解析为数组。    |
+| 字段        | 类型   | 说明                                                                                                   |
+| ----------- | ------ | ------------------------------------------------------------------------------------------------------ |
+| `env_id`    | String | Agent 使用的自托管环境（Self\-hosted Environment）ID。创建 Session 时，这个值会写入 `environment_id`。 |
+| `vault_ids` | String | Agent 使用的 Vault ID 列表。字段值是一个 JSON 数组字符串，创建 Session 前会解析成数组。                |
 
 示例：
 
@@ -19615,34 +19727,67 @@ Agent 的 metadata 支持以下字段，用于把工作伙伴绑定到指定的�
 
 > **说明**
 
-> 将示例中的值替换为实际的环境 ID 和 Vault ID。当前页面暂未提供直接修改 metadata 的入口，需要通过 API 或 CLI 更新。
+> 把示例中的值换成实际的环境 ID 和 Vault ID。metadata 中设置了 `env_id` 时，创建 Session 会优先使用这个环境；`vault_ids` 会追加到渠道为该用户绑定的 Vault 后面。
+
+## 使用案例
+
+### 知识视频 MA
+
+知识视频 MA 可以把一份文档、报告、手册、课件或一段对话描述，自动做成有讲解、有图示、有旁白字幕的视频。适合课程教学、新人培训、商品讲解、营销物料等知识型视频生产。
+
+1. 打开方舟控制台，进入 **Managed Agents** \> **快速开始**，找到知识视频，单击 **立即体验**。
+
+2. 在知识视频页面右上角单击 **发布至豆包工作**。
+
+3. 按向导选择 API Key，完成企业授权后发布。
+
+4. 发布完成后，在豆包工作中 `@` 对应的 AI 同事，说明视频主题和材料，就可以开始制作。
+
+知识视频 API 的调用方式详情请参见 [使用知识视频 API 生成讲解视频](https://ark.volcengine.com/region:cn-beijing/docs/knowledge-video-api-guide)。
+
+### Seedance MA
+
+在豆包工作中使用 Seedance MA 时，只要用一句话或一段话描述创作目标，它就会自己规划并执行素材搜索与生成、脚本编写、分镜设计、剪辑拼接等任务，最终产出图片或视频成品。
+
+1. 在方舟控制台创建 Agent 时，智能体类型选择 **Seedance Managed Agent**。
+
+2. 按前面的操作指南创建环境，并发布到豆包工作。
+
+3. 在豆包工作中调用 Seedance MA，提交创作目标即可。
+
+> **说明**
+
+> 使用 Seedance MA 前，需要先开通 Doubao\-Seedance\-2.5、Doubao\-Seedream\-5.5、Doubao\-Seed\-2.1\-pro 等模型服务。具体需要哪些模型，以控制台创建页面显示的为准。
+
+API 调用方式详情请参见 [使用 Seedance Managed Agent 生成图片和视频](https://ark.volcengine.com/region:cn-beijing/docs/visual-creation-agent)。
+
+### 连接企业内网 Sandbox
+
+Managed Agents 可以把企业内网的开发机作为 Self\-hosted Sandbox，和云上的 Agent 配合使用。这样在豆包工作中就能访问企业内网的数据和工具，不需要把企业内网暴露到公网。
+
+配置方式详情请参见 [自托管环境概述](https://ark.volcengine.com/region:cn-beijing/docs/self-hosted-environment-overview)。
+
+## 计费说明
+
+2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用，默认扣减可用的豆包 AI 点数，不需要额外开通。按点数计费的会话不产生火山方舟账单。
+
+支持哪些额度、点数怎么换算，详情请参见 [计费与用量](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage#billing-doubao-quota)。
 
 ## 常见问题
 
-| 现象                                 | 优先检查                                                                                      | 处理方法                                                                             |
-| ------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 连接方舟账号失败                     | API Key 是否完整、是否已禁用                                                                  | 在方舟控制台检查 Key 状态；Key 已泄漏或失效时，创建新 Key 后重新连接                 |
-| Agent 列表为空                       | API Key 所属项目是否正确                                                                      | 切换到目标 Agent 所在项目，创建该项目的专用 API Key                                  |
-| 列表中没有目标 Agent                 | Agent 是否位于同一项目、是否能在方舟中正常运行                                                | 回到方舟核对 Agent ID，并完成一次控制台测试                                          |
-| 看不到 **接入火山方舟 Agent**        | 所在企业是否已购买豆包团队订阅或企业订阅，是否进入正确租户，以及是否已开通方舟 Agent 接入功能 | 确认使用企业版并进入正确租户；联系企业管理员检查企业订阅和功能配置                   |
-| 方舟控制台发布后，豆包工作看不到伙伴 | 豆包授权和豆包/飞书配置是否完成                                                               | 回到 **渠道** 检查表单配置并补齐，再重新发布                                         |
-| 飞书中找不到同款伙伴                 | 使用哪种添加方式                                                                              | 控制台发布无需额外操作；后台添加需在工作伙伴详情中开通 **飞书对话**                  |
-| 提示 Agent 已被添加                  | 该 Agent 是否已由其他成员注册                                                                 | 如果页面提示该 Agent 已被添加，不要重复注册；按页面提示联系现有添加人申请使用权限    |
-| 新增其他 Agent 时仍要求输入 API Key  | 是否误认为页面会自动填充上次使用的 Key                                                        | 这是预期行为；每次新增接入都需重新输入 API Key                                       |
-| 员工自行添加后无法 `@` 目标伙伴      | 当前登录账号是否为执行添加操作的账号                                                          | 切换到正确账号，打开 **新工作任务**，输入 `@` 后搜索目标伙伴                         |
-| 企业员工无法 `@` 目标伙伴            | 是否已发布、当前账号是否在可用范围内                                                          | 修正可用范围，再让员工在 **新工作任务** 中输入 `@` 搜索目标伙伴                      |
-| 可以发起任务但执行失败               | Agent 自身配置、工具或外部依赖是否可用                                                        | 使用相同输入在方舟中复现；先修复 Agent，再重新验证豆包工作链路                       |
-| 第三方工具要求登录                   | Agent 使用的第三方服务是否需要当前使用者登录或授权                                            | 按页面指引完成第三方服务的登录或授权；验证基础接入链路时，先使用不需要额外授权的任务 |
+### 接入与使用问题
 
-## 进阶方向
-
-- 为 Agent 增加技能，固化企业任务的步骤与输出要求，详情参见 [技能](https://ark.volcengine.com/region:cn-beijing/docs/skills)。
-
-- 为 Agent 配置 MCP，接入企业外部系统，详情参见 [MCP](https://ark.volcengine.com/region:cn-beijing/docs/mcp)。
-
-- 使用 Vaults 为不同人员注入各自的第三方凭据，详情参见 [使用 Vaults 认证](https://ark.volcengine.com/region:cn-beijing/docs/use-vaults-authentication)。
-
-- 了解 Session 和事件流，排查任务运行过程，详情参见 [Session 事件流](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)。
+| 现象                                    | 优先检查                                                 | 处理方法                                                                           |
+| --------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 配置 API Key 失败，或 API Key 不可用    | API Key 是否完整、是否被禁用、是否和 Agent 在同一个项目  | 在方舟控制台检查 Key 的状态和所属项目。Key 已泄漏或失效时，新建 Key 后重新配置     |
+| Agent 列表为空，或找不到目标 Agent      | API Key 所属项目是否正确，Agent 能否在方舟中正常运行     | 切到 Agent 所在项目，创建专用 API Key，并在方舟中做一次控制台测试                  |
+| 看不到「渠道」或「新增渠道」            | 当前账号是否有方舟控制台的发布权限                       | 联系企业管理员确认发布权限                                                         |
+| 发布后，豆包工作里看不到 AI 同事        | 发布是否成功、豆包授权是否完成、可用范围是否包含当前账号 | 回到渠道详情检查发布状态和可用范围。第一次发布先选测试成员，验证后再扩大范围       |
+| AI 同事的「企业提供」里找不到目标 Agent | 当前账号是否在可用范围内、是否登录了正确的企业租户       | 让管理员核对可用范围，并确认登录的是目标企业                                       |
+| 员工无法 `@` 目标 AI 同事               | 当前账号是否在可用范围内、AI 同事名称是否正确            | 让管理员修正可用范围，员工再在 **新工作任务** 里输入 `@` 搜索                      |
+| 飞书里找不到同款 AI 同事                | 发布时是否开启「同时发布到飞书」，并完成飞书配置         | 回到渠道配置，开启飞书入口并补齐配置                                               |
+| 能发起任务，但执行失败                  | Agent 的配置、工具或外部依赖是否可用                     | 用相同的输入在方舟中复现。先修好 Agent，再重新验证豆包工作链路                     |
+| 第三方工具要求登录                      | Agent 使用的第三方服务，是否需要当前使用者登录或授权     | 按页面指引完成第三方服务的登录或授权。验证基础接入链路时，先用不需要额外授权的任务 |
 
 <a id="doc-2709539"></a>
 
@@ -20837,6 +20982,8 @@ echo "Deleted Session, Agent, and Environment."
 使用自有语音资源时，在豆包语音控制台选择目标项目，开通旁白或配乐所需模型，获取该项目的语音 API Key 并配置在服务端。提交知识视频制作请求时仍使用方舟 API Key。开通与状态说明见 [模型开通指引](https://ark.volcengine.com/region:cn-beijing/docs/activation-management)。
 
 ### 配置调用环境
+
+本地已安装 `curl` 7.76.0 或更高版本。
 
 将 API Key 和接入地址配置为环境变量：
 
@@ -22168,15 +22315,61 @@ Managed Agents 会根据目标模型版本分别校验 `thinking`、`reasoning_e
 
 > 来源：[https://docs.volcengine.com/docs/82379/2886109?lang=zh](https://docs.volcengine.com/docs/82379/2886109?lang=zh)
 
-Managed Agents 的费用由模型调用、Agent 运行时和工具调用三项累加。先确认哪些状态和调用会计费，再按示例算出金额，最后到费用中心核对用量和账单。模型调用单价以 [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) 为准。
+默认情况下，Managed Agents 按量后付费，费用由模型调用、Agent 运行时和工具调用三项累加。先确认哪些状态和调用会计费，再按示例算出金额，最后到费用中心核对用量和账单。模型调用单价以 [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) 为准。
+
+使用豆包工作的企业也可以使用豆包 AI 额度直连计费，具体规则详情请参见 [豆包 AI 额度直连计费](https://www.volcengine.com/docs/82379/2886109#billing-doubao-quota)。
 
 ## 计费方式
 
 - **计费依据**：按 Agent 运行过程中实际产生的模型 token 用量、Agent 运行时时长和工具调用次数三项累加。
 
-- **付费方式**：按量后付费。免费额度优先抵扣，用完后超出部分按后付费结算。
+- **付费方式**：方舟账单按量后付费。免费额度优先抵扣，用完后超出部分按后付费结算。
 
-- **结算周期**：三类费用均按小时出账。
+## 豆包 AI 额度直连计费
+
+2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用时，默认扣减可用的豆包 AI 点数，不需要额外开通。按点数计费的会话不产生方舟侧账单。
+
+采用点数计费后，整条会话的模型调用、图片生成、视频生成、工具调用和 Agent 运行时费用均计入豆包 AI 额度；方舟统计用量，不向客户出账单，额度扣减明细由豆包工作侧出具。
+
+### 支持的订阅与可用额度
+
+所有豆包团队订阅、企业订阅客户，都可以消耗以下额度来使用火山 Managed Agents：
+
+- 豆包团队订阅 \- 标准套餐席位赠送的可共享点数
+
+- 豆包企业订阅 \- 领航套餐席位自带与赠送的点数
+
+- 豆包订阅用量套餐（月）/（年）的点数
+
+- 豆包企业用量套餐 \- 200 万点 / 600 万点 / 2000 万点 / 2 亿点的点数
+
+> **说明**
+
+> 以下额度不能用于 Managed Agents：豆包团队订阅 \- 标准套餐席位自带的点数、AI 基础版、豆包企业版的点数。
+
+额度来源和扣减规则可以查看以下文档：
+
+- [豆包工作 AI 同事用量与额度说明](https://www.doubao.com/work/docs/zh-cn/articles/205315927051-ai-coworker-credits)
+
+- [豆包团队订阅、企业订阅额度使用说明](https://www.doubao.com/work/docs/zh-cn/articles/071094041699-quota-rules)
+
+### AI 点数如何换算
+
+Managed Agents 的费用由模型调用、运行时和工具调用三部分组成，原始定价详情请参见 [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing#managed-agents)。豆包 AI 点数按 1 元 ≈ 20.2 点换算，下面以 Doubao\-Seed\-2.1\-pro 为例：
+
+| 计费项目                            | 单价（刊例价）      | 扣减点数                 |
+| ----------------------------------- | ------------------- | ------------------------ |
+| 模型输入（≤1024K 档）               | 6 元 / 百万 Token   | 121.21 点数 / 百万 Token |
+| 模型缓存命中                        | 1.2 元 / 百万 Token | 24.24 点数 / 百万 Token  |
+| 模型输出                            | 30 元 / 百万 Token  | 606.06 点数 / 百万 Token |
+| 运行时（2C4G 基准，按规格倍率放大） | 0.50 元 / 小时      | 10.10 点数 / 小时        |
+| 工具调用（网页搜索、图文搜索等）    | 0.02 元 / 次        | 0.404 点数 / 次          |
+
+> **说明**
+
+> 表里的模型行以 Doubao\-Seed\-2.1\-pro 为例，实际支持方舟的全部模型。单价和扣减点数以官网定价和实际账单为准。
+
+模型调用、Agent 运行时和工具调用的计数规则与完整单价详情请参见 [计费规则与价格](https://www.volcengine.com/docs/82379/2886109#billing-rules-and-prices)。
 
 ## 计费规则与价格
 
@@ -22280,7 +22473,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 - **注意事项**：后续计费口径以产品公告为准。
 
-## 计费示例
+## 方舟账单计费示例
 
 示例模型为 Doubao\-Seed\-2.1\-pro，输入 6.00 元/M tokens、输出 30.00 元/M tokens；沙箱规格为 `1x`（0.50 元/小时）；`web_search` 为 0.02 元/次。实际单价以模型价格页为准。
 
@@ -22294,6 +22487,8 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 两行都包含模型调用、Agent 运行时和工具调用三项费用；三项相加即为示例的总费用，未使用的工具不产生费用。
 
 ## 查询用量和费用
+
+- **方舟账单**：费用中心的免费额度和账单明细查询适用于方舟账单；豆包 AI 点数计费的扣减明细由豆包工作侧出具。
 
 - **Session 用量**：查询会话详情接口的 `usage` 字段，返回 `active_seconds`（实际运行累计秒数）、`input_tokens`、`output_tokens`、缓存 token 和 `server_tool_use`（服务端工具用量）。`input_tokens` 已包含缓存读取部分，缓存字段是明细，不是额外累加项。字段说明参见 [查询会话详情](https://ark.volcengine.com/region:cn-beijing/docs/get-session-api)。
 

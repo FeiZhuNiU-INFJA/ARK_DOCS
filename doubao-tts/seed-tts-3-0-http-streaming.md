@@ -222,7 +222,19 @@ POST `https://voice.cn-beijing.volces.com/api/v3/text-to-speech/{voice_id}/strea
 
 ---
 
-**silence_duration** `number`
+**max_length_to_filter_parenthesis** `integer`
+
+指定过滤括号内文本的长度，单位为字符，默认为0（即不过滤），推荐取值范围0~100。
+
+> **说明**
+
+* > 该参数用于过滤文本中括号内的注释、补充说明等无需朗读的内容。
+
+* > 当括号内文本字符数超过设定值时，该括号的过滤功能将失效，括号内内容会被正常朗读。若存在较长的括号文本需要过滤，建议客户端在送入合成前自行完成前置过滤，以避免过滤失效及不必要的时延。
+
+---
+
+**silence_duration** `integer`
 
 默认 `0` ms，取值范围 `0–30000` ms。静音仅追加在整段文本的最后一句末尾。
 

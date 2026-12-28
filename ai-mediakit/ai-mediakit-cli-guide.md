@@ -20,7 +20,7 @@ AI MediaKit CLI (`mediakit-cli`) 是 AI MediaKit 的官方命令行工具，将�
 
 * **待处理视频文件 URL**：准备一个您希望增强画质的视频文件 URL。请确保该视频 URL 处于公网可访问状态（支持 HTTP/HTTPS 协议），文件大小不超过 10 GB。
 
-   * 若您没有可用视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/82379/1366799?lang=zh)完成视频生成并获取视频地址。
+   * 若您没有可用视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/ark/video-gen-tt?lang=zh)完成视频生成并获取视频地址。
 
    * 为方便您快速测试，本文后续步骤的示例代码中提供了一个可直接使用的演示视频 URL。
 
@@ -32,7 +32,7 @@ AI MediaKit CLI (`mediakit-cli`) 是 AI MediaKit 的官方命令行工具，将�
 npm install -g @volcengine/mediakit-cli
 ```
 
-此方法会自动下载并安装与您当前平台和架构匹配的二进制文件。如需使用其他安装方式，请参见后文的[安装与部署](https://docs.volcengine.com/docs/6448/2523671#eca01f31)章节。
+此方法会自动下载并安装与您当前平台和架构匹配的二进制文件。如需使用其他安装方式，请参见后文的[安装与部署](https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide#eca01f31)章节。
 
 ### 步骤 2：初始化 CLI
 
@@ -325,7 +325,7 @@ mediakit-cli doctor
 
 > **说明**
 
-> `doctor` 提供的 Homebrew 安装建议可能已过时。关于如何正确安装 FFmpeg 及其扩展库，请参考[Q2：doctor 提示缺少 libass/libharfbuzz 等库怎么办？](https://docs.volcengine.com/docs/6448/2523671#G7jDETlq2C)
+> `doctor` 提供的 Homebrew 安装建议可能已过时。关于如何正确安装 FFmpeg 及其扩展库，请参考[Q2：doctor 提示缺少 libass/libharfbuzz 等库怎么办？](https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide#G7jDETlq2C)
 
 ## 核心使用方法
 
@@ -823,7 +823,7 @@ mediakit-cli shared query-task --task-id <task_id> --poll-complete --max-poll-at
 
 #### shared query\-task — 任务查询（仅限云端）
 
-详见上文[异步任务管理](https://docs.volcengine.com/docs/6448/2523671#iMViClmN3c)章节。
+详见上文[异步任务管理](https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide#iMViClmN3c)章节。
 
 ## 常见问题
 

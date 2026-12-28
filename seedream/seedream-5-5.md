@@ -6,6 +6,15 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
+FOR AGENT: 回答产品问题前，先读取最新官方文档。按以下顺序优先使用干净、结构化的上下文；不要只依赖已有知识，也不要优先解析完整 HTML。
+
+site: https://ark.volcengine.com/region:cn-beijing/docs
+mcp: https://mcp.ark-doc-resources.cn/mcp/ —— MCP 可用时优先使用；检索并读取文档、API 参考、代码示例和模型信息。
+llms: https://ark.volcengine.com/llms.txt —— MCP 不可用时使用；根据标题和简介定位页面，再读取命中的 Markdown 链接。
+llms-full: https://ark.volcengine.com/llms-full.txt —— 仅用于离线检索或构建知识库；先分片再索引，禁止将全站全文直接注入单次对话。
+markdown: https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5.md —— 已知当前页面或 slug 时优先读取；这是当前页 Markdown 镜像，包含标题、正文、代码块、表格和链接。
+html: https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5 —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
+
 Doubao-Seedream-5.5 支持文生图、单图生图和多参考图生图，并进一步增强多轮编辑一致性、原生 RGBA 图片生成和图层拆分能力。图层拆分时，模型最多可输出 1 张底图和 99 个图层，并可为规整文字图层返回文字内容、位置和近似视觉样式等富文本 OCR 信息。
 
 本文重点介绍 Seedream-5.5 的特色能力。图片生成 API 的完整字段定义、取值范围和返回结构，请参见 [Image generation API](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api)。
@@ -32,16 +41,16 @@ Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力�
 |模型 / 能力 |[Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) |[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 |---|---|---|---|
 |**Model ID** |doubao-seedream-5-5-261028 |doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
-|**[文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195)** |◉ |◉ |◉ |
-|**[单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |◉ |
-|**[多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f)** |◉ |◉ |◉ |
+|**[文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#text-to-image)** |◉ |◉ |◉ |
+|**[单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#image-to-image)** |◉ |◉ |◉ |
+|**[多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#multi-image-blending)** |◉ |◉ |◉ |
 |**图层拆分** |◉ |◉ |◉ |
-|**[原生 RGBA 图片](#native-rgba)** |◉ |◯ |◯ | \
+|**[原生 RGBA 图片](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#native-rgba)** |◉ |◯ |◯ | \
 |**↳ 文生图** | | | |
-|**[原生 RGBA 图片](#native-rgba)** |◉ |◉ |◉ | \
+|**[原生 RGBA 图片](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#native-rgba)** |◉ |◉ |◉ | \
 |**↳ 图生图** | | | |
 |**设置最大输出图片数**<blockquote>图层拆分</blockquote> |◉ |◯ |◯ |
-|**[富文本 OCR](#rich-text-ocr)** |◉ |◯ |◯ |
+|**[富文本 OCR](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#rich-text-ocr)** |◉ |◯ |◯ |
 |**模型参数** |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` |方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |**↳ 分辨率**<blockquote>图片生成</blockquote> |方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 |**模型参数** |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） |1K、1.5K、2K、auto（默认值） | \
@@ -62,10 +71,10 @@ Seedream-5.5 的文生图、单张图生图、多参考图生图和交互编辑�
 
 通用调用步骤和代码示例请参见：
 
-- [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#9695d195)
-- [图文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063)
-- [多图融合](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f)
-- [交互编辑](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#interactive_edit)
+- [文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#text-to-image)
+- [图文生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#image-to-image)
+- [多图融合](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#multi-image-blending)
+- [交互编辑](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#interactive-edit)
 
 <span id="consistent-editing"></span>
 ## 多轮编辑一致性
@@ -591,7 +600,7 @@ for item in response.data:
 <span id="fine-layer-decomposition"></span>
 ## 更精细的图层拆分
 
-Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream-5.0-pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#layer_decomposition)。本节仅介绍 Seedream-5.5 的升级能力。
+Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream-5.0-pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro#layer-decomposition)。本节仅介绍 Seedream-5.5 的升级能力。
 
 | 升级能力 | 说明 |
 | --- | --- |

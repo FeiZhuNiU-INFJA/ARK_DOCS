@@ -22,7 +22,7 @@ mediakit\-cli npm 包内置 3 个按功能域划分的 skill：
 
 > **说明**
 
-> 多数工具以异步任务方式在云端执行。任务提交后，系统将返回 `task_id`，您可以通过 `shared query-task` 命令查询任务结果。在本地模式下，除字幕擦除、画质增强、图片转视频这三个功能外，其余任务将同步返回结果。详细的执行规则请参考 [AI MediaKit CLI 用户指南](https://docs.volcengine.com/docs/6448/2523671)。
+> 多数工具以异步任务方式在云端执行。任务提交后，系统将返回 `task_id`，您可以通过 `shared query-task` 命令查询任务结果。在本地模式下，除字幕擦除、画质增强、图片转视频这三个功能外，其余任务将同步返回结果。详细的执行规则请参考 [AI MediaKit CLI 用户指南](https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide)。
 
 ## 快速开始：通过自然语言完成“云端增强+本地剪辑”
 
@@ -38,7 +38,7 @@ mediakit\-cli npm 包内置 3 个按功能域划分的 skill：
 
 * **待处理视频文件 URL**：准备一个您希望增强画质的视频文件 URL。请确保该视频 URL 处于公网可访问状态（支持 HTTP/HTTPS 协议），文件大小不超过 10 GB。
 
-   * 若您没有可用视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/82379/1366799?lang=zh)完成视频生成并获取视频地址。
+   * 若您没有可用视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/ark/video-gen-tt?lang=zh)完成视频生成并获取视频地址。
 
    * 为方便您快速测试，本文后续步骤的示例代码中提供了一个可直接使用的演示视频 URL。
 
@@ -56,7 +56,7 @@ mediakit-cli version
 
 > **说明**
 
-> 详细安装说明，请查看[AI MediaKit CLI 用户指南](https://docs.volcengine.com/docs/6448/2523671)。
+> 详细安装说明，请查看[AI MediaKit CLI 用户指南](https://docs.volcengine.com/docs/intelligent-processing/ai-mediakit-cli-guide)。
 
 ### 步骤 2：安装 AI MediaKit Skill
 

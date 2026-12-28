@@ -22,7 +22,7 @@ AI MediaKit 的画质增强（大模型版）工具，专为 Seedance 2.0 等 AI
 
 2. **准备视频文件**：准备由 AI 生成的原始视频 URL。
 
-   * 若您尚未生成视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/82379/1366799?lang=zh)完成视频生成并获取视频地址。请确保该视频 URL 处于公网可访问状态（支持 HTTP/HTTPS 协议）。
+   * 若您尚未生成视频，可参考[火山方舟视频生成文档](https://www.volcengine.com/docs/ark/video-gen-tt?lang=zh)完成视频生成并获取视频地址。请确保该视频 URL 处于公网可访问状态（支持 HTTP/HTTPS 协议）。
 
    * 为方便您快速测试，本文后续步骤的示例代码中提供了一个可直接使用的演示视频 URL。
 
@@ -52,7 +52,7 @@ AI MediaKit 的画质增强（大模型版）工具，专为 Seedance 2.0 等 AI
 
 > **说明**
 
-> **成本提示**：画质增强（大模型版）是付费工具。为节约成本，建议您预先[购买多媒体处理资源包](https://console.volcengine.com/imp/ai-mediakit/resource-package-management)。以本快速入门演示的将视频增强至 1080p、50 fps 规格为例，每处理 1 分钟视频，将从资源包中抵扣 10 分钟额度。您可以先购买一份售价 9 元的 10 分钟资源包，处理约 1 分钟此类规格的视频，相比按量付费可节省 10% 费用。详细的计费规则与资源包抵扣关系，请分别参考[视频工具计费](https://docs.volcengine.com/docs/6448/2486473)和[资源包](https://docs.volcengine.com/docs/6448/2533606)。
+> **成本提示**：画质增强（大模型版）是付费工具。为节约成本，建议您预先[购买多媒体处理资源包](https://console.volcengine.com/imp/ai-mediakit/resource-package-management)。以本快速入门演示的将视频增强至 1080p、50 fps 规格为例，每处理 1 分钟视频，将从资源包中抵扣 10 分钟额度。您可以先购买一份售价 9 元的 10 分钟资源包，处理约 1 分钟此类规格的视频，相比按量付费可节省 10% 费用。详细的计费规则与资源包抵扣关系，请分别参考[视频工具计费](https://docs.volcengine.com/docs/intelligent-processing/video-tool-billing)和[资源包](https://docs.volcengine.com/docs/intelligent-processing/resource-pack)。
 
 #### 第 1 步：提交任务
 
@@ -93,7 +93,7 @@ curl -X POST 'https://mediakit.cn-beijing.volces.com/api/v1/tools/enhance-video-
 
 #### 第 2 步：获取结果
 
-画质增强属于高计算量任务，需要一定处理时间。您需要轮询[查询任务信息 API](https://docs.volcengine.com/docs/6448/2278532)接口，直到任务状态 `status` 变为 `completed`。
+画质增强属于高计算量任务，需要一定处理时间。您需要轮询[查询任务信息 API](https://docs.volcengine.com/docs/intelligent-processing/query-task)接口，直到任务状态 `status` 变为 `completed`。
 
 ```Bash
 curl -X GET 'https://mediakit.cn-beijing.volces.com/api/v1/tasks/{task_id}' \
@@ -128,12 +128,12 @@ curl -X GET 'https://mediakit.cn-beijing.volces.com/api/v1/tasks/{task_id}' \
 
 恭喜您完成了首次 AIGC 视频画质增强！您可以根据业务场景，继续探索 AI MediaKit 提供的不同画质增强方案：
 
-* [画质增强（大模型版）](https://docs.volcengine.com/docs/6448/2407223)：基于 Diffusion 模型，擅长修复和生成内容细节，能将低分辨率的 AIGC 视频提升至高清水准，实现降本增效。
+* [画质增强（大模型版）](https://docs.volcengine.com/docs/intelligent-processing/enhance-video-generative-guide)：基于 Diffusion 模型，擅长修复和生成内容细节，能将低分辨率的 AIGC 视频提升至高清水准，实现降本增效。
 
-* [画质增强（标准版和专业版）](https://docs.volcengine.com/docs/6448/2279961)：深入了解**标准版**与**专业版**的算法模型差异，掌握详细配置逻辑，以及如何参考 RTF 系数进行任务耗时预估等信息。
+* [画质增强（标准版和专业版）](https://docs.volcengine.com/docs/intelligent-processing/enhance-video-guide)：深入了解**标准版**与**专业版**的算法模型差异，掌握详细配置逻辑，以及如何参考 RTF 系数进行任务耗时预估等信息。
 
 * 视频剪辑（将增强后的视频作为素材进行二次加工）：
 
-   * [音视频拼接](https://docs.volcengine.com/docs/6448/2279956)：将多个增强后的素材按顺序进行拼接，并添加转场效果。
+   * [音视频拼接](https://docs.volcengine.com/docs/intelligent-processing/media-concatenation-guide)：将多个增强后的素材按顺序进行拼接，并添加转场效果。
 
-   * [音视频裁剪](https://docs.volcengine.com/docs/6448/2279960)：从增强后的视频中精确提取出您需要的任意时间段。
+   * [音视频裁剪](https://docs.volcengine.com/docs/intelligent-processing/trim-media-guide)：从增强后的视频中精确提取出您需要的任意时间段。

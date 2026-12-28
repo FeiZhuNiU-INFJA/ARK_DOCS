@@ -1,6 +1,6 @@
 # 火山方舟 · Managed Agents API 参考
 
-> 按官方目录收录 9 个资源组、141 页。点击接口名查看原文，每页附官方来源。
+> 按官方目录收录 9 个资源组、142 页。点击接口名查看原文，每页附官方来源。
 
 ## 目录
 
@@ -76,6 +76,7 @@
 - [查询会话列表](#doc-2555934)
 - [查询会话详情](#doc-2555937)
 - [更新会话标题和标签](#doc-2555939)
+- [分叉会话](#doc-2856978)
 - [升级会话](#doc-2673930)
 - [归档会话](#doc-2798354)
 - [删除会话](#doc-2555940)
@@ -93,7 +94,6 @@
 - [会话线程 / 查询线程详情](#doc-2555954)
 - [会话线程 / 查询线程事件列表](#doc-2555955)
 - [会话线程 / 流式获取线程事件](#doc-2555956)
-- [分叉会话](#doc-2856978)
 
 ### Webhooks（12 页）
 
@@ -110,7 +110,7 @@
 - [查询 Webhook 事件列表](#doc-2780814)
 - [Webhook 事件结构参考](#doc-2780816)
 
-### Vaults（10 页）
+### Vaults（11 页）
 
 - [创建保管库](#doc-2555957)
 - [查询保管库列表](#doc-2555958)
@@ -122,6 +122,7 @@
 - [凭证管理 / 查询凭证详情](#doc-2555964)
 - [凭证管理 / 更新凭证](#doc-2555965)
 - [凭证管理 / 删除凭证](#doc-2555966)
+- [凭证管理 / 验证MCP OAuth凭证有效性](#doc-2555967)
 
 ### Memory Stores（11 页）
 
@@ -370,7 +371,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -962,9 +963,13 @@ DSH 自带网页搜索与抓取的开关。
 
 > **说明**
 
-> 省略或传 `null` 时使用平台默认策略。显式阈值必须不超过模型上下文窗口的 80%，超过上限时请求返回 400 `InvalidParameter`。
+> 省略或传 `null` 时使用运行时默认策略。取值范围随智能体类型不同：
 
-**最小值**：`50000`
+> 通用 Agent 与 Seedance Managed Agent 为 50000～模型上下文窗口的 80%；Codex Agent 为 1～模型上下文窗口的 100%；DeepSeek Harness Agent 为 50000～模型上下文窗口的 80%，且不超过主模型窗口减去 16384。
+
+> 超过上限时请求返回 400 `InvalidParameter`。
+
+**最小值**：`1`
 
 **instructions** `string`  |  摘要指令
 
@@ -974,7 +979,7 @@ DSH 自带网页搜索与抓取的开关。
 
 > **说明**
 
-> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。
+> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。DeepSeek Harness Agent 不支持自定义压缩指令，传入非空值返回 400。Seedance Managed Agent 使用内置压缩提示词。
 
 **description** `string`  |  智能体描述
 
@@ -1202,6 +1207,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 * 自定义工具需填写名称、功能描述和输入参数定义。
 
+* `codex` 与 `deepseek-harness` 使用 `agent_toolset_20261001` 配置平台工具 `web_search`、`web_fetch`；其内置工具由运行时提供，不在 `tools` 中配置，不能使用 `agent_toolset_20260916`。
+
 * 创建 Seedance Managed Agent 时，必须同时配置基础工具集和多模态工具集。基础工具集使用 `agent_toolset_20260916`；多模态工具集使用 `agent_toolset_multimodal_20260825`。
 
 * 多模态工具集中必须启用 `image_generate`、`visual_search`、`general_search` 和 `compose_video`；`video_generate` 可按需启用。
@@ -1217,6 +1224,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -1526,7 +1535,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -2100,7 +2109,7 @@ DSH 自带网页搜索与抓取的开关。
 
 **context_management** `object[]`  |  上下文管理
 
-智能体版本的上下文管理策略。创建、更新或查询 Agent 的响应会在未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+智能体版本的上下文管理策略。通用 Agent 与 Seedance Managed Agent 在创建、更新或查询时，如果未保存自定义策略或已保存策略未包含 `compact_threshold`，响应会展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Agent 版本。显式保存的 `compact_threshold` 优先返回。
 
@@ -2114,7 +2123,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -2393,6 +2402,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -2756,7 +2767,7 @@ Codex 运行时配置 `object`
 
 `data.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -3332,7 +3343,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.context_management`
 
-智能体版本的上下文管理策略。创建、更新或查询 Agent 的响应会在未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+智能体版本的上下文管理策略。通用 Agent 与 Seedance Managed Agent 在创建、更新或查询时，如果未保存自定义策略或已保存策略未包含 `compact_threshold`，响应会展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Agent 版本。显式保存的 `compact_threshold` 优先返回。
 
@@ -3346,7 +3357,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -3660,6 +3671,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
@@ -3966,7 +3979,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -4540,7 +4553,7 @@ DSH 自带网页搜索与抓取的开关。
 
 **context_management** `object[]`  |  上下文管理
 
-智能体版本的上下文管理策略。创建、更新或查询 Agent 的响应会在未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+智能体版本的上下文管理策略。通用 Agent 与 Seedance Managed Agent 在创建、更新或查询时，如果未保存自定义策略或已保存策略未包含 `compact_threshold`，响应会展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Agent 版本。显式保存的 `compact_threshold` 优先返回。
 
@@ -4554,7 +4567,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -4846,6 +4859,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
 
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
@@ -5114,7 +5129,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -5710,9 +5725,13 @@ DSH 自带网页搜索与抓取的开关。
 
 > **说明**
 
-> 省略或传 `null` 时使用平台默认策略。显式阈值必须不超过模型上下文窗口的 80%，超过上限时请求返回 400 `InvalidParameter`。
+> 省略或传 `null` 时使用运行时默认策略。取值范围随智能体类型不同：
 
-**最小值**：`50000`
+> 通用 Agent 与 Seedance Managed Agent 为 50000～模型上下文窗口的 80%；Codex Agent 为 1～模型上下文窗口的 100%；DeepSeek Harness Agent 为 50000～模型上下文窗口的 80%，且不超过主模型窗口减去 16384。
+
+> 超过上限时请求返回 400 `InvalidParameter`。
+
+**最小值**：`1`
 
 **instructions** `string`  |  摘要指令
 
@@ -5722,7 +5741,7 @@ DSH 自带网页搜索与抓取的开关。
 
 > **说明**
 
-> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。
+> 省略、传 `null` 或空字符串时不保存自定义指令。非空值不能仅包含空白字符，最多 100,000 个字符，超过返回 400 `InvalidParameter`。DeepSeek Harness Agent 不支持自定义压缩指令，传入非空值返回 400。Seedance Managed Agent 使用内置压缩提示词。
 
 **description** `string`  |  智能体描述
 
@@ -6048,6 +6067,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 * 自定义工具需填写名称、功能描述和输入参数定义。
 
+* `codex` 与 `deepseek-harness` 使用 `agent_toolset_20261001` 配置平台工具 `web_search`、`web_fetch`；其内置工具由运行时提供，不在 `tools` 中配置，不能使用 `agent_toolset_20260916`。
+
 * **省略或传 ** **`null`**：保留原值。
 
 * **传空数组 **  **`[]`** ：清空。
@@ -6069,6 +6090,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -6378,7 +6401,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -6952,7 +6975,7 @@ DSH 自带网页搜索与抓取的开关。
 
 **context_management** `object[]`  |  上下文管理
 
-智能体版本的上下文管理策略。创建、更新或查询 Agent 的响应会在未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+智能体版本的上下文管理策略。通用 Agent 与 Seedance Managed Agent 在创建、更新或查询时，如果未保存自定义策略或已保存策略未包含 `compact_threshold`，响应会展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Agent 版本。显式保存的 `compact_threshold` 优先返回。
 
@@ -6966,7 +6989,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -7257,6 +7280,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -7596,7 +7621,7 @@ Codex 运行时配置 `object`
 
 `data.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -8172,7 +8197,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.context_management`
 
-智能体版本的上下文管理策略。创建、更新或查询 Agent 的响应会在未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+智能体版本的上下文管理策略。通用 Agent 与 Seedance Managed Agent 在创建、更新或查询时，如果未保存自定义策略或已保存策略未包含 `compact_threshold`，响应会展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Agent 版本。显式保存的 `compact_threshold` 优先返回。
 
@@ -8186,7 +8211,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -8469,6 +8494,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -8768,7 +8795,7 @@ Codex 运行时配置 `object`
 
 `base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -9358,7 +9385,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -9649,6 +9676,8 @@ Agent 当前使用的 Skill 版本展示名称。对应版本未设置展示名�
 * 服务端可能返回兼容之前基础工具集的历史值。
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -10868,7 +10897,7 @@ Environment 来源为模板时的模板版本号；普通 Environment 不返回�
 
 * > 省略整个 `config` 或传 `null` 时，不修改 Environment 的运行配置。
 
-* > 仅云托管环境支持更新环境模板、资源规格、依赖包、预构建脚本、环境变量和产物存储；自托管环境不支持修改运行配置。
+* > 仅云托管环境支持更新运行配置。
 
 * > 服务端会校验合并后的完整配置。超过当前上限时，返回 HTTP 400 `InvalidParameter`，错误信息中会给出允许的最大字节数。
 
@@ -10894,6 +10923,8 @@ Environment 运行时使用的环境变量，以变量名和变量值组成的�
 
 * > 最多包含 64 个键值对，所有键和值合计不超过 32 KiB。键不能为空且不能包含 `=` 或 NUL 字符，值不能包含 NUL 字符。
 
+* > 该字段仅适用于云托管环境。
+
 **networking** `object`  |  出网策略
 
 `config.networking`
@@ -10902,9 +10933,11 @@ Environment 的出网配置。
 
 > **说明**
 
-> 省略或传 `null` 时保留原有出网策略；传入对象时整体替换现有 `networking` 配置。
+* > 省略或传 `null` 时，保留原有出网策略。
 
-> 云托管环境的 `networking.type` 可设为 `unrestricted` 或 `limited`。
+* > 云托管环境传入对象时，整体替换现有 `networking` 配置；`networking.type` 可设为 `unrestricted` 或 `limited`。
+
+* > 自托管环境不支持修改出网策略。请求中的 `config.networking` 非 `null` 时，即使配置值与当前配置相同，也返回 HTTP 409 `Conflict`。
 
 **type** `string` `必选`  |  出网策略类型
 
@@ -10963,6 +10996,8 @@ Environment 的出网方式。
 * > 需要追加依赖时，先读取现有配置，在本地合并后完整传入。
 
 * > 每个依赖包名称去除首尾空白后不能为空，不能包含 NUL 字符，也不能以连字符开头。
+
+* > 该字段仅适用于云托管环境。
 
 **apt** `string[]`  |  apt 包
 
@@ -11050,6 +11085,8 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 * > 更新 Environment 只影响之后创建的 Session，已有 Session 继续使用创建时保存的 Environment 配置。
 
+* > 该字段仅适用于云托管环境。
+
 **bucket** `string`  |  TOS 桶
 
 `config.tos.bucket`
@@ -11098,9 +11135,9 @@ Environment 的运行方式。`cloud` 表示由火山方舟提供运行环境，
 
 * > 名称长度为 3～64 个字符，仅支持小写字母、数字、点、下划线和连字符，且必须以小写字母或数字开头。服务端不会自动去除首尾空格或转换大小写。
 
-* > 新名称在当前项目内必须唯一。如果已被其他未删除的 Environment 使用，服务端返回 HTTP 409 `ResourceConflict`。
+* > 新名称在当前项目内必须唯一。如果已被其他未删除的 Environment（包括已归档的 Environment）使用，服务端返回 HTTP 409 `ResourceConflict`，整次更新不会生效。
 
-* > 修改名称不会改变 Environment ID，也不会更改已有 Agent 或 Session 的 Environment 关联。
+* > 修改名称不会改变 Environment ID，也不会影响已有 Agent 或 Session 与该环境的关联。已保存的 Session 环境快照不会随改名更新。
 
 ## 响应参数
 
@@ -20040,13 +20077,21 @@ Session 不拥有沙箱实例的私有挂载或生命周期。绑定的独立沙
 
 用户配置的自动压缩触发阈值，单位为 token。省略或传 `null` 时不保存自定义阈值，由运行时使用默认行为。
 
-**最小值**：`50000`
+> **说明**
+
+> 取值范围随智能体类型不同：
+
+> 通用 Agent 与 Seedance Managed Agent 为 50000～模型上下文窗口的 80%；Codex Agent 为 1～模型上下文窗口的 100%；DeepSeek Harness Agent 为 50000～模型上下文窗口的 80%，且不超过主模型窗口减去 16384。
+
+> 超过上限时请求返回 400 `InvalidParameter`。
+
+**最小值**：`1`
 
 **instructions** `string`  |  摘要指令
 
 `agent.context_management.instructions`
 
-生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。
+生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。DeepSeek Harness Agent 不支持自定义压缩指令，传入非空值返回 400。Seedance Managed Agent 使用内置压缩提示词。
 
 **description** `string`  |  Agent 描述
 
@@ -20270,7 +20315,7 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 
 > **说明**
 
-> 省略 `tools` 时，服务端为新 Agent 启用默认工具集 `agent_toolset_20260701`；传入 `[]` 时不启用任何工具。
+> 省略 `tools` 时，通用 Agent 启用默认工具集 `agent_toolset_20260701`；Codex Agent 与 DeepSeek Harness Agent 不注入默认工具集；传入 `[]` 时不启用任何工具。
 
 **type** `string` `必选`  |  工具类型
 
@@ -20281,6 +20326,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -20484,13 +20531,21 @@ MCP 工具所属的 MCP 服务名称。
 
 用户配置的自动压缩触发阈值，单位为 token。省略或传 `null` 时不保存自定义阈值，由运行时使用默认行为。
 
-**最小值**：`50000`
+> **说明**
+
+> 取值范围随智能体类型不同：
+
+> 通用 Agent 与 Seedance Managed Agent 为 50000～模型上下文窗口的 80%；Codex Agent 为 1～模型上下文窗口的 100%；DeepSeek Harness Agent 为 50000～模型上下文窗口的 80%，且不超过主模型窗口减去 16384。
+
+> 超过上限时请求返回 400 `InvalidParameter`。
+
+**最小值**：`1`
 
 **instructions** `string`  |  摘要指令
 
 `agent.context_management.instructions`
 
-生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。
+生成压缩摘要时使用的自定义指令。省略、传 `null` 或空字符串时不保存自定义指令；非空值不能仅包含空白字符。DeepSeek Harness Agent 不支持自定义压缩指令，传入非空值返回 400。Seedance Managed Agent 使用内置压缩提示词。
 
 **mcp_servers** `object[]`  |  MCP 服务列表
 
@@ -20753,6 +20808,8 @@ MCP 服务名称，最长 255 个字符，用于在当前 Agent 中识别该服�
 取值说明：
 
 * `agent_toolset_20260916`：使用方舟内置的 `bash`、`edit`、`read`、`write`、`glob`、`grep`、`web_fetch` 和 `web_search` 工具。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -21432,7 +21489,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -22008,7 +22065,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management`
 
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -22022,7 +22079,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -22236,7 +22293,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -22812,7 +22869,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -22826,7 +22883,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -23009,6 +23066,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -23280,7 +23339,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -23856,7 +23915,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -23870,7 +23929,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -24053,6 +24112,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -24265,6 +24326,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -25194,7 +25257,7 @@ Codex 运行时配置 `object`
 
 `data.agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -25770,7 +25833,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.context_management`
 
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -25784,7 +25847,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -25998,7 +26061,7 @@ Codex 运行时配置 `object`
 
 `data.agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -26574,7 +26637,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -26588,7 +26651,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -26771,6 +26834,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -27042,7 +27107,7 @@ Codex 运行时配置 `object`
 
 `data.agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -27618,7 +27683,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -27632,7 +27697,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `data.agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -27815,6 +27880,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -28027,6 +28094,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -28888,7 +28957,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -29464,7 +29533,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management`
 
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -29478,7 +29547,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -29692,7 +29761,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -30268,7 +30337,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -30282,7 +30351,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -30465,6 +30534,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -30736,7 +30807,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -31312,7 +31383,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -31326,7 +31397,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -31509,6 +31580,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -31721,6 +31794,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -32758,7 +32833,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -33334,7 +33409,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management`
 
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -33348,7 +33423,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -33562,7 +33637,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -34138,7 +34213,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -34152,7 +34227,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -34335,6 +34410,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -34606,7 +34683,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -35182,7 +35259,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -35196,7 +35273,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -35379,6 +35456,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -35591,6 +35670,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -36234,6 +36315,3960 @@ TOS 挂载源所在地域的 Region ID。
 
 ---
 
+<a id="doc-2856978"></a>
+
+## Sessions / 分叉会话
+
+> 来源：[https://docs.volcengine.com/docs/82379/2856978?lang=zh](https://docs.volcengine.com/docs/82379/2856978?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/sessions/{session_id}/fork`
+
+从已有会话的已完成主线程轮次创建新的 Session，源会话保持不变。可指定继承历史到哪个轮次，并在新 Session 中使用不同的标题、标签或环境。
+
+根据目标选择接口：
+
+* 需要从已有会话派生新会话时，使用本接口。
+
+* **创建全新会话并更换绑定资源**：使用 [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)。
+
+* **保留同一会话并刷新配置**：使用 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api)。
+
+> **说明**
+
+* > 绑定独立沙箱的会话只能在源沙箱实例上分叉：`sandbox.sandbox_id` 必须等于源会话绑定的实例 ID，指定其他实例返回 400 `InvalidParameter`。
+
+* > 分叉只继承消息历史；独立沙箱会话复用源实例当前的磁盘、环境与挂载，不复制实例、文件或进程。
+
+* > 独立实例会话不可指定 `environment` 或 `environment_id`；普通会话不可指定 `sandbox`。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**session_id** `string` `必选`  |  源会话 ID
+
+源会话 ID，形如 `sesn-...`。
+
+### Body 参数
+
+**after_turn_id** `string`  |  分叉位置轮次（含）
+
+分叉位置，子会话继承到该轮次结束为止（含该轮次）。
+
+> **说明**
+
+> 与 `before_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
+
+**agent** `object`  |  智能体配置覆写
+
+新会话的智能体配置覆写，仅支持覆盖模型运行参数。省略时沿用源会话生效的 Agent 快照（含 `base_agent_runtime`）。
+
+传入时，`id` 必须是源会话的 Agent；`version` 省略或等于源会话 Agent 快照的版本。除 `model` 外传入其它覆写字段会返回 400 `InvalidParameter`。
+
+> **说明**
+
+> 仅支持覆盖模型配置。传入 `system`、`tools`、`mcp_servers`、`skills`、`multiagent`、`base_agent_runtime` 等非模型字段会返回 400 `InvalidParameter`。
+
+**id** `string` `必选`  |  智能体 ID
+
+`agent.id`
+
+源会话的智能体 ID。缺失或为空时返回 400 `MissingParameter`。
+
+**type** `string` `必选`  |  覆写类型
+
+`agent.type`
+
+覆写类型，固定为 `agent_with_overrides`
+
+**model** `object`  |  模型运行参数覆写
+
+`agent.model`
+
+仅对分叉会话生效的模型配置。省略子字段时沿用源会话的对应配置。
+
+**id** `string`  |  模型 ID 覆写
+
+`agent.model.id`
+
+分叉会话使用的模型 ID。省略时沿用源会话的模型；指定时仅影响分叉会话，不修改源会话或基础智能体。
+
+模型必须已在当前项目中开通，并支持用于智能体。模型 ID 无效或不支持用于智能体时返回 HTTP 400；模型未开通时返回 HTTP 403 `ModelNotOpen`。
+
+**reasoning_effort** `string`  |  推理投入档位
+
+`agent.model.reasoning_effort`
+
+推理投入档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
+
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
+
+**service_tier** `string`  |  推理服务档位
+
+`agent.model.service_tier`
+
+推理服务档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
+
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
+
+**speed** `string`  |  推理速度
+
+`agent.model.speed`
+
+模型推理速度档位。省略时沿用源会话的配置；传空字符串时使用模型服务的默认配置。
+
+并非所有模型都支持 `fast`，传入不支持的取值时返回 400 `InvalidParameter`。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
+**thinking** `string`  |  思考模式
+
+`agent.model.thinking`
+
+思考模式。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
+
+传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
+
+**version** `integer`  |  版本号
+
+`agent.version`
+
+源会话 Agent 快照的版本号。省略时使用源会话生效的版本；传入其它版本时返回 400 `InvalidParameter`。
+
+**before_turn_id** `string`  |  结束轮次（不含）
+
+分叉位置，子会话继承到该轮次开始之前（不含该轮次）。
+
+> **说明**
+
+> 与 `after_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
+
+**environment** `object`  |  环境覆写
+
+新会话使用的 Environment 配置覆写。独立实例会话不可使用此字段。
+
+环境配置覆写 `object`
+
+以 `id` 指定的 Environment 为基础，仅调整本次会话使用的环境配置。
+
+**id** `string` `必选`  |  环境 ID
+
+`environment.id`
+
+要作为本次配置覆写基础的 Environment ID。
+
+**type** `string` `必选`  |  对象类型
+
+`environment.type`
+
+Environment 输入方式，固定为 `environment_with_overrides`，表示基于已有 Environment 覆写本次会话的运行配置。
+
+**config** `object`  |  运行配置覆写
+
+`environment.config`
+
+本次会话使用的 Environment 运行配置覆写；省略时沿用原 Environment 的配置。
+
+**type** `string` `必选`  |  环境类型
+
+`environment.config.type`
+
+运行环境类型：`cloud` 表示平台托管的云端运行环境，`self_hosted` 表示用户自托管环境。覆写时必须与基础 Environment 保持一致。
+
+**build_script** `string`  |  构建脚本
+
+`environment.config.build_script`
+
+本次会话使用的构建脚本，在依赖包安装后执行；省略时沿用原配置，传入空字符串可清除。
+
+**env** `object`  |  环境变量
+
+`environment.config.env`
+
+本次 Session 使用的环境变量，以变量名和变量值组成的字符串键值对形式传入。
+
+> **说明**
+
+* > 省略 *env* 时沿用基础 Environment 的环境变量；传入对象时整体替换；传入空对象 `{}` 时清空全部环境变量。
+
+* > 最多包含 64 个键值对，所有键和值合计不超过 32 KiB。键不能为空且不能包含 `=` 或 NUL 字符，值不能包含 NUL 字符。
+
+**packages** `object`  |  依赖包配置
+
+`environment.config.packages`
+
+本次 Session 启动时预装的依赖包。
+
+> **说明**
+
+* > 省略 *packages* 时沿用基础 Environment 的依赖包配置；传入对象时整体替换；传入空对象 `{}` 时清空全部依赖包配置。
+
+* > 每个依赖包名称去除首尾空白后不能为空，不能包含 NUL 字符，也不能以连字符开头。
+
+**apt** `string[]`  |  APT 软件包
+
+`environment.config.packages.apt`
+
+apt 依赖。
+
+**cargo** `string[]`  |  Cargo 包
+
+`environment.config.packages.cargo`
+
+cargo 依赖。
+
+**gem** `string[]`  |  Ruby Gem 包
+
+`environment.config.packages.gem`
+
+gem 依赖。
+
+**go** `string[]`  |  Go 模块
+
+`environment.config.packages.go`
+
+go module 依赖。
+
+**npm** `string[]`  |  npm 包
+
+`environment.config.packages.npm`
+
+npm 依赖。
+
+**pip** `string[]`  |  Python 包
+
+`environment.config.packages.pip`
+
+pip 依赖。
+
+**type** `string`  |  配置类型
+
+`environment.config.packages.type`
+
+固定为 `packages`。
+
+**spec** `string`  |  运行规格
+
+`environment.config.spec`
+
+本次会话使用的运行规格；省略时沿用基础 Environment 的规格。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`environment.config.template_id`
+
+本次会话使用的逻辑模板 ID。`base` 适用于常规命令行和代码执行任务，`browser` 适用于网页访问、页面解析和浏览器自动化任务；省略时沿用基础 Environment 的模板 ID。
+
+> **说明**
+
+> 环境模板、运行规格和构建脚本属于构建期配置。覆写只在本次会话的环境快照中生效，不会修改基础 Environment。
+
+**tos** `object`  |  产物存储覆写
+
+`environment.config.tos`
+
+会话级产物存储覆写，`tos` 对象整体生效。
+
+省略 `tos` 时保留基础 Environment 的配置；传入 `{}` 时清空配置并使用默认存储；传入非空对象时，必须同时提供 `bucket` 和 `prefix`。
+
+**bucket** `string`  |  TOS 桶
+
+`environment.config.tos.bucket`
+
+用户 TOS 存储桶名称。Bucket 必须与当前方舟 API 接入地域一致，否则请求会被拒绝。
+
+**prefix** `string`  |  对象前缀
+
+`environment.config.tos.prefix`
+
+智能体产物在用户 Bucket 中的存储目录前缀。
+
+**environment_id** `string`  |  环境 ID
+
+新会话直接使用的 Environment ID。独立实例会话不可使用此字段。
+
+**initial_events** `object[]`  |  初始事件列表
+
+分叉会话创建后一并发送的初始事件列表，最多 50 条。传入非空列表时，服务端在会话创建后立即按请求顺序投递事件并启动智能体循环。
+
+当前仅支持 `user.message`，事件字段和内容块格式与发送事件接口一致，详见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
+
+> **说明**
+
+> 省略该字段或传入 `[]` 时，会话以 `idle` 状态创建，不会启动智能体循环。服务端在创建会话前校验全部初始事件；只要有一条不合法，请求就会失败。
+
+**type** `string` `必选`  |  事件类型
+
+`initial_events.type`
+
+事件类型，当前仅支持 `user.message`。
+
+**sandbox** `object`  |  独立沙箱绑定
+
+新会话绑定的独立沙箱实例。
+
+> **说明**
+
+> 省略时复用源会话的沙箱实例；显式传入时只能使用源会话绑定的同一实例，传入其他实例返回 400 `InvalidParameter`。指定 `sandbox` 时不能再同时传入 `environment` 或 `environment_id`。
+
+**sandbox_id** `string` `必选`  |  沙箱实例 ID
+
+`sandbox.sandbox_id`
+
+独立沙箱实例 ID，格式为 `sbi-` 开头的字符串。
+
+**tags** `object[]`  |  标签列表
+
+新会话标签列表，最多 20 项。省略时继承源会话标签。
+
+**key** `string` `必选`  |  标签键
+
+`tags.key`
+
+标签的键，用于标识分类维度。
+
+**value** `string`  |  标签值
+
+`tags.value`
+
+用于记录该标签分类的具体内容。
+
+**title** `string`  |  会话标题
+
+新会话标题，最长 255 个字符。省略时继承源会话标题。
+
+## 响应参数
+
+**agent** `object`  |  智能体信息
+
+新会话使用的智能体配置快照，包含该会话实际使用的模型、系统提示词、工具、MCP 服务和技能等配置。
+
+**created_at** `string`  |  创建时间
+
+`agent.created_at`
+
+智能体创建完成的时间，采用 RFC 3339 格式。
+
+**id** `string`  |  智能体 ID
+
+`agent.id`
+
+会话当前使用的智能体 ID。
+
+**name** `string`  |  智能体名称
+
+`agent.name`
+
+会话当前使用的智能体名称。
+
+**type** `string`  |  对象类型
+
+`agent.type`
+
+对象类型，固定为 `agent`。
+
+**updated_at** `string`  |  更新时间
+
+`agent.updated_at`
+
+智能体配置最后更新的时间，采用 RFC 3339 格式。
+
+**version** `integer`  |  版本号
+
+`agent.version`
+
+会话当前使用的智能体版本号。
+
+**base_agent** `string`  |  智能体类型
+
+`agent.base_agent`
+
+会话当前使用的智能体类型。
+
+* `ark_agent_preview`：通用 Agent。
+
+* `ultra_vision_agent_preview`：Seedance Managed Agent。
+
+* `codex`：由 Codex 执行的 Agent。
+
+* `deepseek-harness`：由 DeepSeek Harness 执行的 Agent。
+
+**base_agent_runtime** `object`  |  运行时配置
+
+`agent.base_agent_runtime`
+
+仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
+
+* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
+
+* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
+
+> **说明**
+
+> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
+
+Codex 运行时配置 `object`
+
+`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
+
+下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
+
+**approval_policy** `string / object`  |  审批策略
+
+`agent.base_agent_runtime.approval_policy`
+
+工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
+
+字符串策略 `string`
+
+`never`（缺省）：Codex 内置工具始终允许执行。
+
+`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
+
+细粒度策略 `object`
+
+细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
+
+**granular** `object`  |  细粒度审批
+
+`agent.base_agent_runtime.approval_policy.granular`
+
+细粒度审批开关。
+
+**mcp_elicitations** `boolean`  |  MCP 征询
+
+`agent.base_agent_runtime.approval_policy.granular.mcp_elicitations`
+
+是否允许 MCP 征询提示。
+
+**rules** `boolean`  |  规则审批
+
+`agent.base_agent_runtime.approval_policy.granular.rules`
+
+是否允许命中命令规则的审批请求。
+
+**sandbox_approval** `boolean`  |  沙箱审批
+
+`agent.base_agent_runtime.approval_policy.granular.sandbox_approval`
+
+是否允许沙箱命令审批请求。
+
+**request_permissions** `boolean`  |  权限申请审批
+
+`agent.base_agent_runtime.approval_policy.granular.request_permissions`
+
+是否允许权限申请工具触发的审批请求，缺省 `false`。
+
+**skill_approval** `boolean`  |  Skill 审批
+
+`agent.base_agent_runtime.approval_policy.granular.skill_approval`
+
+是否允许技能脚本执行触发的审批请求，缺省 `false`。
+
+**compact_prompt** `string`  |  压缩提示词
+
+`agent.base_agent_runtime.compact_prompt`
+
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
+
+**features** `object`  |  特性开关
+
+`agent.base_agent_runtime.features`
+
+Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
+
+**memories** `boolean`  |  记忆开关
+
+`agent.base_agent_runtime.features.memories`
+
+Codex 原生记忆开关，缺省 `true`。
+
+**multi_agent_v2** `boolean / object`  |  原生子 Agent
+
+`agent.base_agent_runtime.features.multi_agent_v2`
+
+Codex 原生子 Agent 开关与配置。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭 Codex 原生子 Agent。
+
+配置表 `object`
+
+配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.features.multi_agent_v2.enabled`
+
+是否开启 Codex 原生子 Agent。
+
+**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
+
+`agent.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
+
+每个 Session 的最大并发线程数（含主线程），取值 2–8。
+
+**取值范围**：`[2, 8]`
+
+**multi_agent_mode_hint_text** `string`  |  使用提示
+
+`agent.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
+
+注入给模型的子 Agent 使用提示，不超过 4096 字节。
+
+**sleep_tool** `boolean / object`  |  休眠工具
+
+`agent.base_agent_runtime.features.sleep_tool`
+
+休眠工具开关。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭休眠工具。
+
+配置表 `object`
+
+配置表形式。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.features.sleep_tool.enabled`
+
+是否开启休眠工具。
+
+**mode** `string`  |  选择方式
+
+`agent.base_agent_runtime.features.sleep_tool.mode`
+
+休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
+
+**mcp_servers** `object`  |  会话内 MCP 服务
+
+`agent.base_agent_runtime.mcp_servers`
+
+以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
+
+**args** `array`  |  启动参数
+
+`agent.base_agent_runtime.mcp_servers.args`
+
+stdio MCP 服务的启动参数。
+
+**command** `string`  |  启动命令
+
+`agent.base_agent_runtime.mcp_servers.command`
+
+stdio MCP 服务的启动命令。
+
+**default_tools_approval_mode** `string`  |  默认审批模式
+
+`agent.base_agent_runtime.mcp_servers.default_tools_approval_mode`
+
+默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
+
+**disabled_tools** `array`  |  禁用工具
+
+`agent.base_agent_runtime.mcp_servers.disabled_tools`
+
+禁止使用的工具名列表。
+
+**enabled_tools** `array`  |  启用工具
+
+`agent.base_agent_runtime.mcp_servers.enabled_tools`
+
+允许使用的工具名列表。
+
+**env** `object`  |  环境变量
+
+`agent.base_agent_runtime.mcp_servers.env`
+
+stdio MCP 服务的环境变量。
+
+**url** `string`  |  服务地址
+
+`agent.base_agent_runtime.mcp_servers.url`
+
+HTTP MCP 服务的访问地址。
+
+**memories** `object`  |  记忆配置
+
+`agent.base_agent_runtime.memories`
+
+Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
+
+**generate_memories** `boolean`  |  记忆自动抽取
+
+`agent.base_agent_runtime.memories.generate_memories`
+
+记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
+
+**model_alias** `object`  |  模型别名映射
+
+`agent.base_agent_runtime.model_alias`
+
+模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
+
+**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
+
+`agent.base_agent_runtime.model_auto_compact_token_limit`
+
+Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
+
+**取值范围**：`[1, 10000000]`
+
+**model_context_window** `integer`  |  模型上下文窗口
+
+`agent.base_agent_runtime.model_context_window`
+
+声明模型上下文窗口，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**model_image_compaction** `object`  |  模型图片压缩配置
+
+`agent.base_agent_runtime.model_image_compaction`
+
+实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
+
+**threshold** `integer`  |  图片压缩阈值
+
+`agent.base_agent_runtime.model_image_compaction.threshold`
+
+图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
+
+**upstream_max_images** `integer`  |  模型图片上限
+
+`agent.base_agent_runtime.model_image_compaction.upstream_max_images`
+
+模型图片上限，省略时默认 50。
+
+**最小值**：`1`
+
+**model_vendor** `object`  |  模型厂商映射
+
+`agent.base_agent_runtime.model_vendor`
+
+模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
+
+**skills** `object`  |  会话内 Skills 配置
+
+`agent.base_agent_runtime.skills`
+
+Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
+
+**config** `object[]`  |  技能配置
+
+`agent.base_agent_runtime.skills.config`
+
+技能启用配置列表。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.base_agent_runtime.skills.config.enabled`
+
+是否启用该技能。
+
+**name** `string`  |  技能名
+
+`agent.base_agent_runtime.skills.config.name`
+
+按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
+
+**path** `string`  |  技能路径
+
+`agent.base_agent_runtime.skills.config.path`
+
+沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
+
+**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
+
+`agent.base_agent_runtime.system_prompt_placement`
+
+控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
+
+* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
+
+* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
+
+**tool_output_token_limit** `integer`  |  工具结果上限
+
+`agent.base_agent_runtime.tool_output_token_limit`
+
+单次工具结果的上限，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**tools** `object`  |  工具开关
+
+`agent.base_agent_runtime.tools`
+
+Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
+
+**experimental_request_user_input** `object`  |  向用户提问工具
+
+`agent.base_agent_runtime.tools.experimental_request_user_input`
+
+Codex 内置的向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.tools.experimental_request_user_input.enabled`
+
+是否开启向用户提问工具。
+
+**update_plan** `object`  |  待办清单工具
+
+`agent.base_agent_runtime.tools.update_plan`
+
+待办清单工具，缺省开启。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.tools.update_plan.enabled`
+
+是否开启待办清单工具，缺省 `true`。
+
+DeepSeek Harness 运行时配置 `object`
+
+`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
+
+**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
+
+`agent.base_agent_runtime.allow_runtime_plugin_manager`
+
+是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
+
+**approval_policy** `string` `默认值 never`  |  审批策略
+
+`agent.base_agent_runtime.approval_policy`
+
+固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**orchestration** `object`  |  编排配置
+
+`agent.base_agent_runtime.orchestration`
+
+编排能力开关与参数。
+
+**agent_team** `object`  |  多角色协作团队
+
+`agent.base_agent_runtime.orchestration.agent_team`
+
+多角色协作团队，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.agent_team.enabled`
+
+仅接受 `false`。
+
+**goal** `object`  |  目标
+
+`agent.base_agent_runtime.orchestration.goal`
+
+目标的设置。
+
+**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
+
+`agent.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
+
+未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.goal.enabled`
+
+是否开启目标，缺省 `true`。
+
+**plan** `object`  |  计划模式
+
+`agent.base_agent_runtime.orchestration.plan`
+
+计划模式的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.plan.enabled`
+
+是否开启计划模式，缺省 `true`。
+
+**ralph** `object`  |  Ralph 循环
+
+`agent.base_agent_runtime.orchestration.ralph`
+
+Ralph 循环的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.ralph.enabled`
+
+是否开启 Ralph 循环，缺省 `false`。
+
+**maxRounds** `integer`  |  最大轮数
+
+`agent.base_agent_runtime.orchestration.ralph.maxRounds`
+
+最大循环轮数，缺省 `64`。
+
+**最小值**：`1`
+
+**subagent** `object`  |  子 Agent
+
+`agent.base_agent_runtime.orchestration.subagent`
+
+DSH 自带子 Agent 的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.subagent.enabled`
+
+是否给模型提供子 Agent 能力，缺省 `true`。
+
+**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
+
+`agent.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
+
+同时运行的子 Agent 上限，缺省 `8`。
+
+**最小值**：`1`
+
+**maxDepth** `integer`  |  派生深度上限
+
+`agent.base_agent_runtime.orchestration.subagent.maxDepth`
+
+派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
+
+**最小值**：`0`
+
+**modelSelection** `boolean`  |  模型路由选择
+
+`agent.base_agent_runtime.orchestration.subagent.modelSelection`
+
+是否允许模型给子 Agent 选择模型路由，缺省 `true`。
+
+**workflow** `object`  |  工作流编排
+
+`agent.base_agent_runtime.orchestration.workflow`
+
+工作流编排，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.orchestration.workflow.enabled`
+
+仅接受 `false`。
+
+**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
+
+`agent.base_agent_runtime.permission_mode`
+
+固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**plugins** `object[]`  |  插件列表
+
+`agent.base_agent_runtime.plugins`
+
+用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
+
+**package** `string`  |  npm 包名
+
+`agent.base_agent_runtime.plugins.package`
+
+npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
+
+**config** `object`  |  插件配置
+
+`agent.base_agent_runtime.plugins.config`
+
+传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
+
+**disabled** `boolean`  |  是否停用
+
+`agent.base_agent_runtime.plugins.disabled`
+
+为 `true` 时安装但不启用，缺省 `false`。
+
+**id** `string`  |  插件实例 ID
+
+`agent.base_agent_runtime.plugins.id`
+
+插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
+
+**url** `string`  |  包地址
+
+`agent.base_agent_runtime.plugins.url`
+
+npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
+
+**preset** `string` `默认值 standard`  |  运行预设
+
+`agent.base_agent_runtime.preset`
+
+运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
+
+* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
+
+* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
+
+* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
+
+* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
+
+**tools** `object`  |  工具配置
+
+`agent.base_agent_runtime.tools`
+
+工具开关与参数。
+
+**apply_patch** `boolean`  |  apply_patch
+
+`agent.base_agent_runtime.tools.apply_patch`
+
+文件工具是否带 `apply_patch`，缺省 `false`。
+
+**ask_user** `object`  |  向用户提问
+
+`agent.base_agent_runtime.tools.ask_user`
+
+向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.tools.ask_user.enabled`
+
+是否开启向用户提问，缺省 `true`。
+
+**mode** `string`  |  提问模式
+
+`agent.base_agent_runtime.tools.ask_user.mode`
+
+固定 `legacy`：提问会暂停并等待用户回答。
+
+**timeout** `integer`  |  超时时间
+
+`agent.base_agent_runtime.tools.ask_user.timeout`
+
+提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**get_plan** `object`  |  get_plan 工具
+
+`agent.base_agent_runtime.tools.get_plan`
+
+只读 `get_plan` 工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.base_agent_runtime.tools.get_plan.enabled`
+
+是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
+
+**jobs** `object`  |  后台任务
+
+`agent.base_agent_runtime.tools.jobs`
+
+**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
+
+`agent.base_agent_runtime.tools.jobs.completionDelivery`
+
+后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
+
+**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
+
+`agent.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
+
+每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**maxConsecutiveWakes** `integer`  |  连续唤醒上限
+
+`agent.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
+
+连续唤醒的轮数上限，下限 1；省略时不限。
+
+**最小值**：`1`
+
+**lsp** `object`  |  LSP
+
+`agent.base_agent_runtime.tools.lsp`
+
+LSP 语言服务器。
+
+**servers** `object`  |  语言服务器列表
+
+`agent.base_agent_runtime.tools.lsp.servers`
+
+以服务 ID 为键的 LSP 语言服务器表，至少一个。
+
+**command** `string`  |  启动命令
+
+`agent.base_agent_runtime.tools.lsp.servers.command`
+
+启动 LSP 语言服务器的命令。
+
+**extensionToLanguage** `object`  |  扩展名语言映射
+
+`agent.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
+
+文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
+
+**web** `object`  |  网页工具
+
+`agent.base_agent_runtime.tools.web`
+
+DSH 自带网页搜索与抓取的开关。
+
+**fetch** `boolean`  |  网页抓取
+
+`agent.base_agent_runtime.tools.web.fetch`
+
+是否开启网页抓取，缺省 `true`。
+
+**search** `boolean`  |  网页搜索
+
+`agent.base_agent_runtime.tools.web.search`
+
+是否开启网页搜索，缺省 `true`。
+
+**type** `string`  |  配置类型
+
+`agent.base_agent_runtime.type`
+
+固定为 `deepseek-harness`。
+
+**context_management** `object[]`  |  上下文管理
+
+`agent.context_management`
+
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
+
+**type** `string`  |  策略类型
+
+`agent.context_management.type`
+
+策略类型，固定为 `compaction`。
+
+**compact_threshold** `integer`  |  压缩阈值
+
+`agent.context_management.compact_threshold`
+
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+**instructions** `string`  |  摘要指令
+
+`agent.context_management.instructions`
+
+用户配置的压缩摘要指令。
+
+**description** `string`  |  智能体说明
+
+`agent.description`
+
+会话当前使用的智能体说明。
+
+**display_name** `string`  |  显示名称
+
+`agent.display_name`
+
+会话当前使用的智能体显示名称。
+
+**mcp_servers** `object[]`  |  MCP 服务列表
+
+`agent.mcp_servers`
+
+会话当前使用的 MCP 服务配置列表。
+
+**name** `string`  |  MCP 服务名称
+
+`agent.mcp_servers.name`
+
+MCP 服务名称，供 `tools[].mcp_server_name` 引用。
+
+**type** `string`  |  MCP 接入方式
+
+`agent.mcp_servers.type`
+
+MCP 服务接入方式，固定为 `url`。
+
+**url** `string`  |  MCP 服务地址
+
+`agent.mcp_servers.url`
+
+会话创建时冻结的 MCP 服务访问地址。
+
+**metadata** `object`  |  自定义元数据
+
+`agent.metadata`
+
+创建智能体时设置的自定义键值对，服务端不定义固定子字段。
+
+**model** `object`  |  模型配置
+
+`agent.model`
+
+会话当前使用的模型配置。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.model.id`
+
+会话当前使用的模型 ID 或推理接入点 ID。
+
+**reasoning_effort** `string`  |  推理投入档位
+
+`agent.model.reasoning_effort`
+
+会话当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
+
+**service_tier** `string`  |  推理服务档位
+
+`agent.model.service_tier`
+
+会话当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
+
+**speed** `string`  |  推理速度
+
+`agent.model.speed`
+
+模型推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
+**thinking** `string`  |  思考模式
+
+`agent.model.thinking`
+
+会话当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
+
+**multiagent** `object`  |  多智能体配置
+
+`agent.multiagent`
+
+会话当前使用的多智能体配置。
+
+**type** `string`  |  协作模式
+
+`agent.multiagent.type`
+
+多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
+
+**agents** `object[]`  |  子智能体列表
+
+`agent.multiagent.agents`
+
+当 `type` 为 `coordinator` 时，返回会话创建时冻结的成员智能体列表。
+
+**type** `string`  |  引用类型
+
+`agent.multiagent.agents.type`
+
+子智能体的来源。`agent` 表示引用已存在的 Agent。
+
+**base_agent_runtime** `object`  |  运行时配置
+
+`agent.multiagent.agents.base_agent_runtime`
+
+仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
+
+* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
+
+* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
+
+> **说明**
+
+> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
+
+Codex 运行时配置 `object`
+
+`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
+
+下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
+
+**approval_policy** `string / object`  |  审批策略
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy`
+
+工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
+
+字符串策略 `string`
+
+`never`（缺省）：Codex 内置工具始终允许执行。
+
+`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
+
+细粒度策略 `object`
+
+细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
+
+**granular** `object`  |  细粒度审批
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular`
+
+细粒度审批开关。
+
+**mcp_elicitations** `boolean`  |  MCP 征询
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.mcp_elicitations`
+
+是否允许 MCP 征询提示。
+
+**rules** `boolean`  |  规则审批
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.rules`
+
+是否允许命中命令规则的审批请求。
+
+**sandbox_approval** `boolean`  |  沙箱审批
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.sandbox_approval`
+
+是否允许沙箱命令审批请求。
+
+**request_permissions** `boolean`  |  权限申请审批
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.request_permissions`
+
+是否允许权限申请工具触发的审批请求，缺省 `false`。
+
+**skill_approval** `boolean`  |  Skill 审批
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.skill_approval`
+
+是否允许技能脚本执行触发的审批请求，缺省 `false`。
+
+**compact_prompt** `string`  |  压缩提示词
+
+`agent.multiagent.agents.base_agent_runtime.compact_prompt`
+
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
+
+**features** `object`  |  特性开关
+
+`agent.multiagent.agents.base_agent_runtime.features`
+
+Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
+
+**memories** `boolean`  |  记忆开关
+
+`agent.multiagent.agents.base_agent_runtime.features.memories`
+
+Codex 原生记忆开关，缺省 `true`。
+
+**multi_agent_v2** `boolean / object`  |  原生子 Agent
+
+`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2`
+
+Codex 原生子 Agent 开关与配置。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭 Codex 原生子 Agent。
+
+配置表 `object`
+
+配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.enabled`
+
+是否开启 Codex 原生子 Agent。
+
+**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
+
+`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
+
+每个 Session 的最大并发线程数（含主线程），取值 2–8。
+
+**取值范围**：`[2, 8]`
+
+**multi_agent_mode_hint_text** `string`  |  使用提示
+
+`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
+
+注入给模型的子 Agent 使用提示，不超过 4096 字节。
+
+**sleep_tool** `boolean / object`  |  休眠工具
+
+`agent.multiagent.agents.base_agent_runtime.features.sleep_tool`
+
+休眠工具开关。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭休眠工具。
+
+配置表 `object`
+
+配置表形式。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.features.sleep_tool.enabled`
+
+是否开启休眠工具。
+
+**mode** `string`  |  选择方式
+
+`agent.multiagent.agents.base_agent_runtime.features.sleep_tool.mode`
+
+休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
+
+**mcp_servers** `object`  |  会话内 MCP 服务
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers`
+
+以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
+
+**args** `array`  |  启动参数
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.args`
+
+stdio MCP 服务的启动参数。
+
+**command** `string`  |  启动命令
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.command`
+
+stdio MCP 服务的启动命令。
+
+**default_tools_approval_mode** `string`  |  默认审批模式
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.default_tools_approval_mode`
+
+默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
+
+**disabled_tools** `array`  |  禁用工具
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.disabled_tools`
+
+禁止使用的工具名列表。
+
+**enabled_tools** `array`  |  启用工具
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.enabled_tools`
+
+允许使用的工具名列表。
+
+**env** `object`  |  环境变量
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.env`
+
+stdio MCP 服务的环境变量。
+
+**url** `string`  |  服务地址
+
+`agent.multiagent.agents.base_agent_runtime.mcp_servers.url`
+
+HTTP MCP 服务的访问地址。
+
+**memories** `object`  |  记忆配置
+
+`agent.multiagent.agents.base_agent_runtime.memories`
+
+Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
+
+**generate_memories** `boolean`  |  记忆自动抽取
+
+`agent.multiagent.agents.base_agent_runtime.memories.generate_memories`
+
+记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
+
+**model_alias** `object`  |  模型别名映射
+
+`agent.multiagent.agents.base_agent_runtime.model_alias`
+
+模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
+
+**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
+
+`agent.multiagent.agents.base_agent_runtime.model_auto_compact_token_limit`
+
+Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
+
+**取值范围**：`[1, 10000000]`
+
+**model_context_window** `integer`  |  模型上下文窗口
+
+`agent.multiagent.agents.base_agent_runtime.model_context_window`
+
+声明模型上下文窗口，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**model_image_compaction** `object`  |  模型图片压缩配置
+
+`agent.multiagent.agents.base_agent_runtime.model_image_compaction`
+
+实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
+
+**threshold** `integer`  |  图片压缩阈值
+
+`agent.multiagent.agents.base_agent_runtime.model_image_compaction.threshold`
+
+图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
+
+**upstream_max_images** `integer`  |  模型图片上限
+
+`agent.multiagent.agents.base_agent_runtime.model_image_compaction.upstream_max_images`
+
+模型图片上限，省略时默认 50。
+
+**最小值**：`1`
+
+**model_vendor** `object`  |  模型厂商映射
+
+`agent.multiagent.agents.base_agent_runtime.model_vendor`
+
+模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
+
+**skills** `object`  |  会话内 Skills 配置
+
+`agent.multiagent.agents.base_agent_runtime.skills`
+
+Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
+
+**config** `object[]`  |  技能配置
+
+`agent.multiagent.agents.base_agent_runtime.skills.config`
+
+技能启用配置列表。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.agents.base_agent_runtime.skills.config.enabled`
+
+是否启用该技能。
+
+**name** `string`  |  技能名
+
+`agent.multiagent.agents.base_agent_runtime.skills.config.name`
+
+按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
+
+**path** `string`  |  技能路径
+
+`agent.multiagent.agents.base_agent_runtime.skills.config.path`
+
+沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
+
+**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
+
+`agent.multiagent.agents.base_agent_runtime.system_prompt_placement`
+
+控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
+
+* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
+
+* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
+
+**tool_output_token_limit** `integer`  |  工具结果上限
+
+`agent.multiagent.agents.base_agent_runtime.tool_output_token_limit`
+
+单次工具结果的上限，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**tools** `object`  |  工具开关
+
+`agent.multiagent.agents.base_agent_runtime.tools`
+
+Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
+
+**experimental_request_user_input** `object`  |  向用户提问工具
+
+`agent.multiagent.agents.base_agent_runtime.tools.experimental_request_user_input`
+
+Codex 内置的向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.tools.experimental_request_user_input.enabled`
+
+是否开启向用户提问工具。
+
+**update_plan** `object`  |  待办清单工具
+
+`agent.multiagent.agents.base_agent_runtime.tools.update_plan`
+
+待办清单工具，缺省开启。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.tools.update_plan.enabled`
+
+是否开启待办清单工具，缺省 `true`。
+
+DeepSeek Harness 运行时配置 `object`
+
+`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
+
+**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
+
+`agent.multiagent.agents.base_agent_runtime.allow_runtime_plugin_manager`
+
+是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
+
+**approval_policy** `string` `默认值 never`  |  审批策略
+
+`agent.multiagent.agents.base_agent_runtime.approval_policy`
+
+固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**orchestration** `object`  |  编排配置
+
+`agent.multiagent.agents.base_agent_runtime.orchestration`
+
+编排能力开关与参数。
+
+**agent_team** `object`  |  多角色协作团队
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.agent_team`
+
+多角色协作团队，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.agent_team.enabled`
+
+仅接受 `false`。
+
+**goal** `object`  |  目标
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.goal`
+
+目标的设置。
+
+**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
+
+未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.goal.enabled`
+
+是否开启目标，缺省 `true`。
+
+**plan** `object`  |  计划模式
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.plan`
+
+计划模式的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.plan.enabled`
+
+是否开启计划模式，缺省 `true`。
+
+**ralph** `object`  |  Ralph 循环
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.ralph`
+
+Ralph 循环的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.ralph.enabled`
+
+是否开启 Ralph 循环，缺省 `false`。
+
+**maxRounds** `integer`  |  最大轮数
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.ralph.maxRounds`
+
+最大循环轮数，缺省 `64`。
+
+**最小值**：`1`
+
+**subagent** `object`  |  子 Agent
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.subagent`
+
+DSH 自带子 Agent 的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.enabled`
+
+是否给模型提供子 Agent 能力，缺省 `true`。
+
+**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
+
+同时运行的子 Agent 上限，缺省 `8`。
+
+**最小值**：`1`
+
+**maxDepth** `integer`  |  派生深度上限
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.maxDepth`
+
+派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
+
+**最小值**：`0`
+
+**modelSelection** `boolean`  |  模型路由选择
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.modelSelection`
+
+是否允许模型给子 Agent 选择模型路由，缺省 `true`。
+
+**workflow** `object`  |  工作流编排
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.workflow`
+
+工作流编排，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.orchestration.workflow.enabled`
+
+仅接受 `false`。
+
+**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
+
+`agent.multiagent.agents.base_agent_runtime.permission_mode`
+
+固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**plugins** `object[]`  |  插件列表
+
+`agent.multiagent.agents.base_agent_runtime.plugins`
+
+用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
+
+**package** `string`  |  npm 包名
+
+`agent.multiagent.agents.base_agent_runtime.plugins.package`
+
+npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
+
+**config** `object`  |  插件配置
+
+`agent.multiagent.agents.base_agent_runtime.plugins.config`
+
+传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
+
+**disabled** `boolean`  |  是否停用
+
+`agent.multiagent.agents.base_agent_runtime.plugins.disabled`
+
+为 `true` 时安装但不启用，缺省 `false`。
+
+**id** `string`  |  插件实例 ID
+
+`agent.multiagent.agents.base_agent_runtime.plugins.id`
+
+插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
+
+**url** `string`  |  包地址
+
+`agent.multiagent.agents.base_agent_runtime.plugins.url`
+
+npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
+
+**preset** `string` `默认值 standard`  |  运行预设
+
+`agent.multiagent.agents.base_agent_runtime.preset`
+
+运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
+
+* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
+
+* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
+
+* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
+
+* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
+
+**tools** `object`  |  工具配置
+
+`agent.multiagent.agents.base_agent_runtime.tools`
+
+工具开关与参数。
+
+**apply_patch** `boolean`  |  apply_patch
+
+`agent.multiagent.agents.base_agent_runtime.tools.apply_patch`
+
+文件工具是否带 `apply_patch`，缺省 `false`。
+
+**ask_user** `object`  |  向用户提问
+
+`agent.multiagent.agents.base_agent_runtime.tools.ask_user`
+
+向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.tools.ask_user.enabled`
+
+是否开启向用户提问，缺省 `true`。
+
+**mode** `string`  |  提问模式
+
+`agent.multiagent.agents.base_agent_runtime.tools.ask_user.mode`
+
+固定 `legacy`：提问会暂停并等待用户回答。
+
+**timeout** `integer`  |  超时时间
+
+`agent.multiagent.agents.base_agent_runtime.tools.ask_user.timeout`
+
+提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**get_plan** `object`  |  get_plan 工具
+
+`agent.multiagent.agents.base_agent_runtime.tools.get_plan`
+
+只读 `get_plan` 工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.agents.base_agent_runtime.tools.get_plan.enabled`
+
+是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
+
+**jobs** `object`  |  后台任务
+
+`agent.multiagent.agents.base_agent_runtime.tools.jobs`
+
+**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
+
+`agent.multiagent.agents.base_agent_runtime.tools.jobs.completionDelivery`
+
+后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
+
+**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
+
+`agent.multiagent.agents.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
+
+每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**maxConsecutiveWakes** `integer`  |  连续唤醒上限
+
+`agent.multiagent.agents.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
+
+连续唤醒的轮数上限，下限 1；省略时不限。
+
+**最小值**：`1`
+
+**lsp** `object`  |  LSP
+
+`agent.multiagent.agents.base_agent_runtime.tools.lsp`
+
+LSP 语言服务器。
+
+**servers** `object`  |  语言服务器列表
+
+`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers`
+
+以服务 ID 为键的 LSP 语言服务器表，至少一个。
+
+**command** `string`  |  启动命令
+
+`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers.command`
+
+启动 LSP 语言服务器的命令。
+
+**extensionToLanguage** `object`  |  扩展名语言映射
+
+`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
+
+文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
+
+**web** `object`  |  网页工具
+
+`agent.multiagent.agents.base_agent_runtime.tools.web`
+
+DSH 自带网页搜索与抓取的开关。
+
+**fetch** `boolean`  |  网页抓取
+
+`agent.multiagent.agents.base_agent_runtime.tools.web.fetch`
+
+是否开启网页抓取，缺省 `true`。
+
+**search** `boolean`  |  网页搜索
+
+`agent.multiagent.agents.base_agent_runtime.tools.web.search`
+
+是否开启网页搜索，缺省 `true`。
+
+**type** `string`  |  配置类型
+
+`agent.multiagent.agents.base_agent_runtime.type`
+
+固定为 `deepseek-harness`。
+
+**context_management** `object[]`  |  上下文管理
+
+`agent.multiagent.agents.context_management`
+
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.agents.context_management.type`
+
+策略类型，固定为 `compaction`。
+
+**compact_threshold** `integer`  |  压缩阈值
+
+`agent.multiagent.agents.context_management.compact_threshold`
+
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+**instructions** `string`  |  摘要指令
+
+`agent.multiagent.agents.context_management.instructions`
+
+用户配置的压缩摘要指令。
+
+**description** `string`  |  智能体说明
+
+`agent.multiagent.agents.description`
+
+会话创建时冻结的成员智能体说明。
+
+**display_name** `string`  |  显示名称
+
+`agent.multiagent.agents.display_name`
+
+会话创建时冻结的成员智能体显示名称。
+
+**id** `string`  |  智能体 ID
+
+`agent.multiagent.agents.id`
+
+成员智能体的 ID。
+
+**mcp_servers** `object[]`  |  MCP 服务列表
+
+`agent.multiagent.agents.mcp_servers`
+
+会话创建时冻结的成员智能体 MCP 服务配置列表。
+
+**name** `string`  |  MCP 服务名称
+
+`agent.multiagent.agents.mcp_servers.name`
+
+MCP 服务名称，供 `tools[].mcp_server_name` 引用。
+
+**type** `string`  |  MCP 接入方式
+
+`agent.multiagent.agents.mcp_servers.type`
+
+MCP 服务接入方式，固定为 `url`。
+
+**url** `string`  |  MCP 服务地址
+
+`agent.multiagent.agents.mcp_servers.url`
+
+会话创建时冻结的 MCP 服务访问地址。
+
+**model** `object`  |  模型配置
+
+`agent.multiagent.agents.model`
+
+会话创建时冻结的成员智能体模型配置。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.multiagent.agents.model.id`
+
+成员智能体使用的模型 ID 或推理接入点 ID。
+
+**reasoning_effort** `string`  |  推理投入档位
+
+`agent.multiagent.agents.model.reasoning_effort`
+
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
+
+**service_tier** `string`  |  推理服务档位
+
+`agent.multiagent.agents.model.service_tier`
+
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
+
+**speed** `string`  |  推理速度
+
+`agent.multiagent.agents.model.speed`
+
+成员智能体使用的模型推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
+**thinking** `string`  |  思考模式
+
+`agent.multiagent.agents.model.thinking`
+
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
+
+**name** `string`  |  智能体名称
+
+`agent.multiagent.agents.name`
+
+会话创建时冻结的成员智能体名称。
+
+**skills** `object[]`  |  Skill 列表
+
+`agent.multiagent.agents.skills`
+
+会话创建时冻结的成员智能体 Skill 配置列表。
+
+**type** `string`  |  Skill 类型
+
+`agent.multiagent.agents.skills.type`
+
+Skill 来源类型：
+
+* `ark`：方舟平台预置 Skill。
+
+* `skill_hub`：Skill Hub 中的公共 Skill。
+
+* `custom`：当前账号创建的自定义 Skill。
+
+**display_name** `string`  |  Skill 名称
+
+`agent.multiagent.agents.skills.display_name`
+
+会话创建时记录的 Skill 展示名称。
+
+**skill_id** `string`  |  Skill ID
+
+`agent.multiagent.agents.skills.skill_id`
+
+会话使用的 Skill ID。
+
+**use_latest** `boolean`  |  使用最新版本
+
+`agent.multiagent.agents.skills.use_latest`
+
+是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
+
+**version** `string`  |  Skill 版本
+
+`agent.multiagent.agents.skills.version`
+
+会话创建时冻结的 Skill 版本号。
+
+**system** `string`  |  系统提示词
+
+`agent.multiagent.agents.system`
+
+会话创建时冻结的成员智能体系统提示词。
+
+**tools** `object[]`  |  工具列表
+
+`agent.multiagent.agents.tools`
+
+会话创建时冻结的成员智能体工具配置列表。
+
+**type** `string`  |  工具类型
+
+`agent.multiagent.agents.tools.type`
+
+工具类型：
+
+取值说明：
+
+* `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
+* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
+
+* `mcp_toolset`：指定 MCP 服务提供的工具集。
+
+* `custom`：由客户端执行的自定义工具。
+
+**configs** `object[]`  |  工具配置
+
+`agent.multiagent.agents.tools.configs`
+
+会话创建时冻结的逐项工具配置。
+
+**name** `string`  |  工具名称
+
+`agent.multiagent.agents.tools.configs.name`
+
+会话快照中记录的工具名称。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.agents.tools.configs.enabled`
+
+工具是否启用。
+
+**models** `object[]`  |  工具模型列表
+
+`agent.multiagent.agents.tools.configs.models`
+
+会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.multiagent.agents.tools.configs.models.id`
+
+该工具绑定的模型 ID 或推理接入点 ID。
+
+**default** `boolean`  |  是否为默认模型
+
+`agent.multiagent.agents.tools.configs.models.default`
+
+是否为该工具的默认模型。
+
+**name** `string`  |  模型名称
+
+`agent.multiagent.agents.tools.configs.models.name`
+
+模型 ID 或推理接入点 ID 对应的模型名称。
+
+**version** `string`  |  模型版本
+
+`agent.multiagent.agents.tools.configs.models.version`
+
+模型 ID 或推理接入点 ID 对应的模型版本。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.multiagent.agents.tools.configs.permission_policy`
+
+工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.agents.tools.configs.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**default_config** `object`  |  默认工具配置
+
+`agent.multiagent.agents.tools.default_config`
+
+未在 `configs` 中单独列出的工具所使用的默认配置。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.agents.tools.default_config.enabled`
+
+未单独配置的工具是否默认启用。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.multiagent.agents.tools.default_config.permission_policy`
+
+未单独配置的工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.agents.tools.default_config.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**description** `string`  |  自定义工具说明
+
+`agent.multiagent.agents.tools.description`
+
+会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
+
+**input_schema** `object`  |  输入参数定义
+
+`agent.multiagent.agents.tools.input_schema`
+
+返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
+
+**properties** `object`  |  参数属性定义
+
+`agent.multiagent.agents.tools.input_schema.properties`
+
+返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
+
+**required** `string[]`  |  必填参数名称列表
+
+`agent.multiagent.agents.tools.input_schema.required`
+
+返回调用自定义工具时必须提供的参数名称列表。
+
+**type** `string`  |  Schema 类型
+
+`agent.multiagent.agents.tools.input_schema.type`
+
+返回 JSON Schema 的顶层类型，固定为 `object`。
+
+**mcp_server_name** `string`  |  MCP 服务名称
+
+`agent.multiagent.agents.tools.mcp_server_name`
+
+会话中 `mcp_toolset` 引用的 MCP 服务名称。
+
+**name** `string`  |  自定义工具名称
+
+`agent.multiagent.agents.tools.name`
+
+会话创建时冻结的自定义工具名称。
+
+**version** `integer`  |  版本号
+
+`agent.multiagent.agents.version`
+
+会话创建时冻结的成员智能体版本号。
+
+**subagents** `object`  |  子智能体配置
+
+`agent.multiagent.subagents`
+
+当 `type` 为 `multiagent_20261001` 时，返回会话创建时冻结的 Subagent 配置。
+
+**type** `string`  |  Subagent 开关
+
+`agent.multiagent.subagents.type`
+
+是否允许当前 Agent 创建 Subagent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
+
+**inline_agents** `object`  |  Inline Agent 配置
+
+`agent.multiagent.subagents.inline_agents`
+
+运行时 Inline Agent 配置。
+
+**type** `string`  |  Inline Agent 开关
+
+`agent.multiagent.subagents.inline_agents.type`
+
+是否允许在运行时按名称和系统指令创建 Inline Agent。
+
+取值说明：
+
+* `enabled`：启用。
+
+* `disabled`：禁用。
+
+**predefined_agents** `object[]`  |  预定义成员
+
+`agent.multiagent.subagents.predefined_agents`
+
+会话创建时为 `multiagent_20261001` 冻结的预定义 Agent 和 Self 列表。
+
+* 被引用 Agent 使用 `multiagent_20261001` 时，可以在 Session 深度限制内继续冻结其下级成员。
+
+* 被引用 Agent 使用 `coordinator` 时，按叶子成员处理。
+
+**type** `string`  |  引用类型
+
+`agent.multiagent.subagents.predefined_agents.type`
+
+成员引用类型：
+
+* `agent`：引用创建 Session 时冻结的其他智能体配置。
+
+* `self`：使用当前智能体在创建会话时的有效配置。
+
+**base_agent_runtime** `object`  |  运行时配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime`
+
+仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
+
+* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
+
+* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
+
+> **说明**
+
+> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
+
+Codex 运行时配置 `object`
+
+`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
+
+下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
+
+**approval_policy** `string / object`  |  审批策略
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy`
+
+工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
+
+字符串策略 `string`
+
+`never`（缺省）：Codex 内置工具始终允许执行。
+
+`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
+
+细粒度策略 `object`
+
+细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
+
+**granular** `object`  |  细粒度审批
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular`
+
+细粒度审批开关。
+
+**mcp_elicitations** `boolean`  |  MCP 征询
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.mcp_elicitations`
+
+是否允许 MCP 征询提示。
+
+**rules** `boolean`  |  规则审批
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.rules`
+
+是否允许命中命令规则的审批请求。
+
+**sandbox_approval** `boolean`  |  沙箱审批
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.sandbox_approval`
+
+是否允许沙箱命令审批请求。
+
+**request_permissions** `boolean`  |  权限申请审批
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.request_permissions`
+
+是否允许权限申请工具触发的审批请求，缺省 `false`。
+
+**skill_approval** `boolean`  |  Skill 审批
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.skill_approval`
+
+是否允许技能脚本执行触发的审批请求，缺省 `false`。
+
+**compact_prompt** `string`  |  压缩提示词
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
+
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
+
+**features** `object`  |  特性开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features`
+
+Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
+
+**memories** `boolean`  |  记忆开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.memories`
+
+Codex 原生记忆开关，缺省 `true`。
+
+**multi_agent_v2** `boolean / object`  |  原生子 Agent
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2`
+
+Codex 原生子 Agent 开关与配置。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭 Codex 原生子 Agent。
+
+配置表 `object`
+
+配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.enabled`
+
+是否开启 Codex 原生子 Agent。
+
+**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
+
+每个 Session 的最大并发线程数（含主线程），取值 2–8。
+
+**取值范围**：`[2, 8]`
+
+**multi_agent_mode_hint_text** `string`  |  使用提示
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
+
+注入给模型的子 Agent 使用提示，不超过 4096 字节。
+
+**sleep_tool** `boolean / object`  |  休眠工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool`
+
+休眠工具开关。
+
+布尔开关 `boolean`
+
+`true` 开启、`false` 关闭休眠工具。
+
+配置表 `object`
+
+配置表形式。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool.enabled`
+
+是否开启休眠工具。
+
+**mode** `string`  |  选择方式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool.mode`
+
+休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
+
+**mcp_servers** `object`  |  会话内 MCP 服务
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers`
+
+以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
+
+**args** `array`  |  启动参数
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.args`
+
+stdio MCP 服务的启动参数。
+
+**command** `string`  |  启动命令
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.command`
+
+stdio MCP 服务的启动命令。
+
+**default_tools_approval_mode** `string`  |  默认审批模式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.default_tools_approval_mode`
+
+默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
+
+**disabled_tools** `array`  |  禁用工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.disabled_tools`
+
+禁止使用的工具名列表。
+
+**enabled_tools** `array`  |  启用工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.enabled_tools`
+
+允许使用的工具名列表。
+
+**env** `object`  |  环境变量
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.env`
+
+stdio MCP 服务的环境变量。
+
+**url** `string`  |  服务地址
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.url`
+
+HTTP MCP 服务的访问地址。
+
+**memories** `object`  |  记忆配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.memories`
+
+Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
+
+**generate_memories** `boolean`  |  记忆自动抽取
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.memories.generate_memories`
+
+记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
+
+**model_alias** `object`  |  模型别名映射
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_alias`
+
+模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
+
+**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_auto_compact_token_limit`
+
+Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
+
+**取值范围**：`[1, 10000000]`
+
+**model_context_window** `integer`  |  模型上下文窗口
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_context_window`
+
+声明模型上下文窗口，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**model_image_compaction** `object`  |  模型图片压缩配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction`
+
+实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
+
+**threshold** `integer`  |  图片压缩阈值
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction.threshold`
+
+图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
+
+**upstream_max_images** `integer`  |  模型图片上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction.upstream_max_images`
+
+模型图片上限，省略时默认 50。
+
+**最小值**：`1`
+
+**model_vendor** `object`  |  模型厂商映射
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_vendor`
+
+模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
+
+**skills** `object`  |  会话内 Skills 配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills`
+
+Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
+
+**config** `object[]`  |  技能配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config`
+
+技能启用配置列表。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.enabled`
+
+是否启用该技能。
+
+**name** `string`  |  技能名
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.name`
+
+按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
+
+**path** `string`  |  技能路径
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.path`
+
+沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
+
+**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.system_prompt_placement`
+
+控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
+
+* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
+
+* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
+
+**tool_output_token_limit** `integer`  |  工具结果上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tool_output_token_limit`
+
+单次工具结果的上限，单位为 token，取值 1–10,000,000。
+
+**取值范围**：`[1, 10000000]`
+
+**tools** `object`  |  工具开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools`
+
+Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
+
+**experimental_request_user_input** `object`  |  向用户提问工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.experimental_request_user_input`
+
+Codex 内置的向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.experimental_request_user_input.enabled`
+
+是否开启向用户提问工具。
+
+**update_plan** `object`  |  待办清单工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.update_plan`
+
+待办清单工具，缺省开启。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.update_plan.enabled`
+
+是否开启待办清单工具，缺省 `true`。
+
+DeepSeek Harness 运行时配置 `object`
+
+`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
+
+**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.allow_runtime_plugin_manager`
+
+是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
+
+**approval_policy** `string` `默认值 never`  |  审批策略
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy`
+
+固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**orchestration** `object`  |  编排配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration`
+
+编排能力开关与参数。
+
+**agent_team** `object`  |  多角色协作团队
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.agent_team`
+
+多角色协作团队，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.agent_team.enabled`
+
+仅接受 `false`。
+
+**goal** `object`  |  目标
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal`
+
+目标的设置。
+
+**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
+
+未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal.enabled`
+
+是否开启目标，缺省 `true`。
+
+**plan** `object`  |  计划模式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.plan`
+
+计划模式的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.plan.enabled`
+
+是否开启计划模式，缺省 `true`。
+
+**ralph** `object`  |  Ralph 循环
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph`
+
+Ralph 循环的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph.enabled`
+
+是否开启 Ralph 循环，缺省 `false`。
+
+**maxRounds** `integer`  |  最大轮数
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph.maxRounds`
+
+最大循环轮数，缺省 `64`。
+
+**最小值**：`1`
+
+**subagent** `object`  |  子 Agent
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent`
+
+DSH 自带子 Agent 的设置。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.enabled`
+
+是否给模型提供子 Agent 能力，缺省 `true`。
+
+**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
+
+同时运行的子 Agent 上限，缺省 `8`。
+
+**最小值**：`1`
+
+**maxDepth** `integer`  |  派生深度上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.maxDepth`
+
+派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
+
+**最小值**：`0`
+
+**modelSelection** `boolean`  |  模型路由选择
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.modelSelection`
+
+是否允许模型给子 Agent 选择模型路由，缺省 `true`。
+
+**workflow** `object`  |  工作流编排
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.workflow`
+
+工作流编排，当前不支持（仅接受 `enabled=false`）。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.workflow.enabled`
+
+仅接受 `false`。
+
+**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.permission_mode`
+
+固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
+
+**plugins** `object[]`  |  插件列表
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins`
+
+用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
+
+**package** `string`  |  npm 包名
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.package`
+
+npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
+
+**config** `object`  |  插件配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.config`
+
+传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
+
+**disabled** `boolean`  |  是否停用
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.disabled`
+
+为 `true` 时安装但不启用，缺省 `false`。
+
+**id** `string`  |  插件实例 ID
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.id`
+
+插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
+
+**url** `string`  |  包地址
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.url`
+
+npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
+
+**preset** `string` `默认值 standard`  |  运行预设
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.preset`
+
+运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
+
+* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
+
+* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
+
+* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
+
+* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
+
+**tools** `object`  |  工具配置
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools`
+
+工具开关与参数。
+
+**apply_patch** `boolean`  |  apply_patch
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.apply_patch`
+
+文件工具是否带 `apply_patch`，缺省 `false`。
+
+**ask_user** `object`  |  向用户提问
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user`
+
+向用户提问工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.enabled`
+
+是否开启向用户提问，缺省 `true`。
+
+**mode** `string`  |  提问模式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.mode`
+
+固定 `legacy`：提问会暂停并等待用户回答。
+
+**timeout** `integer`  |  超时时间
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.timeout`
+
+提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**get_plan** `object`  |  get_plan 工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.get_plan`
+
+只读 `get_plan` 工具。
+
+**enabled** `boolean`  |  开关
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.get_plan.enabled`
+
+是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
+
+**jobs** `object`  |  后台任务
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs`
+
+**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.completionDelivery`
+
+后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
+
+**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
+
+每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
+
+**最小值**：`1`
+
+**maxConsecutiveWakes** `integer`  |  连续唤醒上限
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
+
+连续唤醒的轮数上限，下限 1；省略时不限。
+
+**最小值**：`1`
+
+**lsp** `object`  |  LSP
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp`
+
+LSP 语言服务器。
+
+**servers** `object`  |  语言服务器列表
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers`
+
+以服务 ID 为键的 LSP 语言服务器表，至少一个。
+
+**command** `string`  |  启动命令
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers.command`
+
+启动 LSP 语言服务器的命令。
+
+**extensionToLanguage** `object`  |  扩展名语言映射
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
+
+文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
+
+**web** `object`  |  网页工具
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web`
+
+DSH 自带网页搜索与抓取的开关。
+
+**fetch** `boolean`  |  网页抓取
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web.fetch`
+
+是否开启网页抓取，缺省 `true`。
+
+**search** `boolean`  |  网页搜索
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web.search`
+
+是否开启网页搜索，缺省 `true`。
+
+**type** `string`  |  配置类型
+
+`agent.multiagent.subagents.predefined_agents.base_agent_runtime.type`
+
+固定为 `deepseek-harness`。
+
+**context_management** `object[]`  |  上下文管理
+
+`agent.multiagent.subagents.predefined_agents.context_management`
+
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.subagents.predefined_agents.context_management.type`
+
+策略类型，固定为 `compaction`。
+
+**compact_threshold** `integer`  |  压缩阈值
+
+`agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
+
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
+
+**instructions** `string`  |  摘要指令
+
+`agent.multiagent.subagents.predefined_agents.context_management.instructions`
+
+用户配置的压缩摘要指令。
+
+**description** `string`  |  智能体说明
+
+`agent.multiagent.subagents.predefined_agents.description`
+
+会话创建时冻结的成员智能体说明。
+
+**display_name** `string`  |  显示名称
+
+`agent.multiagent.subagents.predefined_agents.display_name`
+
+会话创建时冻结的成员智能体显示名称。
+
+**id** `string`  |  智能体 ID
+
+`agent.multiagent.subagents.predefined_agents.id`
+
+成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
+
+**mcp_servers** `object[]`  |  MCP 服务列表
+
+`agent.multiagent.subagents.predefined_agents.mcp_servers`
+
+会话创建时冻结的成员智能体 MCP 服务配置列表。
+
+**name** `string`  |  MCP 服务名称
+
+`agent.multiagent.subagents.predefined_agents.mcp_servers.name`
+
+MCP 服务名称，供 `tools[].mcp_server_name` 引用。
+
+**type** `string`  |  MCP 接入方式
+
+`agent.multiagent.subagents.predefined_agents.mcp_servers.type`
+
+MCP 服务接入方式，固定为 `url`。
+
+**url** `string`  |  MCP 服务地址
+
+`agent.multiagent.subagents.predefined_agents.mcp_servers.url`
+
+会话创建时冻结的 MCP 服务访问地址。
+
+**model** `object`  |  模型配置
+
+`agent.multiagent.subagents.predefined_agents.model`
+
+会话创建时冻结的成员智能体模型配置。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.multiagent.subagents.predefined_agents.model.id`
+
+成员智能体使用的模型 ID 或推理接入点 ID。
+
+**reasoning_effort** `string`  |  推理投入档位
+
+`agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
+
+成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `none`：不投入推理。
+
+* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
+
+**service_tier** `string`  |  推理服务档位
+
+`agent.multiagent.subagents.predefined_agents.model.service_tier`
+
+成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
+
+取值说明：
+
+* `auto`：由服务端根据模型配置选择档位。
+
+* `default`：使用模型默认档位。
+
+* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
+
+**speed** `string`  |  推理速度
+
+`agent.multiagent.subagents.predefined_agents.model.speed`
+
+成员智能体使用的模型推理速度档位。
+
+取值说明：
+
+* `standard`：标准速度。
+
+* `fast`：快速模式。
+
+**thinking** `string`  |  思考模式
+
+`agent.multiagent.subagents.predefined_agents.model.thinking`
+
+成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
+
+取值说明：
+
+* `enabled`：强制开启思考。
+
+* `disabled`：关闭思考。
+
+* `auto`：由模型判断是否启用思考。
+
+**name** `string`  |  智能体名称
+
+`agent.multiagent.subagents.predefined_agents.name`
+
+会话创建时冻结的成员智能体名称。
+
+**skills** `object[]`  |  Skill 列表
+
+`agent.multiagent.subagents.predefined_agents.skills`
+
+会话创建时冻结的成员智能体 Skill 配置列表。
+
+**type** `string`  |  Skill 类型
+
+`agent.multiagent.subagents.predefined_agents.skills.type`
+
+Skill 来源类型：
+
+* `ark`：方舟平台预置 Skill。
+
+* `skill_hub`：Skill Hub 中的公共 Skill。
+
+* `custom`：当前账号创建的自定义 Skill。
+
+**display_name** `string`  |  Skill 名称
+
+`agent.multiagent.subagents.predefined_agents.skills.display_name`
+
+会话创建时记录的 Skill 展示名称。
+
+**skill_id** `string`  |  Skill ID
+
+`agent.multiagent.subagents.predefined_agents.skills.skill_id`
+
+会话使用的 Skill ID。
+
+**use_latest** `boolean`  |  使用最新版本
+
+`agent.multiagent.subagents.predefined_agents.skills.use_latest`
+
+是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
+
+**version** `string`  |  Skill 版本
+
+`agent.multiagent.subagents.predefined_agents.skills.version`
+
+会话创建时冻结的 Skill 版本号。
+
+**system** `string`  |  系统提示词
+
+`agent.multiagent.subagents.predefined_agents.system`
+
+会话创建时冻结的成员智能体系统提示词。
+
+**tools** `object[]`  |  工具列表
+
+`agent.multiagent.subagents.predefined_agents.tools`
+
+会话创建时冻结的成员智能体工具配置列表。
+
+**type** `string`  |  工具类型
+
+`agent.multiagent.subagents.predefined_agents.tools.type`
+
+工具类型：
+
+取值说明：
+
+* `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
+* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
+
+* `mcp_toolset`：指定 MCP 服务提供的工具集。
+
+* `custom`：由客户端执行的自定义工具。
+
+**configs** `object[]`  |  工具配置
+
+`agent.multiagent.subagents.predefined_agents.tools.configs`
+
+会话创建时冻结的逐项工具配置。
+
+**name** `string`  |  工具名称
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.name`
+
+会话快照中记录的工具名称。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.enabled`
+
+工具是否启用。
+
+**models** `object[]`  |  工具模型列表
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.models`
+
+会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.models.id`
+
+该工具绑定的模型 ID 或推理接入点 ID。
+
+**default** `boolean`  |  是否为默认模型
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.models.default`
+
+是否为该工具的默认模型。
+
+**name** `string`  |  模型名称
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.models.name`
+
+模型 ID 或推理接入点 ID 对应的模型名称。
+
+**version** `string`  |  模型版本
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.models.version`
+
+模型 ID 或推理接入点 ID 对应的模型版本。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.permission_policy`
+
+工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.subagents.predefined_agents.tools.configs.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**default_config** `object`  |  默认工具配置
+
+`agent.multiagent.subagents.predefined_agents.tools.default_config`
+
+未在 `configs` 中单独列出的工具所使用的默认配置。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.multiagent.subagents.predefined_agents.tools.default_config.enabled`
+
+未单独配置的工具是否默认启用。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.multiagent.subagents.predefined_agents.tools.default_config.permission_policy`
+
+未单独配置的工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.multiagent.subagents.predefined_agents.tools.default_config.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**description** `string`  |  自定义工具说明
+
+`agent.multiagent.subagents.predefined_agents.tools.description`
+
+会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
+
+**input_schema** `object`  |  输入参数定义
+
+`agent.multiagent.subagents.predefined_agents.tools.input_schema`
+
+返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
+
+**properties** `object`  |  参数属性定义
+
+`agent.multiagent.subagents.predefined_agents.tools.input_schema.properties`
+
+返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
+
+**required** `string[]`  |  必填参数名称列表
+
+`agent.multiagent.subagents.predefined_agents.tools.input_schema.required`
+
+返回调用自定义工具时必须提供的参数名称列表。
+
+**type** `string`  |  Schema 类型
+
+`agent.multiagent.subagents.predefined_agents.tools.input_schema.type`
+
+返回 JSON Schema 的顶层类型，固定为 `object`。
+
+**mcp_server_name** `string`  |  MCP 服务名称
+
+`agent.multiagent.subagents.predefined_agents.tools.mcp_server_name`
+
+会话中 `mcp_toolset` 引用的 MCP 服务名称。
+
+**name** `string`  |  自定义工具名称
+
+`agent.multiagent.subagents.predefined_agents.tools.name`
+
+会话创建时冻结的自定义工具名称。
+
+**version** `integer`  |  版本号
+
+`agent.multiagent.subagents.predefined_agents.version`
+
+会话创建时冻结的成员智能体版本号。
+
+**scene** `string`  |  场景标记
+
+`agent.scene`
+
+会话智能体快照所属的业务场景。
+
+* `default`：默认场景。
+
+* `dreams`：用于记忆整理任务的场景。
+
+**skills** `object[]`  |  Skill 列表
+
+`agent.skills`
+
+会话当前使用的 Skill 配置列表。
+
+**type** `string`  |  Skill 类型
+
+`agent.skills.type`
+
+Skill 来源类型：
+
+* `ark`：方舟平台预置 Skill。
+
+* `skill_hub`：Skill Hub 中的公共 Skill。
+
+* `custom`：当前账号创建的自定义 Skill。
+
+**display_name** `string`  |  Skill 名称
+
+`agent.skills.display_name`
+
+会话创建时记录的 Skill 展示名称。
+
+**skill_id** `string`  |  Skill ID
+
+`agent.skills.skill_id`
+
+会话使用的 Skill ID。
+
+**use_latest** `boolean`  |  使用最新版本
+
+`agent.skills.use_latest`
+
+是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
+
+**version** `string`  |  Skill 版本
+
+`agent.skills.version`
+
+会话创建时冻结的 Skill 版本号。
+
+**system** `string`  |  系统提示词
+
+`agent.system`
+
+会话当前使用的系统提示词。
+
+**tools** `object[]`  |  工具列表
+
+`agent.tools`
+
+会话当前使用的工具配置列表。
+
+**type** `string`  |  工具类型
+
+`agent.tools.type`
+
+工具类型：
+
+取值说明：
+
+* `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
+* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
+
+* `mcp_toolset`：指定 MCP 服务提供的工具集。
+
+* `custom`：由客户端执行的自定义工具。
+
+**configs** `object[]`  |  工具配置
+
+`agent.tools.configs`
+
+会话创建时冻结的逐项工具配置。
+
+**name** `string`  |  工具名称
+
+`agent.tools.configs.name`
+
+会话快照中记录的工具名称。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.tools.configs.enabled`
+
+工具是否启用。
+
+**models** `object[]`  |  工具模型列表
+
+`agent.tools.configs.models`
+
+会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
+
+**id** `string`  |  模型或接入点 ID
+
+`agent.tools.configs.models.id`
+
+该工具绑定的模型 ID 或推理接入点 ID。
+
+**default** `boolean`  |  是否为默认模型
+
+`agent.tools.configs.models.default`
+
+是否为该工具的默认模型。
+
+**name** `string`  |  模型名称
+
+`agent.tools.configs.models.name`
+
+模型 ID 或推理接入点 ID 对应的模型名称。
+
+**version** `string`  |  模型版本
+
+`agent.tools.configs.models.version`
+
+模型 ID 或推理接入点 ID 对应的模型版本。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.tools.configs.permission_policy`
+
+工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.tools.configs.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**default_config** `object`  |  默认工具配置
+
+`agent.tools.default_config`
+
+未在 `configs` 中单独列出的工具所使用的默认配置。
+
+**enabled** `boolean`  |  是否启用
+
+`agent.tools.default_config.enabled`
+
+未单独配置的工具是否默认启用。
+
+**permission_policy** `object`  |  权限策略
+
+`agent.tools.default_config.permission_policy`
+
+未单独配置的工具使用的调用许可策略。
+
+**type** `string`  |  策略类型
+
+`agent.tools.default_config.permission_policy.type`
+
+策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
+
+**description** `string`  |  自定义工具说明
+
+`agent.tools.description`
+
+会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
+
+**input_schema** `object`  |  输入参数定义
+
+`agent.tools.input_schema`
+
+返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
+
+**properties** `object`  |  参数属性定义
+
+`agent.tools.input_schema.properties`
+
+返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
+
+**required** `string[]`  |  必填参数名称列表
+
+`agent.tools.input_schema.required`
+
+返回调用自定义工具时必须提供的参数名称列表。
+
+**type** `string`  |  Schema 类型
+
+`agent.tools.input_schema.type`
+
+返回 JSON Schema 的顶层类型，固定为 `object`。
+
+**mcp_server_name** `string`  |  MCP 服务名称
+
+`agent.tools.mcp_server_name`
+
+会话中 `mcp_toolset` 引用的 MCP 服务名称。
+
+**name** `string`  |  自定义工具名称
+
+`agent.tools.name`
+
+会话创建时冻结的自定义工具名称。
+
+**created_at** `string`  |  创建时间
+
+会话创建完成的时间，采用 RFC 3339 格式。
+
+**forked_from** `object`  |  分叉来源
+
+分叉来源和实际历史边界。标识源会话 ID 和分叉轮次位置。
+
+**after_turn_id** `string`  |  分叉点前 Turn
+
+`forked_from.after_turn_id`
+
+分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
+
+**before_turn_id** `string`  |  分叉点后 Turn
+
+`forked_from.before_turn_id`
+
+分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
+
+**session_id** `string`  |  来源会话 ID
+
+`forked_from.session_id`
+
+分叉来源的会话 ID。
+
+**id** `string`  |  会话 ID
+
+新会话唯一标识符，格式为 `sesn-` 开头的字符串。
+
+**stats** `object`  |  时长统计
+
+会话的时长统计。
+
+**active_seconds** `number`  |  累计运行时长
+
+`stats.active_seconds`
+
+会话实际处于运行状态的累计秒数，与 `usage.active_seconds` 相同。每次会话从 `running` 回到 `idle` 或 `terminated`，系统才把这次运行的时长累加进去；会话当前还在运行的时间暂不计入。
+
+**duration_seconds** `number`  |  会话总时长
+
+`stats.duration_seconds`
+
+会话从创建到当前查询时刻的总时长，单位为秒。会话终止后，该值固定为从创建到终止的时长。
+
+**status** `string`  |  会话状态
+
+会话运行状态。
+
+* `idle`：空闲。
+
+* `running`：运行中。
+
+* `terminated`：已终止。
+
+* `rescheduling`：重新调度中。
+
+* `initializing`：初始化中。
+
+* `failed`：失败。
+
+* `upgrading`：升级中。
+
+**type** `string`  |  对象类型
+
+对象类型，固定为 `session`。
+
+**updated_at** `string`  |  更新时间
+
+会话信息最后更新的时间，采用 RFC 3339 格式。
+
+**archived_at** `string`  |  归档时间
+
+会话首次归档的时间，采用 RFC 3339 格式的 UTC 时间。
+
+**environment** `object`  |  环境信息
+
+新会话实际使用的环境配置快照。
+
+**created_at** `string`  |  创建时间
+
+`environment.created_at`
+
+环境创建完成的时间，采用 RFC 3339 格式。
+
+**id** `string`  |  环境 ID
+
+`environment.id`
+
+环境唯一标识符
+
+**name** `string`  |  环境名称
+
+`environment.name`
+
+环境名称，用于在环境列表和会话配置中区分该环境。
+
+**type** `string`  |  对象类型
+
+`environment.type`
+
+会话环境快照类型。`environment` 表示直接使用基础 Environment；`environment_with_overrides` 表示当前会话使用了环境配置覆写。
+
+**updated_at** `string`  |  更新时间
+
+`environment.updated_at`
+
+环境配置最后更新的时间，采用 RFC 3339 格式。
+
+**config** `object`  |  环境配置
+
+`environment.config`
+
+环境运行配置，包含运行类型、网络策略、依赖包与环境变量
+
+**type** `string`  |  环境类型
+
+`environment.config.type`
+
+会话运行环境类型：`cloud` 表示平台托管环境，`self_hosted` 表示用户自托管环境。
+
+**build_script** `string`  |  构建脚本
+
+`environment.config.build_script`
+
+在依赖包安装后执行的构建脚本；为空表示未配置构建脚本。
+
+**env** `object`  |  环境变量
+
+`environment.config.env`
+
+会话运行环境中的环境变量键值对
+
+**networking** `object`  |  出网策略
+
+`environment.config.networking`
+
+容器出网策略配置
+
+**type** `string`  |  出网策略类型
+
+`environment.config.networking.type`
+
+会话当前使用的出网策略。
+
+取值说明：
+
+* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
+
+* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
+
+**allow_package_managers** `boolean`  |  允许包管理器
+
+`environment.config.networking.allow_package_managers`
+
+限定出网模式下，是否允许访问包管理器软件源。
+
+**allowed_hosts** `string[]`  |  允许的主机
+
+`environment.config.networking.allowed_hosts`
+
+限定出网模式下，允许沙箱直接访问的外部域名列表。最多 64 个域名。
+
+**packages** `object`  |  依赖包配置
+
+`environment.config.packages`
+
+启动时预装的依赖包配置
+
+**apt** `string[]`  |  apt 包
+
+`environment.config.packages.apt`
+
+会话环境启动时通过 apt 预装的系统包列表。
+
+**cargo** `string[]`  |  Cargo 包
+
+`environment.config.packages.cargo`
+
+会话环境启动时通过 Cargo 预装的 Rust crate 列表。
+
+**gem** `string[]`  |  gem 包
+
+`environment.config.packages.gem`
+
+会话环境启动时通过 RubyGems 预装的 Ruby 包列表。
+
+**go** `string[]`  |  Go 模块
+
+`environment.config.packages.go`
+
+会话环境启动时通过 Go 工具链预装的模块依赖列表。
+
+**npm** `string[]`  |  npm 包
+
+`environment.config.packages.npm`
+
+会话环境启动时通过 npm 预装的 Node.js 包列表。
+
+**pip** `string[]`  |  pip 包
+
+`environment.config.packages.pip`
+
+会话环境启动时通过 pip 预装的 Python 包列表。
+
+**type** `string`  |  配置类型
+
+`environment.config.packages.type`
+
+依赖包配置的类型标识，固定为 `packages`。
+
+**spec** `string` `默认值 1x`  |  运行规格
+
+`environment.config.spec`
+
+会话使用的运行规格，控制沙箱的 CPU 与内存配置。
+
+取值说明：
+
+* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
+
+**template_id** `string`  |  模板 ID
+
+`environment.config.template_id`
+
+会话环境当前使用的逻辑模板 ID。`base` 表示常规执行模板，`browser` 表示浏览器任务模板。
+
+**tos** `object`  |  产物存储配置
+
+`environment.config.tos`
+
+智能体产物持久化存储配置。为空表示未配置用户 Bucket，产物落到方舟公共 TOS
+
+**bucket** `string`  |  TOS 桶
+
+`environment.config.tos.bucket`
+
+会话环境快照中保存的用户 TOS 存储桶名称。
+
+**prefix** `string`  |  对象前缀
+
+`environment.config.tos.prefix`
+
+会话环境快照中保存的对象存储目录前缀。
+
+**description** `string`  |  环境描述
+
+`environment.description`
+
+环境描述，用于说明环境的用途、网络策略、依赖包等配置
+
+**metadata** `object`  |  自定义元数据
+
+`environment.metadata`
+
+用户自定义元数据
+
+**overridden_fields** `string[]`  |  覆写字段
+
+`environment.overridden_fields`
+
+当前会话相对基础 Environment 实际覆写的 `config` 子字段名称列表。仅在 *type* 为 `environment_with_overrides` 且存在覆写字段时返回。
+
+**scene** `string`  |  场景标记
+
+`environment.scene`
+
+环境快照所属的业务场景。
+
+* `default`：默认场景。
+
+* `dreams`：用于记忆整理任务的场景。
+
+**tag** `string`  |  资源来源
+
+`environment.tag`
+
+会话环境快照的来源类型。`template` 表示会话使用了平台预置模板，`environment` 表示使用了账号下创建的 Environment。
+
+**template_version** `string`  |  模板版本
+
+`environment.template_version`
+
+会话环境快照对应的模板版本号；使用预置模板时返回，使用普通 Environment 时不返回。
+
+**environment_id** `string`  |  环境 ID
+
+新会话实际使用的 Environment ID。独立沙箱模式下不返回此字段。
+
+**resources** `object[]`  |  资源列表
+
+新会话挂载的资源列表。独立沙箱模式下不返回此字段。
+
+文件资源 `object`
+
+通过 Files API 上传并挂载到会话的文件。
+
+**created_at** `string`  |  挂载时间
+
+`resources.created_at`
+
+资源挂载到会话的时间，采用 RFC 3339 格式。
+
+**id** `string`  |  资源 ID
+
+`resources.id`
+
+会话资源 ID。
+
+**type** `string`  |  资源类型
+
+`resources.type`
+
+资源类型，固定为 `file`。
+
+**updated_at** `string`  |  更新时间
+
+`resources.updated_at`
+
+会话资源信息最后更新的时间，采用 RFC 3339 格式。
+
+**access** `string`  |  访问权限
+
+`resources.access`
+
+文件访问权限，固定为 `read_only`。
+
+**file_id** `string`  |  文件 ID
+
+`resources.file_id`
+
+当前可用的文件 ID。
+
+**mount_path** `string`  |  挂载路径
+
+`resources.mount_path`
+
+文件在会话运行环境中的完整挂载路径。
+
+记忆库资源 `object`
+
+挂载到会话的记忆库。
+
+**created_at** `string`  |  挂载时间
+
+`resources.created_at`
+
+资源挂载到会话的时间，采用 RFC 3339 格式。
+
+**id** `string`  |  资源 ID
+
+`resources.id`
+
+会话资源 ID。
+
+**type** `string`  |  资源类型
+
+`resources.type`
+
+资源类型，固定为 `memory_store`。
+
+**updated_at** `string`  |  更新时间
+
+`resources.updated_at`
+
+会话资源信息最后更新的时间，采用 RFC 3339 格式。
+
+**access** `string`  |  访问权限
+
+`resources.access`
+
+会话对记忆库的访问权限。
+
+* `read_only`：智能体只能读取记忆库。
+
+* `read_write`：智能体可以读取和修改记忆库。
+
+**instructions** `string`  |  使用指导
+
+`resources.instructions`
+
+会话当前用于该记忆库的使用指导。
+
+**memory_store_id** `string`  |  记忆库 ID
+
+`resources.memory_store_id`
+
+挂载到会话的记忆库 ID。
+
+TOS 资源 `object`
+
+挂载到会话的 TOS 对象目录。
+
+**created_at** `string`  |  挂载时间
+
+`resources.created_at`
+
+资源挂载到会话的时间，采用 RFC 3339 格式。
+
+**id** `string`  |  资源 ID
+
+`resources.id`
+
+会话资源 ID。
+
+**type** `string`  |  资源类型
+
+`resources.type`
+
+资源类型，固定为 `tos`。
+
+**updated_at** `string`  |  更新时间
+
+`resources.updated_at`
+
+会话资源信息最后更新的时间，采用 RFC 3339 格式。
+
+**access** `string`  |  访问权限
+
+`resources.access`
+
+会话对 TOS 目录的访问权限。
+
+取值说明：
+
+* `read_only`：只读。
+
+* `read_write`：可读写。
+
+**mount_path** `string`  |  挂载路径
+
+`resources.mount_path`
+
+TOS 目录在会话运行环境中的挂载路径。创建会话时未指定挂载路径，则不返回该字段。
+
+**tos_bucket** `string`  |  TOS 存储桶
+
+`resources.tos_bucket`
+
+TOS 挂载源所在的存储桶名称。
+
+**tos_key** `string`  |  TOS 目录前缀
+
+`resources.tos_key`
+
+TOS 中已挂载目录的对象前缀。
+
+**tos_region** `string`  |  TOS 地域
+
+`resources.tos_region`
+
+TOS 挂载源所在地域的 Region ID。
+
+**sandbox** `object`  |  独立沙箱绑定
+
+新会话绑定的独立沙箱实例信息。仅当会话绑定了独立沙箱时返回。
+
+**sandbox_id** `string`  |  沙箱实例 ID
+
+`sandbox.sandbox_id`
+
+独立沙箱实例 ID，格式为 `sbi-` 开头的字符串。
+
+**tags** `object[]`  |  标签列表
+
+新会话标签列表。
+
+**key** `string`  |  标签键
+
+`tags.key`
+
+标签的键，用于标识分类维度。
+
+**value** `string`  |  标签值
+
+`tags.value`
+
+用于记录该标签分类的具体内容。
+
+**title** `string`  |  会话标题
+
+新会话标题。
+
+**vault_ids** `string[] / null`  |  保管库 ID 列表
+
+新会话可访问的保管库 ID 列表。
+
+---
+
 <a id="doc-2673930"></a>
 
 ## Sessions / 升级会话
@@ -36244,19 +40279,37 @@ TOS 挂载源所在地域的 Region ID。
 
 保留同一会话并刷新其当前使用的智能体、环境或保管库配置。升级会保留原会话 ID 和已有会话内容，不能换绑其他智能体、环境或保管库。
 
-会话必须满足以下条件才能升级：
+提交升级请求前，请确认会话满足以下条件：
 
 * 当前状态为 `idle`。
 
-* 上一轮以 `end_turn` 结束。
+* 上一轮的结束原因为 `end_turn` 或 `retries_exhausted`。
 
 * 所有线程都已结束当前工作，没有处于 `running` 或 `rescheduling` 状态的线程。
 
 * 没有等待处理的跨线程任务、结果回调、工具授权或工具结果。
 
-* 当前没有其他升级请求。
+* 当前没有其他升级请求正在执行。
 
-* 会话和要刷新的智能体、Environment 均未归档。
+可通过 [查询会话详情](https://ark.volcengine.com/region:cn-beijing/docs/get-session-api) 检查会话状态，多智能体会话还应通过 [查询线程列表](https://ark.volcengine.com/region:cn-beijing/docs/list-threads-api) 检查线程状态。升级前，建议确认会话及其关联的智能体、环境仍可用。
+
+条件不满足或升级失败时，请按以下方式处理：
+
+* **会话已终止**：不能再升级；需要继续任务时，请创建新会话。
+
+* **会话当前不是 ** **`idle`**：查询当前状态后处理。`running` 可等待回合结束，或按需发送 `user.interrupt`；`upgrading` 等待已有升级完成；`rescheduling`、`initializing` 等待状态收敛；`failed` 可发送新事件尝试恢复，待回到 `idle` 后再升级；或创建新会话继续任务。再次提交前请重新检查全部条件。
+
+* **上一轮结束原因不满足要求**：先按事件流程处理待完成动作，确认结束原因为 `end_turn` 或 `retries_exhausted` 后再升级。
+
+* **线程尚未结束工作，或仍有待处理的任务、授权、结果和回调**：查询线程状态，处理待办项并等待执行和重调度收尾后再提交。
+
+* **已有升级或其他互斥操作正在进行**：查询当前状态和配置，等待操作结束；目标已生效时无需重复升级。升级进行中不要用 `user.interrupt` 中断升级，发送事件会被拒绝，无法中断升级。
+
+* **状态或配置在提交前后发生变化**：查询最新状态与绑定配置，按最新配置重新构造请求，不要立即重复提交。
+
+* **参数、绑定、模型或升级项不满足要求**：根据返回信息修改请求或配置后再提交，等待不会解决。
+
+* **其他失败**：先查询状态和已生效配置，确认请求结果后再决定是否提交新的升级请求；持续失败或结果不明确时请保留请求 ID 排查。
 
 会话中冻结的 `context_management` 不能通过本接口修改，升级其他 Agent 配置时仍保留原策略。需要使用新的上下文管理策略时，请更新 Agent 后创建新会话。
 
@@ -36382,7 +40435,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -37228,6 +41281,8 @@ Skill 来源。
 
 * `agent_toolset_20260916`：使用方舟内置的基础工具集。
 
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
+
 * `agent_toolset_multimodal_20260825`：使用多模态生成与搜索工具。
 
 * `mcp_toolset`：使用指定 MCP 服务提供的工具。
@@ -37666,7 +41721,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -38242,7 +42297,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management`
 
-创建会话时冻结的上下文管理策略，升级会话时不能修改该字段。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略，升级会话时不能修改该字段。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -38256,7 +42311,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -38470,7 +42525,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -39046,7 +43101,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略，升级会话时不能修改该字段。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略，升级会话时不能修改该字段。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -39060,7 +43115,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -39243,6 +43298,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -39514,7 +43571,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -40090,7 +44147,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略，升级会话时不能修改该字段。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略，升级会话时不能修改该字段。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -40104,7 +44161,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -40287,6 +44344,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -40499,6 +44558,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -41326,7 +45387,7 @@ Codex 运行时配置 `object`
 
 `agent.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -41902,7 +45963,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management`
 
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -41916,7 +45977,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -42130,7 +46191,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -42706,7 +46767,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -42720,7 +46781,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -42903,6 +46964,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -43174,7 +47237,7 @@ Codex 运行时配置 `object`
 
 `agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
 
-Codex 原生压缩提示词，整段替换内置摘要提示词。
+Codex 原生压缩提示词，整段替换内置摘要提示词。与 Agent 公共字段 `context_management[].instructions` 同时配置时必须一致。
 
 **features** `object`  |  特性开关
 
@@ -43750,7 +47813,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management`
 
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
+创建会话时冻结的成员智能体上下文管理策略。通用 Agent 与 Seedance Managed Agent 的 Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
 
@@ -43764,7 +47827,7 @@ DSH 自带网页搜索与抓取的开关。
 
 `agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
 
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
+查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，通用 Agent 与 Seedance Managed Agent 的响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。Codex Agent 与 DeepSeek Harness Agent 不返回该默认展示值。
 
 **instructions** `string`  |  摘要指令
 
@@ -43947,6 +48010,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -44159,6 +48224,8 @@ Skill 来源类型：
 取值说明：
 
 * `agent_toolset_20260916`：当前版本的方舟内置工具集。
+
+* `agent_toolset_20261001`：Codex Agent 与 DeepSeek Harness Agent 使用的平台工具集，提供 `web_search`、`web_fetch`；内置工具由运行时提供，不在 `tools` 中配置。
 
 * `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
 
@@ -44994,15 +49061,25 @@ TOS 挂载源所在地域的 Region ID。
 
 永久删除不再需要的会话并释放其活跃会话占用。删除成功后，该会话将无法再通过 [查询会话详情](https://ark.volcengine.com/region:cn-beijing/docs/get-session-api) 或 [查询会话列表](https://ark.volcengine.com/region:cn-beijing/docs/list-sessions-api) 访问。相关运行资源可能继续在后台回收，无需轮询删除状态。
 
-删除会话前，请根据会话状态处理：
+仅 `status` 为 `idle`（空闲）或 `terminated`（已终止）的会话可以删除。其他状态调用本接口会返回 400 `InvalidAction`；查询之后、删除之前发生状态变化，也可能返回同一错误码。请先查询会话详情，再按当前状态处理：
 
-* **`status`** ** 为 ** **`idle`** **（空闲）或 ** **`terminated`** **（已终止）** ：可以直接删除。
+* **`idle`** **（空闲）** ：可以直接删除。
 
-* **`status`** ** 为 ** **`running`** **（运行中）** ：先发送 `user.interrupt`，等待 `status` 恢复为 `idle` 后再删除。
+* **`terminated`** **（已终止）** ：可以直接删除，无需等待恢复为 `idle`。
 
-* **`status`** ** 为 ** **`failed`** **（运行失败）** ：无法删除或归档；如需继续任务，请新建会话。
+* **`running`** **（运行中）** ：先发送 `user.interrupt`，等待状态变为 `idle` 后再删除。
 
-* **`status`** ** 为其他值**：等待当前操作完成，并在 `status` 恢复为 `idle` 后再删除。
+* **`upgrading`** **（升级中）** ：等待已有升级结束，再查询状态；进入 `idle` 或 `terminated` 后才可删除。升级期间发送 `user.interrupt` 等事件会被拒绝，无法中断升级。
+
+* **`rescheduling`** **（重调度中）** ：等待重调度结束，再查询状态：进入 `idle` 或 `terminated` 后可直接删除；进入 `running` 后发送 `user.interrupt`，等待状态变为 `idle` 再删除；进入 `failed` 则不能删除。
+
+* **`initializing`** **（初始化中）** ：等待初始化结束，再查询状态；只有进入 `idle` 或 `terminated` 才可删除。
+
+* **`failed`** **（运行失败）** ：当前状态不允许删除或归档。可以发送新事件尝试恢复会话，待状态回到 `idle` 后再删除；也可以直接创建新会话继续任务。
+
+删除因状态不满足被拒绝时，请调用 [查询会话详情](https://ark.volcengine.com/region:cn-beijing/docs/get-session-api) 确认当前 `status`，再按上述状态分别处理；状态未变化时重复提交仍会返回 400 `InvalidAction`。
+
+归档接口有独立的状态和工具任务检查：只有 `idle` 且没有排队中或运行中的工具任务的会话，或 `terminated`（含已归档）的会话可以归档。因此归档不能替代删除：`failed` 等其他状态的会话既不能删除也不能归档；`idle` 会话可以直接删除，但归档前还需要确认没有未完成的工具任务。
 
 如需中断当前任务但保留会话，请发送 `user.interrupt`，不要删除会话。
 
@@ -52386,3954 +56463,6 @@ SSE 事件类型固定为 `message`。服务端不显式返回 `event:` 行时�
 
 ---
 
-<a id="doc-2856978"></a>
-
-## Sessions / 分叉会话
-
-> 来源：[https://docs.volcengine.com/docs/82379/2856978?lang=zh](https://docs.volcengine.com/docs/82379/2856978?lang=zh)
-
-`POST https://ark.cn-beijing.volces.com/api/v3/sessions/{session_id}/fork`
-
-从已有会话的已完成主线程轮次创建新的 Session，源会话保持不变。可指定继承历史到哪个轮次，并在新 Session 中使用不同的标题、标签或环境。
-
-根据目标选择接口：
-
-* 需要从已有会话派生新会话时，使用本接口。
-
-* **创建全新会话并更换绑定资源**：使用 [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)。
-
-* **保留同一会话并刷新配置**：使用 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api)。
-
-> **说明**
-
-* > 绑定独立沙箱的会话只能在源沙箱实例上分叉：`sandbox.sandbox_id` 必须等于源会话绑定的实例 ID，指定其他实例返回 400 `InvalidParameter`。
-
-* > 分叉只继承消息历史；独立沙箱会话复用源实例当前的磁盘、环境与挂载，不复制实例、文件或进程。
-
-* > 独立实例会话不可指定 `environment` 或 `environment_id`；普通会话不可指定 `sandbox`。
-
-## 鉴权
-
-本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
-
-* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
-
----
-
-## 请求参数
-
-### Path 参数
-
-**session_id** `string` `必选`  |  源会话 ID
-
-源会话 ID，形如 `sesn-...`。
-
-### Body 参数
-
-**after_turn_id** `string`  |  分叉位置轮次（含）
-
-分叉位置，子会话继承到该轮次结束为止（含该轮次）。
-
-> **说明**
-
-> 与 `before_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
-
-**agent** `object`  |  智能体配置覆写
-
-新会话的智能体配置覆写，仅支持覆盖模型运行参数。省略时沿用源会话生效的 Agent 快照（含 `base_agent_runtime`）。
-
-传入时，`id` 必须是源会话的 Agent；`version` 省略或等于源会话 Agent 快照的版本。除 `model` 外传入其它覆写字段会返回 400 `InvalidParameter`。
-
-> **说明**
-
-> 仅支持覆盖模型配置。传入 `system`、`tools`、`mcp_servers`、`skills`、`multiagent`、`base_agent_runtime` 等非模型字段会返回 400 `InvalidParameter`。
-
-**id** `string` `必选`  |  智能体 ID
-
-`agent.id`
-
-源会话的智能体 ID。缺失或为空时返回 400 `MissingParameter`。
-
-**type** `string` `必选`  |  覆写类型
-
-`agent.type`
-
-覆写类型，固定为 `agent_with_overrides`
-
-**model** `object`  |  模型运行参数覆写
-
-`agent.model`
-
-仅对分叉会话生效的模型配置。省略子字段时沿用源会话的对应配置。
-
-**id** `string`  |  模型 ID 覆写
-
-`agent.model.id`
-
-分叉会话使用的模型 ID。省略时沿用源会话的模型；指定时仅影响分叉会话，不修改源会话或基础智能体。
-
-模型必须已在当前项目中开通，并支持用于智能体。模型 ID 无效或不支持用于智能体时返回 HTTP 400；模型未开通时返回 HTTP 403 `ModelNotOpen`。
-
-**reasoning_effort** `string`  |  推理投入档位
-
-`agent.model.reasoning_effort`
-
-推理投入档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
-
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
-
-取值说明：
-
-* `none`：不投入推理。
-
-* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
-
-**service_tier** `string`  |  推理服务档位
-
-`agent.model.service_tier`
-
-推理服务档位。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
-
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
-
-取值说明：
-
-* `auto`：由服务端根据模型配置选择档位。
-
-* `default`：使用模型默认档位。
-
-* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
-
-**speed** `string`  |  推理速度
-
-`agent.model.speed`
-
-模型推理速度档位。省略时沿用源会话的配置；传空字符串时使用模型服务的默认配置。
-
-并非所有模型都支持 `fast`，传入不支持的取值时返回 400 `InvalidParameter`。
-
-取值说明：
-
-* `standard`：标准速度。
-
-* `fast`：快速模式。
-
-**thinking** `string`  |  思考模式
-
-`agent.model.thinking`
-
-思考模式。省略时沿用源会话的配置；传空字符串时使用当前模型的默认配置。
-
-传入不支持的取值时返回 400 `InvalidParameter`。各模型支持的取值和默认值，请参见 [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support) 。
-
-取值说明：
-
-* `enabled`：强制开启思考。
-
-* `disabled`：关闭思考。
-
-* `auto`：由模型判断是否启用思考。
-
-**version** `integer`  |  版本号
-
-`agent.version`
-
-源会话 Agent 快照的版本号。省略时使用源会话生效的版本；传入其它版本时返回 400 `InvalidParameter`。
-
-**before_turn_id** `string`  |  结束轮次（不含）
-
-分叉位置，子会话继承到该轮次开始之前（不含该轮次）。
-
-> **说明**
-
-> 与 `after_turn_id` 互斥；两者均省略时使用源会话的最近完成轮次。
-
-**environment** `object`  |  环境覆写
-
-新会话使用的 Environment 配置覆写。独立实例会话不可使用此字段。
-
-环境配置覆写 `object`
-
-以 `id` 指定的 Environment 为基础，仅调整本次会话使用的环境配置。
-
-**id** `string` `必选`  |  环境 ID
-
-`environment.id`
-
-要作为本次配置覆写基础的 Environment ID。
-
-**type** `string` `必选`  |  对象类型
-
-`environment.type`
-
-Environment 输入方式，固定为 `environment_with_overrides`，表示基于已有 Environment 覆写本次会话的运行配置。
-
-**config** `object`  |  运行配置覆写
-
-`environment.config`
-
-本次会话使用的 Environment 运行配置覆写；省略时沿用原 Environment 的配置。
-
-**type** `string` `必选`  |  环境类型
-
-`environment.config.type`
-
-运行环境类型：`cloud` 表示平台托管的云端运行环境，`self_hosted` 表示用户自托管环境。覆写时必须与基础 Environment 保持一致。
-
-**build_script** `string`  |  构建脚本
-
-`environment.config.build_script`
-
-本次会话使用的构建脚本，在依赖包安装后执行；省略时沿用原配置，传入空字符串可清除。
-
-**env** `object`  |  环境变量
-
-`environment.config.env`
-
-本次 Session 使用的环境变量，以变量名和变量值组成的字符串键值对形式传入。
-
-> **说明**
-
-* > 省略 *env* 时沿用基础 Environment 的环境变量；传入对象时整体替换；传入空对象 `{}` 时清空全部环境变量。
-
-* > 最多包含 64 个键值对，所有键和值合计不超过 32 KiB。键不能为空且不能包含 `=` 或 NUL 字符，值不能包含 NUL 字符。
-
-**packages** `object`  |  依赖包配置
-
-`environment.config.packages`
-
-本次 Session 启动时预装的依赖包。
-
-> **说明**
-
-* > 省略 *packages* 时沿用基础 Environment 的依赖包配置；传入对象时整体替换；传入空对象 `{}` 时清空全部依赖包配置。
-
-* > 每个依赖包名称去除首尾空白后不能为空，不能包含 NUL 字符，也不能以连字符开头。
-
-**apt** `string[]`  |  APT 软件包
-
-`environment.config.packages.apt`
-
-apt 依赖。
-
-**cargo** `string[]`  |  Cargo 包
-
-`environment.config.packages.cargo`
-
-cargo 依赖。
-
-**gem** `string[]`  |  Ruby Gem 包
-
-`environment.config.packages.gem`
-
-gem 依赖。
-
-**go** `string[]`  |  Go 模块
-
-`environment.config.packages.go`
-
-go module 依赖。
-
-**npm** `string[]`  |  npm 包
-
-`environment.config.packages.npm`
-
-npm 依赖。
-
-**pip** `string[]`  |  Python 包
-
-`environment.config.packages.pip`
-
-pip 依赖。
-
-**type** `string`  |  配置类型
-
-`environment.config.packages.type`
-
-固定为 `packages`。
-
-**spec** `string`  |  运行规格
-
-`environment.config.spec`
-
-本次会话使用的运行规格；省略时沿用基础 Environment 的规格。
-
-取值说明：
-
-* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
-
-**template_id** `string`  |  模板 ID
-
-`environment.config.template_id`
-
-本次会话使用的逻辑模板 ID。`base` 适用于常规命令行和代码执行任务，`browser` 适用于网页访问、页面解析和浏览器自动化任务；省略时沿用基础 Environment 的模板 ID。
-
-> **说明**
-
-> 环境模板、运行规格和构建脚本属于构建期配置。覆写只在本次会话的环境快照中生效，不会修改基础 Environment。
-
-**tos** `object`  |  产物存储覆写
-
-`environment.config.tos`
-
-会话级产物存储覆写，`tos` 对象整体生效。
-
-省略 `tos` 时保留基础 Environment 的配置；传入 `{}` 时清空配置并使用默认存储；传入非空对象时，必须同时提供 `bucket` 和 `prefix`。
-
-**bucket** `string`  |  TOS 桶
-
-`environment.config.tos.bucket`
-
-用户 TOS 存储桶名称。Bucket 必须与当前方舟 API 接入地域一致，否则请求会被拒绝。
-
-**prefix** `string`  |  对象前缀
-
-`environment.config.tos.prefix`
-
-智能体产物在用户 Bucket 中的存储目录前缀。
-
-**environment_id** `string`  |  环境 ID
-
-新会话直接使用的 Environment ID。独立实例会话不可使用此字段。
-
-**initial_events** `object[]`  |  初始事件列表
-
-分叉会话创建后一并发送的初始事件列表，最多 50 条。传入非空列表时，服务端在会话创建后立即按请求顺序投递事件并启动智能体循环。
-
-当前仅支持 `user.message`，事件字段和内容块格式与发送事件接口一致，详见 [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2)。
-
-> **说明**
-
-> 省略该字段或传入 `[]` 时，会话以 `idle` 状态创建，不会启动智能体循环。服务端在创建会话前校验全部初始事件；只要有一条不合法，请求就会失败。
-
-**type** `string` `必选`  |  事件类型
-
-`initial_events.type`
-
-事件类型，当前仅支持 `user.message`。
-
-**sandbox** `object`  |  独立沙箱绑定
-
-新会话绑定的独立沙箱实例。
-
-> **说明**
-
-> 省略时复用源会话的沙箱实例；显式传入时只能使用源会话绑定的同一实例，传入其他实例返回 400 `InvalidParameter`。指定 `sandbox` 时不能再同时传入 `environment` 或 `environment_id`。
-
-**sandbox_id** `string` `必选`  |  沙箱实例 ID
-
-`sandbox.sandbox_id`
-
-独立沙箱实例 ID，格式为 `sbi-` 开头的字符串。
-
-**tags** `object[]`  |  标签列表
-
-新会话标签列表，最多 20 项。省略时继承源会话标签。
-
-**key** `string` `必选`  |  标签键
-
-`tags.key`
-
-标签的键，用于标识分类维度。
-
-**value** `string`  |  标签值
-
-`tags.value`
-
-用于记录该标签分类的具体内容。
-
-**title** `string`  |  会话标题
-
-新会话标题，最长 255 个字符。省略时继承源会话标题。
-
-## 响应参数
-
-**agent** `object`  |  智能体信息
-
-新会话使用的智能体配置快照，包含该会话实际使用的模型、系统提示词、工具、MCP 服务和技能等配置。
-
-**created_at** `string`  |  创建时间
-
-`agent.created_at`
-
-智能体创建完成的时间，采用 RFC 3339 格式。
-
-**id** `string`  |  智能体 ID
-
-`agent.id`
-
-会话当前使用的智能体 ID。
-
-**name** `string`  |  智能体名称
-
-`agent.name`
-
-会话当前使用的智能体名称。
-
-**type** `string`  |  对象类型
-
-`agent.type`
-
-对象类型，固定为 `agent`。
-
-**updated_at** `string`  |  更新时间
-
-`agent.updated_at`
-
-智能体配置最后更新的时间，采用 RFC 3339 格式。
-
-**version** `integer`  |  版本号
-
-`agent.version`
-
-会话当前使用的智能体版本号。
-
-**base_agent** `string`  |  智能体类型
-
-`agent.base_agent`
-
-会话当前使用的智能体类型。
-
-* `ark_agent_preview`：通用 Agent。
-
-* `ultra_vision_agent_preview`：Seedance Managed Agent。
-
-* `codex`：由 Codex 执行的 Agent。
-
-* `deepseek-harness`：由 DeepSeek Harness 执行的 Agent。
-
-**base_agent_runtime** `object`  |  运行时配置
-
-`agent.base_agent_runtime`
-
-仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
-
-* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
-
-* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
-
-> **说明**
-
-> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
-
-Codex 运行时配置 `object`
-
-`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
-
-下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
-
-**approval_policy** `string / object`  |  审批策略
-
-`agent.base_agent_runtime.approval_policy`
-
-工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
-
-字符串策略 `string`
-
-`never`（缺省）：Codex 内置工具始终允许执行。
-
-`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
-
-细粒度策略 `object`
-
-细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
-
-**granular** `object`  |  细粒度审批
-
-`agent.base_agent_runtime.approval_policy.granular`
-
-细粒度审批开关。
-
-**mcp_elicitations** `boolean`  |  MCP 征询
-
-`agent.base_agent_runtime.approval_policy.granular.mcp_elicitations`
-
-是否允许 MCP 征询提示。
-
-**rules** `boolean`  |  规则审批
-
-`agent.base_agent_runtime.approval_policy.granular.rules`
-
-是否允许命中命令规则的审批请求。
-
-**sandbox_approval** `boolean`  |  沙箱审批
-
-`agent.base_agent_runtime.approval_policy.granular.sandbox_approval`
-
-是否允许沙箱命令审批请求。
-
-**request_permissions** `boolean`  |  权限申请审批
-
-`agent.base_agent_runtime.approval_policy.granular.request_permissions`
-
-是否允许权限申请工具触发的审批请求，缺省 `false`。
-
-**skill_approval** `boolean`  |  Skill 审批
-
-`agent.base_agent_runtime.approval_policy.granular.skill_approval`
-
-是否允许技能脚本执行触发的审批请求，缺省 `false`。
-
-**compact_prompt** `string`  |  压缩提示词
-
-`agent.base_agent_runtime.compact_prompt`
-
-Codex 原生压缩提示词，整段替换内置摘要提示词。
-
-**features** `object`  |  特性开关
-
-`agent.base_agent_runtime.features`
-
-Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
-
-**memories** `boolean`  |  记忆开关
-
-`agent.base_agent_runtime.features.memories`
-
-Codex 原生记忆开关，缺省 `true`。
-
-**multi_agent_v2** `boolean / object`  |  原生子 Agent
-
-`agent.base_agent_runtime.features.multi_agent_v2`
-
-Codex 原生子 Agent 开关与配置。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭 Codex 原生子 Agent。
-
-配置表 `object`
-
-配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.features.multi_agent_v2.enabled`
-
-是否开启 Codex 原生子 Agent。
-
-**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
-
-`agent.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
-
-每个 Session 的最大并发线程数（含主线程），取值 2–8。
-
-**取值范围**：`[2, 8]`
-
-**multi_agent_mode_hint_text** `string`  |  使用提示
-
-`agent.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
-
-注入给模型的子 Agent 使用提示，不超过 4096 字节。
-
-**sleep_tool** `boolean / object`  |  休眠工具
-
-`agent.base_agent_runtime.features.sleep_tool`
-
-休眠工具开关。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭休眠工具。
-
-配置表 `object`
-
-配置表形式。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.features.sleep_tool.enabled`
-
-是否开启休眠工具。
-
-**mode** `string`  |  选择方式
-
-`agent.base_agent_runtime.features.sleep_tool.mode`
-
-休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
-
-**mcp_servers** `object`  |  会话内 MCP 服务
-
-`agent.base_agent_runtime.mcp_servers`
-
-以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
-
-**args** `array`  |  启动参数
-
-`agent.base_agent_runtime.mcp_servers.args`
-
-stdio MCP 服务的启动参数。
-
-**command** `string`  |  启动命令
-
-`agent.base_agent_runtime.mcp_servers.command`
-
-stdio MCP 服务的启动命令。
-
-**default_tools_approval_mode** `string`  |  默认审批模式
-
-`agent.base_agent_runtime.mcp_servers.default_tools_approval_mode`
-
-默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
-
-**disabled_tools** `array`  |  禁用工具
-
-`agent.base_agent_runtime.mcp_servers.disabled_tools`
-
-禁止使用的工具名列表。
-
-**enabled_tools** `array`  |  启用工具
-
-`agent.base_agent_runtime.mcp_servers.enabled_tools`
-
-允许使用的工具名列表。
-
-**env** `object`  |  环境变量
-
-`agent.base_agent_runtime.mcp_servers.env`
-
-stdio MCP 服务的环境变量。
-
-**url** `string`  |  服务地址
-
-`agent.base_agent_runtime.mcp_servers.url`
-
-HTTP MCP 服务的访问地址。
-
-**memories** `object`  |  记忆配置
-
-`agent.base_agent_runtime.memories`
-
-Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
-
-**generate_memories** `boolean`  |  记忆自动抽取
-
-`agent.base_agent_runtime.memories.generate_memories`
-
-记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
-
-**model_alias** `object`  |  模型别名映射
-
-`agent.base_agent_runtime.model_alias`
-
-模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
-
-**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
-
-`agent.base_agent_runtime.model_auto_compact_token_limit`
-
-Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
-
-**取值范围**：`[1, 10000000]`
-
-**model_context_window** `integer`  |  模型上下文窗口
-
-`agent.base_agent_runtime.model_context_window`
-
-声明模型上下文窗口，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**model_image_compaction** `object`  |  模型图片压缩配置
-
-`agent.base_agent_runtime.model_image_compaction`
-
-实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
-
-**threshold** `integer`  |  图片压缩阈值
-
-`agent.base_agent_runtime.model_image_compaction.threshold`
-
-图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
-
-**upstream_max_images** `integer`  |  模型图片上限
-
-`agent.base_agent_runtime.model_image_compaction.upstream_max_images`
-
-模型图片上限，省略时默认 50。
-
-**最小值**：`1`
-
-**model_vendor** `object`  |  模型厂商映射
-
-`agent.base_agent_runtime.model_vendor`
-
-模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
-
-**skills** `object`  |  会话内 Skills 配置
-
-`agent.base_agent_runtime.skills`
-
-Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
-
-**config** `object[]`  |  技能配置
-
-`agent.base_agent_runtime.skills.config`
-
-技能启用配置列表。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.base_agent_runtime.skills.config.enabled`
-
-是否启用该技能。
-
-**name** `string`  |  技能名
-
-`agent.base_agent_runtime.skills.config.name`
-
-按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
-
-**path** `string`  |  技能路径
-
-`agent.base_agent_runtime.skills.config.path`
-
-沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
-
-**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
-
-`agent.base_agent_runtime.system_prompt_placement`
-
-控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
-
-* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
-
-* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
-
-**tool_output_token_limit** `integer`  |  工具结果上限
-
-`agent.base_agent_runtime.tool_output_token_limit`
-
-单次工具结果的上限，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**tools** `object`  |  工具开关
-
-`agent.base_agent_runtime.tools`
-
-Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
-
-**experimental_request_user_input** `object`  |  向用户提问工具
-
-`agent.base_agent_runtime.tools.experimental_request_user_input`
-
-Codex 内置的向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.tools.experimental_request_user_input.enabled`
-
-是否开启向用户提问工具。
-
-**update_plan** `object`  |  待办清单工具
-
-`agent.base_agent_runtime.tools.update_plan`
-
-待办清单工具，缺省开启。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.tools.update_plan.enabled`
-
-是否开启待办清单工具，缺省 `true`。
-
-DeepSeek Harness 运行时配置 `object`
-
-`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
-
-**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
-
-`agent.base_agent_runtime.allow_runtime_plugin_manager`
-
-是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
-
-**approval_policy** `string` `默认值 never`  |  审批策略
-
-`agent.base_agent_runtime.approval_policy`
-
-固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**orchestration** `object`  |  编排配置
-
-`agent.base_agent_runtime.orchestration`
-
-编排能力开关与参数。
-
-**agent_team** `object`  |  多角色协作团队
-
-`agent.base_agent_runtime.orchestration.agent_team`
-
-多角色协作团队，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.agent_team.enabled`
-
-仅接受 `false`。
-
-**goal** `object`  |  目标
-
-`agent.base_agent_runtime.orchestration.goal`
-
-目标的设置。
-
-**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
-
-`agent.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
-
-未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.goal.enabled`
-
-是否开启目标，缺省 `true`。
-
-**plan** `object`  |  计划模式
-
-`agent.base_agent_runtime.orchestration.plan`
-
-计划模式的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.plan.enabled`
-
-是否开启计划模式，缺省 `true`。
-
-**ralph** `object`  |  Ralph 循环
-
-`agent.base_agent_runtime.orchestration.ralph`
-
-Ralph 循环的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.ralph.enabled`
-
-是否开启 Ralph 循环，缺省 `false`。
-
-**maxRounds** `integer`  |  最大轮数
-
-`agent.base_agent_runtime.orchestration.ralph.maxRounds`
-
-最大循环轮数，缺省 `64`。
-
-**最小值**：`1`
-
-**subagent** `object`  |  子 Agent
-
-`agent.base_agent_runtime.orchestration.subagent`
-
-DSH 自带子 Agent 的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.subagent.enabled`
-
-是否给模型提供子 Agent 能力，缺省 `true`。
-
-**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
-
-`agent.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
-
-同时运行的子 Agent 上限，缺省 `8`。
-
-**最小值**：`1`
-
-**maxDepth** `integer`  |  派生深度上限
-
-`agent.base_agent_runtime.orchestration.subagent.maxDepth`
-
-派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
-
-**最小值**：`0`
-
-**modelSelection** `boolean`  |  模型路由选择
-
-`agent.base_agent_runtime.orchestration.subagent.modelSelection`
-
-是否允许模型给子 Agent 选择模型路由，缺省 `true`。
-
-**workflow** `object`  |  工作流编排
-
-`agent.base_agent_runtime.orchestration.workflow`
-
-工作流编排，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.orchestration.workflow.enabled`
-
-仅接受 `false`。
-
-**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
-
-`agent.base_agent_runtime.permission_mode`
-
-固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**plugins** `object[]`  |  插件列表
-
-`agent.base_agent_runtime.plugins`
-
-用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
-
-**package** `string`  |  npm 包名
-
-`agent.base_agent_runtime.plugins.package`
-
-npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
-
-**config** `object`  |  插件配置
-
-`agent.base_agent_runtime.plugins.config`
-
-传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
-
-**disabled** `boolean`  |  是否停用
-
-`agent.base_agent_runtime.plugins.disabled`
-
-为 `true` 时安装但不启用，缺省 `false`。
-
-**id** `string`  |  插件实例 ID
-
-`agent.base_agent_runtime.plugins.id`
-
-插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
-
-**url** `string`  |  包地址
-
-`agent.base_agent_runtime.plugins.url`
-
-npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
-
-**preset** `string` `默认值 standard`  |  运行预设
-
-`agent.base_agent_runtime.preset`
-
-运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
-
-* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
-
-* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
-
-* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
-
-* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
-
-**tools** `object`  |  工具配置
-
-`agent.base_agent_runtime.tools`
-
-工具开关与参数。
-
-**apply_patch** `boolean`  |  apply_patch
-
-`agent.base_agent_runtime.tools.apply_patch`
-
-文件工具是否带 `apply_patch`，缺省 `false`。
-
-**ask_user** `object`  |  向用户提问
-
-`agent.base_agent_runtime.tools.ask_user`
-
-向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.tools.ask_user.enabled`
-
-是否开启向用户提问，缺省 `true`。
-
-**mode** `string`  |  提问模式
-
-`agent.base_agent_runtime.tools.ask_user.mode`
-
-固定 `legacy`：提问会暂停并等待用户回答。
-
-**timeout** `integer`  |  超时时间
-
-`agent.base_agent_runtime.tools.ask_user.timeout`
-
-提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**get_plan** `object`  |  get_plan 工具
-
-`agent.base_agent_runtime.tools.get_plan`
-
-只读 `get_plan` 工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.base_agent_runtime.tools.get_plan.enabled`
-
-是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
-
-**jobs** `object`  |  后台任务
-
-`agent.base_agent_runtime.tools.jobs`
-
-**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
-
-`agent.base_agent_runtime.tools.jobs.completionDelivery`
-
-后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
-
-**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
-
-`agent.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
-
-每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**maxConsecutiveWakes** `integer`  |  连续唤醒上限
-
-`agent.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
-
-连续唤醒的轮数上限，下限 1；省略时不限。
-
-**最小值**：`1`
-
-**lsp** `object`  |  LSP
-
-`agent.base_agent_runtime.tools.lsp`
-
-LSP 语言服务器。
-
-**servers** `object`  |  语言服务器列表
-
-`agent.base_agent_runtime.tools.lsp.servers`
-
-以服务 ID 为键的 LSP 语言服务器表，至少一个。
-
-**command** `string`  |  启动命令
-
-`agent.base_agent_runtime.tools.lsp.servers.command`
-
-启动 LSP 语言服务器的命令。
-
-**extensionToLanguage** `object`  |  扩展名语言映射
-
-`agent.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
-
-文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
-
-**web** `object`  |  网页工具
-
-`agent.base_agent_runtime.tools.web`
-
-DSH 自带网页搜索与抓取的开关。
-
-**fetch** `boolean`  |  网页抓取
-
-`agent.base_agent_runtime.tools.web.fetch`
-
-是否开启网页抓取，缺省 `true`。
-
-**search** `boolean`  |  网页搜索
-
-`agent.base_agent_runtime.tools.web.search`
-
-是否开启网页搜索，缺省 `true`。
-
-**type** `string`  |  配置类型
-
-`agent.base_agent_runtime.type`
-
-固定为 `deepseek-harness`。
-
-**context_management** `object[]`  |  上下文管理
-
-`agent.context_management`
-
-创建会话时冻结的上下文管理策略。Session 响应会在快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
-
-响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
-
-**type** `string`  |  策略类型
-
-`agent.context_management.type`
-
-策略类型，固定为 `compaction`。
-
-**compact_threshold** `integer`  |  压缩阈值
-
-`agent.context_management.compact_threshold`
-
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
-
-**instructions** `string`  |  摘要指令
-
-`agent.context_management.instructions`
-
-用户配置的压缩摘要指令。
-
-**description** `string`  |  智能体说明
-
-`agent.description`
-
-会话当前使用的智能体说明。
-
-**display_name** `string`  |  显示名称
-
-`agent.display_name`
-
-会话当前使用的智能体显示名称。
-
-**mcp_servers** `object[]`  |  MCP 服务列表
-
-`agent.mcp_servers`
-
-会话当前使用的 MCP 服务配置列表。
-
-**name** `string`  |  MCP 服务名称
-
-`agent.mcp_servers.name`
-
-MCP 服务名称，供 `tools[].mcp_server_name` 引用。
-
-**type** `string`  |  MCP 接入方式
-
-`agent.mcp_servers.type`
-
-MCP 服务接入方式，固定为 `url`。
-
-**url** `string`  |  MCP 服务地址
-
-`agent.mcp_servers.url`
-
-会话创建时冻结的 MCP 服务访问地址。
-
-**metadata** `object`  |  自定义元数据
-
-`agent.metadata`
-
-创建智能体时设置的自定义键值对，服务端不定义固定子字段。
-
-**model** `object`  |  模型配置
-
-`agent.model`
-
-会话当前使用的模型配置。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.model.id`
-
-会话当前使用的模型 ID 或推理接入点 ID。
-
-**reasoning_effort** `string`  |  推理投入档位
-
-`agent.model.reasoning_effort`
-
-会话当前使用的推理投入档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `none`：不投入推理。
-
-* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
-
-**service_tier** `string`  |  推理服务档位
-
-`agent.model.service_tier`
-
-会话当前使用的推理服务档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `auto`：由服务端根据模型配置选择档位。
-
-* `default`：使用模型默认档位。
-
-* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
-
-**speed** `string`  |  推理速度
-
-`agent.model.speed`
-
-模型推理速度档位。
-
-取值说明：
-
-* `standard`：标准速度。
-
-* `fast`：快速模式。
-
-**thinking** `string`  |  思考模式
-
-`agent.model.thinking`
-
-会话当前使用的思考模式。不同模型支持的取值可能不同。
-
-取值说明：
-
-* `enabled`：强制开启思考。
-
-* `disabled`：关闭思考。
-
-* `auto`：由模型判断是否启用思考。
-
-**multiagent** `object`  |  多智能体配置
-
-`agent.multiagent`
-
-会话当前使用的多智能体配置。
-
-**type** `string`  |  协作模式
-
-`agent.multiagent.type`
-
-多智能体协作模式。`multiagent_20261001` 使用 `subagents`；`coordinator` 使用 `agents`。
-
-**agents** `object[]`  |  子智能体列表
-
-`agent.multiagent.agents`
-
-当 `type` 为 `coordinator` 时，返回会话创建时冻结的成员智能体列表。
-
-**type** `string`  |  引用类型
-
-`agent.multiagent.agents.type`
-
-子智能体的来源。`agent` 表示引用已存在的 Agent。
-
-**base_agent_runtime** `object`  |  运行时配置
-
-`agent.multiagent.agents.base_agent_runtime`
-
-仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
-
-* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
-
-* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
-
-> **说明**
-
-> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
-
-Codex 运行时配置 `object`
-
-`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
-
-下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
-
-**approval_policy** `string / object`  |  审批策略
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy`
-
-工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
-
-字符串策略 `string`
-
-`never`（缺省）：Codex 内置工具始终允许执行。
-
-`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
-
-细粒度策略 `object`
-
-细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
-
-**granular** `object`  |  细粒度审批
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular`
-
-细粒度审批开关。
-
-**mcp_elicitations** `boolean`  |  MCP 征询
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.mcp_elicitations`
-
-是否允许 MCP 征询提示。
-
-**rules** `boolean`  |  规则审批
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.rules`
-
-是否允许命中命令规则的审批请求。
-
-**sandbox_approval** `boolean`  |  沙箱审批
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.sandbox_approval`
-
-是否允许沙箱命令审批请求。
-
-**request_permissions** `boolean`  |  权限申请审批
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.request_permissions`
-
-是否允许权限申请工具触发的审批请求，缺省 `false`。
-
-**skill_approval** `boolean`  |  Skill 审批
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy.granular.skill_approval`
-
-是否允许技能脚本执行触发的审批请求，缺省 `false`。
-
-**compact_prompt** `string`  |  压缩提示词
-
-`agent.multiagent.agents.base_agent_runtime.compact_prompt`
-
-Codex 原生压缩提示词，整段替换内置摘要提示词。
-
-**features** `object`  |  特性开关
-
-`agent.multiagent.agents.base_agent_runtime.features`
-
-Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
-
-**memories** `boolean`  |  记忆开关
-
-`agent.multiagent.agents.base_agent_runtime.features.memories`
-
-Codex 原生记忆开关，缺省 `true`。
-
-**multi_agent_v2** `boolean / object`  |  原生子 Agent
-
-`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2`
-
-Codex 原生子 Agent 开关与配置。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭 Codex 原生子 Agent。
-
-配置表 `object`
-
-配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.enabled`
-
-是否开启 Codex 原生子 Agent。
-
-**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
-
-`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
-
-每个 Session 的最大并发线程数（含主线程），取值 2–8。
-
-**取值范围**：`[2, 8]`
-
-**multi_agent_mode_hint_text** `string`  |  使用提示
-
-`agent.multiagent.agents.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
-
-注入给模型的子 Agent 使用提示，不超过 4096 字节。
-
-**sleep_tool** `boolean / object`  |  休眠工具
-
-`agent.multiagent.agents.base_agent_runtime.features.sleep_tool`
-
-休眠工具开关。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭休眠工具。
-
-配置表 `object`
-
-配置表形式。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.features.sleep_tool.enabled`
-
-是否开启休眠工具。
-
-**mode** `string`  |  选择方式
-
-`agent.multiagent.agents.base_agent_runtime.features.sleep_tool.mode`
-
-休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
-
-**mcp_servers** `object`  |  会话内 MCP 服务
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers`
-
-以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
-
-**args** `array`  |  启动参数
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.args`
-
-stdio MCP 服务的启动参数。
-
-**command** `string`  |  启动命令
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.command`
-
-stdio MCP 服务的启动命令。
-
-**default_tools_approval_mode** `string`  |  默认审批模式
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.default_tools_approval_mode`
-
-默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
-
-**disabled_tools** `array`  |  禁用工具
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.disabled_tools`
-
-禁止使用的工具名列表。
-
-**enabled_tools** `array`  |  启用工具
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.enabled_tools`
-
-允许使用的工具名列表。
-
-**env** `object`  |  环境变量
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.env`
-
-stdio MCP 服务的环境变量。
-
-**url** `string`  |  服务地址
-
-`agent.multiagent.agents.base_agent_runtime.mcp_servers.url`
-
-HTTP MCP 服务的访问地址。
-
-**memories** `object`  |  记忆配置
-
-`agent.multiagent.agents.base_agent_runtime.memories`
-
-Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
-
-**generate_memories** `boolean`  |  记忆自动抽取
-
-`agent.multiagent.agents.base_agent_runtime.memories.generate_memories`
-
-记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
-
-**model_alias** `object`  |  模型别名映射
-
-`agent.multiagent.agents.base_agent_runtime.model_alias`
-
-模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
-
-**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
-
-`agent.multiagent.agents.base_agent_runtime.model_auto_compact_token_limit`
-
-Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
-
-**取值范围**：`[1, 10000000]`
-
-**model_context_window** `integer`  |  模型上下文窗口
-
-`agent.multiagent.agents.base_agent_runtime.model_context_window`
-
-声明模型上下文窗口，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**model_image_compaction** `object`  |  模型图片压缩配置
-
-`agent.multiagent.agents.base_agent_runtime.model_image_compaction`
-
-实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
-
-**threshold** `integer`  |  图片压缩阈值
-
-`agent.multiagent.agents.base_agent_runtime.model_image_compaction.threshold`
-
-图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
-
-**upstream_max_images** `integer`  |  模型图片上限
-
-`agent.multiagent.agents.base_agent_runtime.model_image_compaction.upstream_max_images`
-
-模型图片上限，省略时默认 50。
-
-**最小值**：`1`
-
-**model_vendor** `object`  |  模型厂商映射
-
-`agent.multiagent.agents.base_agent_runtime.model_vendor`
-
-模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
-
-**skills** `object`  |  会话内 Skills 配置
-
-`agent.multiagent.agents.base_agent_runtime.skills`
-
-Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
-
-**config** `object[]`  |  技能配置
-
-`agent.multiagent.agents.base_agent_runtime.skills.config`
-
-技能启用配置列表。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.agents.base_agent_runtime.skills.config.enabled`
-
-是否启用该技能。
-
-**name** `string`  |  技能名
-
-`agent.multiagent.agents.base_agent_runtime.skills.config.name`
-
-按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
-
-**path** `string`  |  技能路径
-
-`agent.multiagent.agents.base_agent_runtime.skills.config.path`
-
-沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
-
-**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
-
-`agent.multiagent.agents.base_agent_runtime.system_prompt_placement`
-
-控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
-
-* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
-
-* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
-
-**tool_output_token_limit** `integer`  |  工具结果上限
-
-`agent.multiagent.agents.base_agent_runtime.tool_output_token_limit`
-
-单次工具结果的上限，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**tools** `object`  |  工具开关
-
-`agent.multiagent.agents.base_agent_runtime.tools`
-
-Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
-
-**experimental_request_user_input** `object`  |  向用户提问工具
-
-`agent.multiagent.agents.base_agent_runtime.tools.experimental_request_user_input`
-
-Codex 内置的向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.tools.experimental_request_user_input.enabled`
-
-是否开启向用户提问工具。
-
-**update_plan** `object`  |  待办清单工具
-
-`agent.multiagent.agents.base_agent_runtime.tools.update_plan`
-
-待办清单工具，缺省开启。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.tools.update_plan.enabled`
-
-是否开启待办清单工具，缺省 `true`。
-
-DeepSeek Harness 运行时配置 `object`
-
-`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
-
-**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
-
-`agent.multiagent.agents.base_agent_runtime.allow_runtime_plugin_manager`
-
-是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
-
-**approval_policy** `string` `默认值 never`  |  审批策略
-
-`agent.multiagent.agents.base_agent_runtime.approval_policy`
-
-固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**orchestration** `object`  |  编排配置
-
-`agent.multiagent.agents.base_agent_runtime.orchestration`
-
-编排能力开关与参数。
-
-**agent_team** `object`  |  多角色协作团队
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.agent_team`
-
-多角色协作团队，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.agent_team.enabled`
-
-仅接受 `false`。
-
-**goal** `object`  |  目标
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.goal`
-
-目标的设置。
-
-**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
-
-未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.goal.enabled`
-
-是否开启目标，缺省 `true`。
-
-**plan** `object`  |  计划模式
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.plan`
-
-计划模式的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.plan.enabled`
-
-是否开启计划模式，缺省 `true`。
-
-**ralph** `object`  |  Ralph 循环
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.ralph`
-
-Ralph 循环的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.ralph.enabled`
-
-是否开启 Ralph 循环，缺省 `false`。
-
-**maxRounds** `integer`  |  最大轮数
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.ralph.maxRounds`
-
-最大循环轮数，缺省 `64`。
-
-**最小值**：`1`
-
-**subagent** `object`  |  子 Agent
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.subagent`
-
-DSH 自带子 Agent 的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.enabled`
-
-是否给模型提供子 Agent 能力，缺省 `true`。
-
-**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
-
-同时运行的子 Agent 上限，缺省 `8`。
-
-**最小值**：`1`
-
-**maxDepth** `integer`  |  派生深度上限
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.maxDepth`
-
-派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
-
-**最小值**：`0`
-
-**modelSelection** `boolean`  |  模型路由选择
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.subagent.modelSelection`
-
-是否允许模型给子 Agent 选择模型路由，缺省 `true`。
-
-**workflow** `object`  |  工作流编排
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.workflow`
-
-工作流编排，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.orchestration.workflow.enabled`
-
-仅接受 `false`。
-
-**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
-
-`agent.multiagent.agents.base_agent_runtime.permission_mode`
-
-固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**plugins** `object[]`  |  插件列表
-
-`agent.multiagent.agents.base_agent_runtime.plugins`
-
-用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
-
-**package** `string`  |  npm 包名
-
-`agent.multiagent.agents.base_agent_runtime.plugins.package`
-
-npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
-
-**config** `object`  |  插件配置
-
-`agent.multiagent.agents.base_agent_runtime.plugins.config`
-
-传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
-
-**disabled** `boolean`  |  是否停用
-
-`agent.multiagent.agents.base_agent_runtime.plugins.disabled`
-
-为 `true` 时安装但不启用，缺省 `false`。
-
-**id** `string`  |  插件实例 ID
-
-`agent.multiagent.agents.base_agent_runtime.plugins.id`
-
-插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
-
-**url** `string`  |  包地址
-
-`agent.multiagent.agents.base_agent_runtime.plugins.url`
-
-npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
-
-**preset** `string` `默认值 standard`  |  运行预设
-
-`agent.multiagent.agents.base_agent_runtime.preset`
-
-运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
-
-* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
-
-* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
-
-* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
-
-* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
-
-**tools** `object`  |  工具配置
-
-`agent.multiagent.agents.base_agent_runtime.tools`
-
-工具开关与参数。
-
-**apply_patch** `boolean`  |  apply_patch
-
-`agent.multiagent.agents.base_agent_runtime.tools.apply_patch`
-
-文件工具是否带 `apply_patch`，缺省 `false`。
-
-**ask_user** `object`  |  向用户提问
-
-`agent.multiagent.agents.base_agent_runtime.tools.ask_user`
-
-向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.tools.ask_user.enabled`
-
-是否开启向用户提问，缺省 `true`。
-
-**mode** `string`  |  提问模式
-
-`agent.multiagent.agents.base_agent_runtime.tools.ask_user.mode`
-
-固定 `legacy`：提问会暂停并等待用户回答。
-
-**timeout** `integer`  |  超时时间
-
-`agent.multiagent.agents.base_agent_runtime.tools.ask_user.timeout`
-
-提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**get_plan** `object`  |  get_plan 工具
-
-`agent.multiagent.agents.base_agent_runtime.tools.get_plan`
-
-只读 `get_plan` 工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.agents.base_agent_runtime.tools.get_plan.enabled`
-
-是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
-
-**jobs** `object`  |  后台任务
-
-`agent.multiagent.agents.base_agent_runtime.tools.jobs`
-
-**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
-
-`agent.multiagent.agents.base_agent_runtime.tools.jobs.completionDelivery`
-
-后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
-
-**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
-
-`agent.multiagent.agents.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
-
-每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**maxConsecutiveWakes** `integer`  |  连续唤醒上限
-
-`agent.multiagent.agents.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
-
-连续唤醒的轮数上限，下限 1；省略时不限。
-
-**最小值**：`1`
-
-**lsp** `object`  |  LSP
-
-`agent.multiagent.agents.base_agent_runtime.tools.lsp`
-
-LSP 语言服务器。
-
-**servers** `object`  |  语言服务器列表
-
-`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers`
-
-以服务 ID 为键的 LSP 语言服务器表，至少一个。
-
-**command** `string`  |  启动命令
-
-`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers.command`
-
-启动 LSP 语言服务器的命令。
-
-**extensionToLanguage** `object`  |  扩展名语言映射
-
-`agent.multiagent.agents.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
-
-文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
-
-**web** `object`  |  网页工具
-
-`agent.multiagent.agents.base_agent_runtime.tools.web`
-
-DSH 自带网页搜索与抓取的开关。
-
-**fetch** `boolean`  |  网页抓取
-
-`agent.multiagent.agents.base_agent_runtime.tools.web.fetch`
-
-是否开启网页抓取，缺省 `true`。
-
-**search** `boolean`  |  网页搜索
-
-`agent.multiagent.agents.base_agent_runtime.tools.web.search`
-
-是否开启网页搜索，缺省 `true`。
-
-**type** `string`  |  配置类型
-
-`agent.multiagent.agents.base_agent_runtime.type`
-
-固定为 `deepseek-harness`。
-
-**context_management** `object[]`  |  上下文管理
-
-`agent.multiagent.agents.context_management`
-
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
-
-响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.agents.context_management.type`
-
-策略类型，固定为 `compaction`。
-
-**compact_threshold** `integer`  |  压缩阈值
-
-`agent.multiagent.agents.context_management.compact_threshold`
-
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
-
-**instructions** `string`  |  摘要指令
-
-`agent.multiagent.agents.context_management.instructions`
-
-用户配置的压缩摘要指令。
-
-**description** `string`  |  智能体说明
-
-`agent.multiagent.agents.description`
-
-会话创建时冻结的成员智能体说明。
-
-**display_name** `string`  |  显示名称
-
-`agent.multiagent.agents.display_name`
-
-会话创建时冻结的成员智能体显示名称。
-
-**id** `string`  |  智能体 ID
-
-`agent.multiagent.agents.id`
-
-成员智能体的 ID。
-
-**mcp_servers** `object[]`  |  MCP 服务列表
-
-`agent.multiagent.agents.mcp_servers`
-
-会话创建时冻结的成员智能体 MCP 服务配置列表。
-
-**name** `string`  |  MCP 服务名称
-
-`agent.multiagent.agents.mcp_servers.name`
-
-MCP 服务名称，供 `tools[].mcp_server_name` 引用。
-
-**type** `string`  |  MCP 接入方式
-
-`agent.multiagent.agents.mcp_servers.type`
-
-MCP 服务接入方式，固定为 `url`。
-
-**url** `string`  |  MCP 服务地址
-
-`agent.multiagent.agents.mcp_servers.url`
-
-会话创建时冻结的 MCP 服务访问地址。
-
-**model** `object`  |  模型配置
-
-`agent.multiagent.agents.model`
-
-会话创建时冻结的成员智能体模型配置。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.multiagent.agents.model.id`
-
-成员智能体使用的模型 ID 或推理接入点 ID。
-
-**reasoning_effort** `string`  |  推理投入档位
-
-`agent.multiagent.agents.model.reasoning_effort`
-
-成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `none`：不投入推理。
-
-* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
-
-**service_tier** `string`  |  推理服务档位
-
-`agent.multiagent.agents.model.service_tier`
-
-成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `auto`：由服务端根据模型配置选择档位。
-
-* `default`：使用模型默认档位。
-
-* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
-
-**speed** `string`  |  推理速度
-
-`agent.multiagent.agents.model.speed`
-
-成员智能体使用的模型推理速度档位。
-
-取值说明：
-
-* `standard`：标准速度。
-
-* `fast`：快速模式。
-
-**thinking** `string`  |  思考模式
-
-`agent.multiagent.agents.model.thinking`
-
-成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
-
-取值说明：
-
-* `enabled`：强制开启思考。
-
-* `disabled`：关闭思考。
-
-* `auto`：由模型判断是否启用思考。
-
-**name** `string`  |  智能体名称
-
-`agent.multiagent.agents.name`
-
-会话创建时冻结的成员智能体名称。
-
-**skills** `object[]`  |  Skill 列表
-
-`agent.multiagent.agents.skills`
-
-会话创建时冻结的成员智能体 Skill 配置列表。
-
-**type** `string`  |  Skill 类型
-
-`agent.multiagent.agents.skills.type`
-
-Skill 来源类型：
-
-* `ark`：方舟平台预置 Skill。
-
-* `skill_hub`：Skill Hub 中的公共 Skill。
-
-* `custom`：当前账号创建的自定义 Skill。
-
-**display_name** `string`  |  Skill 名称
-
-`agent.multiagent.agents.skills.display_name`
-
-会话创建时记录的 Skill 展示名称。
-
-**skill_id** `string`  |  Skill ID
-
-`agent.multiagent.agents.skills.skill_id`
-
-会话使用的 Skill ID。
-
-**use_latest** `boolean`  |  使用最新版本
-
-`agent.multiagent.agents.skills.use_latest`
-
-是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
-
-**version** `string`  |  Skill 版本
-
-`agent.multiagent.agents.skills.version`
-
-会话创建时冻结的 Skill 版本号。
-
-**system** `string`  |  系统提示词
-
-`agent.multiagent.agents.system`
-
-会话创建时冻结的成员智能体系统提示词。
-
-**tools** `object[]`  |  工具列表
-
-`agent.multiagent.agents.tools`
-
-会话创建时冻结的成员智能体工具配置列表。
-
-**type** `string`  |  工具类型
-
-`agent.multiagent.agents.tools.type`
-
-工具类型：
-
-取值说明：
-
-* `agent_toolset_20260916`：当前版本的方舟内置工具集。
-
-* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
-
-* `mcp_toolset`：指定 MCP 服务提供的工具集。
-
-* `custom`：由客户端执行的自定义工具。
-
-**configs** `object[]`  |  工具配置
-
-`agent.multiagent.agents.tools.configs`
-
-会话创建时冻结的逐项工具配置。
-
-**name** `string`  |  工具名称
-
-`agent.multiagent.agents.tools.configs.name`
-
-会话快照中记录的工具名称。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.agents.tools.configs.enabled`
-
-工具是否启用。
-
-**models** `object[]`  |  工具模型列表
-
-`agent.multiagent.agents.tools.configs.models`
-
-会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.multiagent.agents.tools.configs.models.id`
-
-该工具绑定的模型 ID 或推理接入点 ID。
-
-**default** `boolean`  |  是否为默认模型
-
-`agent.multiagent.agents.tools.configs.models.default`
-
-是否为该工具的默认模型。
-
-**name** `string`  |  模型名称
-
-`agent.multiagent.agents.tools.configs.models.name`
-
-模型 ID 或推理接入点 ID 对应的模型名称。
-
-**version** `string`  |  模型版本
-
-`agent.multiagent.agents.tools.configs.models.version`
-
-模型 ID 或推理接入点 ID 对应的模型版本。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.multiagent.agents.tools.configs.permission_policy`
-
-工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.agents.tools.configs.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**default_config** `object`  |  默认工具配置
-
-`agent.multiagent.agents.tools.default_config`
-
-未在 `configs` 中单独列出的工具所使用的默认配置。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.agents.tools.default_config.enabled`
-
-未单独配置的工具是否默认启用。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.multiagent.agents.tools.default_config.permission_policy`
-
-未单独配置的工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.agents.tools.default_config.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**description** `string`  |  自定义工具说明
-
-`agent.multiagent.agents.tools.description`
-
-会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
-
-**input_schema** `object`  |  输入参数定义
-
-`agent.multiagent.agents.tools.input_schema`
-
-返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
-
-**properties** `object`  |  参数属性定义
-
-`agent.multiagent.agents.tools.input_schema.properties`
-
-返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
-
-**required** `string[]`  |  必填参数名称列表
-
-`agent.multiagent.agents.tools.input_schema.required`
-
-返回调用自定义工具时必须提供的参数名称列表。
-
-**type** `string`  |  Schema 类型
-
-`agent.multiagent.agents.tools.input_schema.type`
-
-返回 JSON Schema 的顶层类型，固定为 `object`。
-
-**mcp_server_name** `string`  |  MCP 服务名称
-
-`agent.multiagent.agents.tools.mcp_server_name`
-
-会话中 `mcp_toolset` 引用的 MCP 服务名称。
-
-**name** `string`  |  自定义工具名称
-
-`agent.multiagent.agents.tools.name`
-
-会话创建时冻结的自定义工具名称。
-
-**version** `integer`  |  版本号
-
-`agent.multiagent.agents.version`
-
-会话创建时冻结的成员智能体版本号。
-
-**subagents** `object`  |  子智能体配置
-
-`agent.multiagent.subagents`
-
-当 `type` 为 `multiagent_20261001` 时，返回会话创建时冻结的 Subagent 配置。
-
-**type** `string`  |  Subagent 开关
-
-`agent.multiagent.subagents.type`
-
-是否允许当前 Agent 创建 Subagent。
-
-取值说明：
-
-* `enabled`：启用。
-
-* `disabled`：禁用。
-
-**inline_agents** `object`  |  Inline Agent 配置
-
-`agent.multiagent.subagents.inline_agents`
-
-运行时 Inline Agent 配置。
-
-**type** `string`  |  Inline Agent 开关
-
-`agent.multiagent.subagents.inline_agents.type`
-
-是否允许在运行时按名称和系统指令创建 Inline Agent。
-
-取值说明：
-
-* `enabled`：启用。
-
-* `disabled`：禁用。
-
-**predefined_agents** `object[]`  |  预定义成员
-
-`agent.multiagent.subagents.predefined_agents`
-
-会话创建时为 `multiagent_20261001` 冻结的预定义 Agent 和 Self 列表。
-
-* 被引用 Agent 使用 `multiagent_20261001` 时，可以在 Session 深度限制内继续冻结其下级成员。
-
-* 被引用 Agent 使用 `coordinator` 时，按叶子成员处理。
-
-**type** `string`  |  引用类型
-
-`agent.multiagent.subagents.predefined_agents.type`
-
-成员引用类型：
-
-* `agent`：引用创建 Session 时冻结的其他智能体配置。
-
-* `self`：使用当前智能体在创建会话时的有效配置。
-
-**base_agent_runtime** `object`  |  运行时配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime`
-
-仅适用于 `codex` 和 `deepseek-harness` 运行时，结构由 `base_agent` 取值决定：
-
-* `codex`：Codex 配置的 JSON 结构；键名与取值遵循 [Codex 配置规则](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)，不支持的键会返回 400。
-
-* `deepseek-harness`：DeepSeek Harness 的配置结构，用于选择 Preset、调整编排与工具开关；配置项含义可参考 [DeepSeek Harness 参考文档](https://deepseek-harness.github.io/deepseek-harness/reference/)。
-
-> **说明**
-
-> `base_agent=codex` 时，整个 `base_agent_runtime` 序列化后不超过 16 KiB。
-
-Codex 运行时配置 `object`
-
-`base_agent` 为 `codex` 时的配置结构，是 Codex `config.toml` 的 JSON 结构。
-
-下表列出平台扩展键与常用配置项；其余 Codex 原生键按 Codex 0.162.1 配置规则生效，完整清单见 [Codex 配置文档](https://github.com/openai/codex/blob/rust-v0.162.1/docs/config.md)。
-
-**approval_policy** `string / object`  |  审批策略
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy`
-
-工具执行的审批策略，缺省 `never`。取值：`never` / `on-request`。
-
-字符串策略 `string`
-
-`never`（缺省）：Codex 内置工具始终允许执行。
-
-`on-request`：执行危险命令、命中提示词规则或需要额外权限时暂停并等待用户确认。
-
-细粒度策略 `object`
-
-细粒度控制征询类型，使用 `{"granular": {...}}` 形式。
-
-**granular** `object`  |  细粒度审批
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular`
-
-细粒度审批开关。
-
-**mcp_elicitations** `boolean`  |  MCP 征询
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.mcp_elicitations`
-
-是否允许 MCP 征询提示。
-
-**rules** `boolean`  |  规则审批
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.rules`
-
-是否允许命中命令规则的审批请求。
-
-**sandbox_approval** `boolean`  |  沙箱审批
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.sandbox_approval`
-
-是否允许沙箱命令审批请求。
-
-**request_permissions** `boolean`  |  权限申请审批
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.request_permissions`
-
-是否允许权限申请工具触发的审批请求，缺省 `false`。
-
-**skill_approval** `boolean`  |  Skill 审批
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy.granular.skill_approval`
-
-是否允许技能脚本执行触发的审批请求，缺省 `false`。
-
-**compact_prompt** `string`  |  压缩提示词
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.compact_prompt`
-
-Codex 原生压缩提示词，整段替换内置摘要提示词。
-
-**features** `object`  |  特性开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features`
-
-Codex 原生特性开关。仅支持 `memories`、`sleep_tool`、`multi_agent_v2` 三个子键。
-
-**memories** `boolean`  |  记忆开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.memories`
-
-Codex 原生记忆开关，缺省 `true`。
-
-**multi_agent_v2** `boolean / object`  |  原生子 Agent
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2`
-
-Codex 原生子 Agent 开关与配置。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭 Codex 原生子 Agent。
-
-配置表 `object`
-
-配置表形式，常用子键如下；其余 Codex 原生子键按 Codex 配置规则生效。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.enabled`
-
-是否开启 Codex 原生子 Agent。
-
-**max_concurrent_threads_per_session** `integer`  |  最大并发线程数
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.max_concurrent_threads_per_session`
-
-每个 Session 的最大并发线程数（含主线程），取值 2–8。
-
-**取值范围**：`[2, 8]`
-
-**multi_agent_mode_hint_text** `string`  |  使用提示
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.multi_agent_v2.multi_agent_mode_hint_text`
-
-注入给模型的子 Agent 使用提示，不超过 4096 字节。
-
-**sleep_tool** `boolean / object`  |  休眠工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool`
-
-休眠工具开关。
-
-布尔开关 `boolean`
-
-`true` 开启、`false` 关闭休眠工具。
-
-配置表 `object`
-
-配置表形式。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool.enabled`
-
-是否开启休眠工具。
-
-**mode** `string`  |  选择方式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.features.sleep_tool.mode`
-
-休眠工具的选择方式：`model_driven`（沿用模型与旧时钟配置的默认行为）或 `always_on`（无论模型与旧时钟配置都启用）。
-
-**mcp_servers** `object`  |  会话内 MCP 服务
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers`
-
-以服务名为键的 MCP 服务表，用于 Codex 进程内的 MCP（含 stdio）。远程 MCP 应配置在 Agent 顶层 `mcp_servers`。字段与 Codex 原生配置一致，具体约束以 Codex 配置规则为准。
-
-**args** `array`  |  启动参数
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.args`
-
-stdio MCP 服务的启动参数。
-
-**command** `string`  |  启动命令
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.command`
-
-stdio MCP 服务的启动命令。
-
-**default_tools_approval_mode** `string`  |  默认审批模式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.default_tools_approval_mode`
-
-默认的工具审批模式。`approval_policy` 不为 `never` 时，stdio MCP 工具的审批模式只能是 `approve`。取值：`auto` / `prompt` / `writes` / `approve`。
-
-**disabled_tools** `array`  |  禁用工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.disabled_tools`
-
-禁止使用的工具名列表。
-
-**enabled_tools** `array`  |  启用工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.enabled_tools`
-
-允许使用的工具名列表。
-
-**env** `object`  |  环境变量
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.env`
-
-stdio MCP 服务的环境变量。
-
-**url** `string`  |  服务地址
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.mcp_servers.url`
-
-HTTP MCP 服务的访问地址。
-
-**memories** `object`  |  记忆配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.memories`
-
-Codex 原生记忆配置。仅支持 `generate_memories` 子键；`features.memories` 可整体关闭记忆。
-
-**generate_memories** `boolean`  |  记忆自动抽取
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.memories.generate_memories`
-
-记忆自动抽取开关，缺省 `false`；共享沙箱实例缺省 `true`。
-
-**model_alias** `object`  |  模型别名映射
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_alias`
-
-模型名到 Codex 内置模型标识（slug）的映射，最多 16 条。键为实际调用的模型名（1–128 字节，不含空白与控制字符）；值为 Codex 内置模型目录中的 slug，由小写字母、数字、点、横线、下划线组成，例如 `{"es1_grape_g60": "gpt-6-astra"}`。配置后该模型可复用对应内置模型的元数据（系统提示词、`apply_patch`、上下文截断等）。
-
-**model_auto_compact_token_limit** `integer`  |  自动压缩阈值
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_auto_compact_token_limit`
-
-Codex 原生自动压缩阈值，单位为 token，取值 1–10,000,000，且不超过 `model_context_window`。与 Agent 公共字段 `context_management[].compact_threshold` 同时配置时必须相等。
-
-**取值范围**：`[1, 10000000]`
-
-**model_context_window** `integer`  |  模型上下文窗口
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_context_window`
-
-声明模型上下文窗口，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**model_image_compaction** `object`  |  模型图片压缩配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction`
-
-实际模型名到图片压缩参数的映射，命中后优先于平台默认名单，用于按模型能力压缩图片输入。键规则同 `model_alias`。
-
-**threshold** `integer`  |  图片压缩阈值
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction.threshold`
-
-图片压缩触发阈值，必须为正整数且不超过 `upstream_max_images`。
-
-**upstream_max_images** `integer`  |  模型图片上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_image_compaction.upstream_max_images`
-
-模型图片上限，省略时默认 50。
-
-**最小值**：`1`
-
-**model_vendor** `object`  |  模型厂商映射
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.model_vendor`
-
-模型名到模型厂商的映射，最多 16 条，用于让网关按厂商格式改写请求体。值为 `openai`（GPT 系，请求原样转发）、`google`（Gemini 系，调整续写与历史条目处理）或 `other`（豆包、DeepSeek、Kimi 等其余模型，也用于纠正名字像 GPT/Gemini 的模型不被按前缀误判）。键规则同 `model_alias`。
-
-**skills** `object`  |  会话内 Skills 配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills`
-
-Codex 原生 Skills 配置，通过 `skills.config` 启停技能。平台 Skills 仍通过 Agent 的 `skills` 字段挂载，两者用途不同。
-
-**config** `object[]`  |  技能配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config`
-
-技能启用配置列表。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.enabled`
-
-是否启用该技能。
-
-**name** `string`  |  技能名
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.name`
-
-按技能名匹配（含 Codex 自带的系统技能），与 `path` 二选一。
-
-**path** `string`  |  技能路径
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.skills.config.path`
-
-沙箱内 `SKILL.md` 的绝对路径，与 `name` 二选一。
-
-**system_prompt_placement** `string` `默认值 developer`  |  系统提示词注入层级
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.system_prompt_placement`
-
-控制 Agent 的 `system` 提示词注入 Codex 指令的层级。
-
-* `developer`（缺省）：放入 developer 指令层，与 Codex 内置系统提示词拼接；修改 `system` 后需要新建线程才能完整生效。
-
-* `base`：整份作为基础指令，替换 Codex 内置系统提示词；修改 `system` 后在原线程即生效并保留上下文。
-
-**tool_output_token_limit** `integer`  |  工具结果上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tool_output_token_limit`
-
-单次工具结果的上限，单位为 token，取值 1–10,000,000。
-
-**取值范围**：`[1, 10000000]`
-
-**tools** `object`  |  工具开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools`
-
-Codex 原生工具开关。仅支持 `experimental_request_user_input` 与 `update_plan` 两个子键。
-
-**experimental_request_user_input** `object`  |  向用户提问工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.experimental_request_user_input`
-
-Codex 内置的向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.experimental_request_user_input.enabled`
-
-是否开启向用户提问工具。
-
-**update_plan** `object`  |  待办清单工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.update_plan`
-
-待办清单工具，缺省开启。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.update_plan.enabled`
-
-是否开启待办清单工具，缺省 `true`。
-
-DeepSeek Harness 运行时配置 `object`
-
-`base_agent` 为 `deepseek-harness` 时的配置结构，是 DeepSeek Harness 的强类型配置。仅支持下方列出的配置项。
-
-**allow_runtime_plugin_manager** `boolean`  |  允许运行时管理插件
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.allow_runtime_plugin_manager`
-
-是否允许 Agent 在会话运行中动态安装、启停插件并重新加载；`minimal` 预设不支持运行时管理插件。
-
-**approval_policy** `string` `默认值 never`  |  审批策略
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.approval_policy`
-
-固定为 `never`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**orchestration** `object`  |  编排配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration`
-
-编排能力开关与参数。
-
-**agent_team** `object`  |  多角色协作团队
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.agent_team`
-
-多角色协作团队，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.agent_team.enabled`
-
-仅接受 `false`。
-
-**goal** `object`  |  目标
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal`
-
-目标的设置。
-
-**defaultMaxGoalRounds** `integer`  |  默认续跑轮数上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal.defaultMaxGoalRounds`
-
-未给 `max_goal_rounds` 时目标的续跑轮数上限；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.goal.enabled`
-
-是否开启目标，缺省 `true`。
-
-**plan** `object`  |  计划模式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.plan`
-
-计划模式的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.plan.enabled`
-
-是否开启计划模式，缺省 `true`。
-
-**ralph** `object`  |  Ralph 循环
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph`
-
-Ralph 循环的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph.enabled`
-
-是否开启 Ralph 循环，缺省 `false`。
-
-**maxRounds** `integer`  |  最大轮数
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.ralph.maxRounds`
-
-最大循环轮数，缺省 `64`。
-
-**最小值**：`1`
-
-**subagent** `object`  |  子 Agent
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent`
-
-DSH 自带子 Agent 的设置。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.enabled`
-
-是否给模型提供子 Agent 能力，缺省 `true`。
-
-**maxActiveSubagents** `integer`  |  最大活跃子 Agent 数
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.maxActiveSubagents`
-
-同时运行的子 Agent 上限，缺省 `8`。
-
-**最小值**：`1`
-
-**maxDepth** `integer`  |  派生深度上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.maxDepth`
-
-派生深度上限，`0` 表示禁止子 Agent 再派生；缺省 `1`。
-
-**最小值**：`0`
-
-**modelSelection** `boolean`  |  模型路由选择
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.subagent.modelSelection`
-
-是否允许模型给子 Agent 选择模型路由，缺省 `true`。
-
-**workflow** `object`  |  工作流编排
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.workflow`
-
-工作流编排，当前不支持（仅接受 `enabled=false`）。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.orchestration.workflow.enabled`
-
-仅接受 `false`。
-
-**permission_mode** `string` `默认值 danger-full-access`  |  权限模式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.permission_mode`
-
-固定为 `danger-full-access`（缺省即该值）：会话沙箱是隔离边界，工具调用不逐个审批。
-
-**plugins** `object[]`  |  插件列表
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins`
-
-用户自定义 DSH 插件，按顺序安装；每项可从 npm 源按包名安装，或指定 npm 包 tarball 的 http(s) 地址。
-
-**package** `string`  |  npm 包名
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.package`
-
-npm 包安装写法，可带版本（如 `@my-org/dsh-plugin-audit@1.2.0`）；带 `url` 时只能写裸包名。
-
-**config** `object`  |  插件配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.config`
-
-传给插件的配置，任意 JSON 对象；留空保存为 `{}`。
-
-**disabled** `boolean`  |  是否停用
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.disabled`
-
-为 `true` 时安装但不启用，缺省 `false`。
-
-**id** `string`  |  插件实例 ID
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.id`
-
-插件在 DSH 配置树里的 ID，缺省 `user-<包名>`；同一配置内不能重复。
-
-**url** `string`  |  包地址
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.plugins.url`
-
-npm 包 tarball 的 http(s) 地址，最多 4096 字符，不带用户信息与片段。
-
-**preset** `string` `默认值 standard`  |  运行预设
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.preset`
-
-运行预设（Preset），决定模型可用的工具集合，缺省 `standard`。取值：
-
-* `standard`（标准模式）：处理代码、文件和资料，适合大多数任务；Agent 按需使用检索、编辑和终端等工具。
-
-* `ptc`（PTC 模式）：包含标准模式的全部能力，模型只看到 `run_code`，在程序里调用其它工具，适合批量调用工具并对结果进行筛选、整理、去重、统计或汇总。
-
-* `minimal`（极简模式）：Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比基础表现；不支持子 Agent、目标、计划模式、向用户提问与运行时插件管理。
-
-* `cordis`（创造模式）：在标准模式基础上，可用对话定制 DSH：编写插件，添加新功能或界面，也能组合工具和提示词创建自己的模式。
-
-**tools** `object`  |  工具配置
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools`
-
-工具开关与参数。
-
-**apply_patch** `boolean`  |  apply_patch
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.apply_patch`
-
-文件工具是否带 `apply_patch`，缺省 `false`。
-
-**ask_user** `object`  |  向用户提问
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user`
-
-向用户提问工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.enabled`
-
-是否开启向用户提问，缺省 `true`。
-
-**mode** `string`  |  提问模式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.mode`
-
-固定 `legacy`：提问会暂停并等待用户回答。
-
-**timeout** `integer`  |  超时时间
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.ask_user.timeout`
-
-提问超时时间，单位为秒，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**get_plan** `object`  |  get_plan 工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.get_plan`
-
-只读 `get_plan` 工具。
-
-**enabled** `boolean`  |  开关
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.get_plan.enabled`
-
-是否开启 `get_plan` 工具，缺省 `true`；极简模式（`preset=minimal`）下不生效。
-
-**jobs** `object`  |  后台任务
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs`
-
-**completionDelivery** `string` `默认值 wakeup`  |  完成通知方式
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.completionDelivery`
-
-后台任务完成的通知方式：`wakeup`（主 Agent 空闲时唤醒新一轮，缺省）或 `quiet`。
-
-**maxConcurrentJobsPerOwner** `integer`  |  并发任务上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.maxConcurrentJobsPerOwner`
-
-每个 Agent 同时运行的后台任务上限，下限 1；省略时使用 DSH 缺省。
-
-**最小值**：`1`
-
-**maxConsecutiveWakes** `integer`  |  连续唤醒上限
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.jobs.maxConsecutiveWakes`
-
-连续唤醒的轮数上限，下限 1；省略时不限。
-
-**最小值**：`1`
-
-**lsp** `object`  |  LSP
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp`
-
-LSP 语言服务器。
-
-**servers** `object`  |  语言服务器列表
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers`
-
-以服务 ID 为键的 LSP 语言服务器表，至少一个。
-
-**command** `string`  |  启动命令
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers.command`
-
-启动 LSP 语言服务器的命令。
-
-**extensionToLanguage** `object`  |  扩展名语言映射
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.lsp.servers.extensionToLanguage`
-
-文件扩展名到语言 ID 的映射，例如 `{".ts": "typescript"}`。
-
-**web** `object`  |  网页工具
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web`
-
-DSH 自带网页搜索与抓取的开关。
-
-**fetch** `boolean`  |  网页抓取
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web.fetch`
-
-是否开启网页抓取，缺省 `true`。
-
-**search** `boolean`  |  网页搜索
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.tools.web.search`
-
-是否开启网页搜索，缺省 `true`。
-
-**type** `string`  |  配置类型
-
-`agent.multiagent.subagents.predefined_agents.base_agent_runtime.type`
-
-固定为 `deepseek-harness`。
-
-**context_management** `object[]`  |  上下文管理
-
-`agent.multiagent.subagents.predefined_agents.context_management`
-
-创建会话时冻结的成员智能体上下文管理策略。Session 响应会在成员快照未保存自定义策略或已保存策略未包含 `compact_threshold` 时，展示平台当前默认压缩策略或默认阈值；当前默认阈值为 `192000` token。
-
-响应中的默认展示值不会写回 Session 快照。显式保存的 `compact_threshold` 优先返回。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.subagents.predefined_agents.context_management.type`
-
-策略类型，固定为 `compaction`。
-
-**compact_threshold** `integer`  |  压缩阈值
-
-`agent.multiagent.subagents.predefined_agents.context_management.compact_threshold`
-
-查询响应展示的自动压缩触发阈值，单位为 token。未显式保存时，对外接口响应会填充平台当前默认值，当前默认值为 `192000`；该展示值不会写回 Agent 版本或 Session 快照。
-
-**instructions** `string`  |  摘要指令
-
-`agent.multiagent.subagents.predefined_agents.context_management.instructions`
-
-用户配置的压缩摘要指令。
-
-**description** `string`  |  智能体说明
-
-`agent.multiagent.subagents.predefined_agents.description`
-
-会话创建时冻结的成员智能体说明。
-
-**display_name** `string`  |  显示名称
-
-`agent.multiagent.subagents.predefined_agents.display_name`
-
-会话创建时冻结的成员智能体显示名称。
-
-**id** `string`  |  智能体 ID
-
-`agent.multiagent.subagents.predefined_agents.id`
-
-成员智能体的 ID；当 `type` 为 `self` 时，返回当前智能体的 ID。
-
-**mcp_servers** `object[]`  |  MCP 服务列表
-
-`agent.multiagent.subagents.predefined_agents.mcp_servers`
-
-会话创建时冻结的成员智能体 MCP 服务配置列表。
-
-**name** `string`  |  MCP 服务名称
-
-`agent.multiagent.subagents.predefined_agents.mcp_servers.name`
-
-MCP 服务名称，供 `tools[].mcp_server_name` 引用。
-
-**type** `string`  |  MCP 接入方式
-
-`agent.multiagent.subagents.predefined_agents.mcp_servers.type`
-
-MCP 服务接入方式，固定为 `url`。
-
-**url** `string`  |  MCP 服务地址
-
-`agent.multiagent.subagents.predefined_agents.mcp_servers.url`
-
-会话创建时冻结的 MCP 服务访问地址。
-
-**model** `object`  |  模型配置
-
-`agent.multiagent.subagents.predefined_agents.model`
-
-会话创建时冻结的成员智能体模型配置。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.multiagent.subagents.predefined_agents.model.id`
-
-成员智能体使用的模型 ID 或推理接入点 ID。
-
-**reasoning_effort** `string`  |  推理投入档位
-
-`agent.multiagent.subagents.predefined_agents.model.reasoning_effort`
-
-成员智能体当前使用的推理投入档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `none`：不投入推理。
-
-* `minimal`、`low`、`medium`、`high`、`xhigh`、`max`：推理投入依次从低到高。不同模型支持的档位不同。
-
-**service_tier** `string`  |  推理服务档位
-
-`agent.multiagent.subagents.predefined_agents.model.service_tier`
-
-成员智能体当前使用的推理服务档位。不同模型支持的档位不同。
-
-取值说明：
-
-* `auto`：由服务端根据模型配置选择档位。
-
-* `default`：使用模型默认档位。
-
-* `fast`：请求快速档位，仅部分模型支持，且不改变模型能力边界。
-
-**speed** `string`  |  推理速度
-
-`agent.multiagent.subagents.predefined_agents.model.speed`
-
-成员智能体使用的模型推理速度档位。
-
-取值说明：
-
-* `standard`：标准速度。
-
-* `fast`：快速模式。
-
-**thinking** `string`  |  思考模式
-
-`agent.multiagent.subagents.predefined_agents.model.thinking`
-
-成员智能体当前使用的思考模式。不同模型支持的取值可能不同。
-
-取值说明：
-
-* `enabled`：强制开启思考。
-
-* `disabled`：关闭思考。
-
-* `auto`：由模型判断是否启用思考。
-
-**name** `string`  |  智能体名称
-
-`agent.multiagent.subagents.predefined_agents.name`
-
-会话创建时冻结的成员智能体名称。
-
-**skills** `object[]`  |  Skill 列表
-
-`agent.multiagent.subagents.predefined_agents.skills`
-
-会话创建时冻结的成员智能体 Skill 配置列表。
-
-**type** `string`  |  Skill 类型
-
-`agent.multiagent.subagents.predefined_agents.skills.type`
-
-Skill 来源类型：
-
-* `ark`：方舟平台预置 Skill。
-
-* `skill_hub`：Skill Hub 中的公共 Skill。
-
-* `custom`：当前账号创建的自定义 Skill。
-
-**display_name** `string`  |  Skill 名称
-
-`agent.multiagent.subagents.predefined_agents.skills.display_name`
-
-会话创建时记录的 Skill 展示名称。
-
-**skill_id** `string`  |  Skill ID
-
-`agent.multiagent.subagents.predefined_agents.skills.skill_id`
-
-会话使用的 Skill ID。
-
-**use_latest** `boolean`  |  使用最新版本
-
-`agent.multiagent.subagents.predefined_agents.skills.use_latest`
-
-是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
-
-**version** `string`  |  Skill 版本
-
-`agent.multiagent.subagents.predefined_agents.skills.version`
-
-会话创建时冻结的 Skill 版本号。
-
-**system** `string`  |  系统提示词
-
-`agent.multiagent.subagents.predefined_agents.system`
-
-会话创建时冻结的成员智能体系统提示词。
-
-**tools** `object[]`  |  工具列表
-
-`agent.multiagent.subagents.predefined_agents.tools`
-
-会话创建时冻结的成员智能体工具配置列表。
-
-**type** `string`  |  工具类型
-
-`agent.multiagent.subagents.predefined_agents.tools.type`
-
-工具类型：
-
-取值说明：
-
-* `agent_toolset_20260916`：当前版本的方舟内置工具集。
-
-* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
-
-* `mcp_toolset`：指定 MCP 服务提供的工具集。
-
-* `custom`：由客户端执行的自定义工具。
-
-**configs** `object[]`  |  工具配置
-
-`agent.multiagent.subagents.predefined_agents.tools.configs`
-
-会话创建时冻结的逐项工具配置。
-
-**name** `string`  |  工具名称
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.name`
-
-会话快照中记录的工具名称。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.enabled`
-
-工具是否启用。
-
-**models** `object[]`  |  工具模型列表
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.models`
-
-会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.models.id`
-
-该工具绑定的模型 ID 或推理接入点 ID。
-
-**default** `boolean`  |  是否为默认模型
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.models.default`
-
-是否为该工具的默认模型。
-
-**name** `string`  |  模型名称
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.models.name`
-
-模型 ID 或推理接入点 ID 对应的模型名称。
-
-**version** `string`  |  模型版本
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.models.version`
-
-模型 ID 或推理接入点 ID 对应的模型版本。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.permission_policy`
-
-工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.subagents.predefined_agents.tools.configs.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**default_config** `object`  |  默认工具配置
-
-`agent.multiagent.subagents.predefined_agents.tools.default_config`
-
-未在 `configs` 中单独列出的工具所使用的默认配置。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.multiagent.subagents.predefined_agents.tools.default_config.enabled`
-
-未单独配置的工具是否默认启用。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.multiagent.subagents.predefined_agents.tools.default_config.permission_policy`
-
-未单独配置的工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.multiagent.subagents.predefined_agents.tools.default_config.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**description** `string`  |  自定义工具说明
-
-`agent.multiagent.subagents.predefined_agents.tools.description`
-
-会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
-
-**input_schema** `object`  |  输入参数定义
-
-`agent.multiagent.subagents.predefined_agents.tools.input_schema`
-
-返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
-
-**properties** `object`  |  参数属性定义
-
-`agent.multiagent.subagents.predefined_agents.tools.input_schema.properties`
-
-返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
-
-**required** `string[]`  |  必填参数名称列表
-
-`agent.multiagent.subagents.predefined_agents.tools.input_schema.required`
-
-返回调用自定义工具时必须提供的参数名称列表。
-
-**type** `string`  |  Schema 类型
-
-`agent.multiagent.subagents.predefined_agents.tools.input_schema.type`
-
-返回 JSON Schema 的顶层类型，固定为 `object`。
-
-**mcp_server_name** `string`  |  MCP 服务名称
-
-`agent.multiagent.subagents.predefined_agents.tools.mcp_server_name`
-
-会话中 `mcp_toolset` 引用的 MCP 服务名称。
-
-**name** `string`  |  自定义工具名称
-
-`agent.multiagent.subagents.predefined_agents.tools.name`
-
-会话创建时冻结的自定义工具名称。
-
-**version** `integer`  |  版本号
-
-`agent.multiagent.subagents.predefined_agents.version`
-
-会话创建时冻结的成员智能体版本号。
-
-**scene** `string`  |  场景标记
-
-`agent.scene`
-
-会话智能体快照所属的业务场景。
-
-* `default`：默认场景。
-
-* `dreams`：用于记忆整理任务的场景。
-
-**skills** `object[]`  |  Skill 列表
-
-`agent.skills`
-
-会话当前使用的 Skill 配置列表。
-
-**type** `string`  |  Skill 类型
-
-`agent.skills.type`
-
-Skill 来源类型：
-
-* `ark`：方舟平台预置 Skill。
-
-* `skill_hub`：Skill Hub 中的公共 Skill。
-
-* `custom`：当前账号创建的自定义 Skill。
-
-**display_name** `string`  |  Skill 名称
-
-`agent.skills.display_name`
-
-会话创建时记录的 Skill 展示名称。
-
-**skill_id** `string`  |  Skill ID
-
-`agent.skills.skill_id`
-
-会话使用的 Skill ID。
-
-**use_latest** `boolean`  |  使用最新版本
-
-`agent.skills.use_latest`
-
-是否在创建会话时选择该 Skill 的最新版本。`true` 表示选择当时的最新版本，`false` 表示使用 `version` 指定的版本。
-
-**version** `string`  |  Skill 版本
-
-`agent.skills.version`
-
-会话创建时冻结的 Skill 版本号。
-
-**system** `string`  |  系统提示词
-
-`agent.system`
-
-会话当前使用的系统提示词。
-
-**tools** `object[]`  |  工具列表
-
-`agent.tools`
-
-会话当前使用的工具配置列表。
-
-**type** `string`  |  工具类型
-
-`agent.tools.type`
-
-工具类型：
-
-取值说明：
-
-* `agent_toolset_20260916`：当前版本的方舟内置工具集。
-
-* `agent_toolset_multimodal_20260825`：使用 `image_generate`、`video_generate`、`visual_search`、`general_search`、`compose_video` 和 `todo_write` 工具。
-
-* `mcp_toolset`：指定 MCP 服务提供的工具集。
-
-* `custom`：由客户端执行的自定义工具。
-
-**configs** `object[]`  |  工具配置
-
-`agent.tools.configs`
-
-会话创建时冻结的逐项工具配置。
-
-**name** `string`  |  工具名称
-
-`agent.tools.configs.name`
-
-会话快照中记录的工具名称。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.tools.configs.enabled`
-
-工具是否启用。
-
-**models** `object[]`  |  工具模型列表
-
-`agent.tools.configs.models`
-
-会话快照中记录的图片生成或视频生成工具模型 ID 或推理接入点 ID 列表。
-
-**id** `string`  |  模型或接入点 ID
-
-`agent.tools.configs.models.id`
-
-该工具绑定的模型 ID 或推理接入点 ID。
-
-**default** `boolean`  |  是否为默认模型
-
-`agent.tools.configs.models.default`
-
-是否为该工具的默认模型。
-
-**name** `string`  |  模型名称
-
-`agent.tools.configs.models.name`
-
-模型 ID 或推理接入点 ID 对应的模型名称。
-
-**version** `string`  |  模型版本
-
-`agent.tools.configs.models.version`
-
-模型 ID 或推理接入点 ID 对应的模型版本。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.tools.configs.permission_policy`
-
-工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.tools.configs.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**default_config** `object`  |  默认工具配置
-
-`agent.tools.default_config`
-
-未在 `configs` 中单独列出的工具所使用的默认配置。
-
-**enabled** `boolean`  |  是否启用
-
-`agent.tools.default_config.enabled`
-
-未单独配置的工具是否默认启用。
-
-**permission_policy** `object`  |  权限策略
-
-`agent.tools.default_config.permission_policy`
-
-未单独配置的工具使用的调用许可策略。
-
-**type** `string`  |  策略类型
-
-`agent.tools.default_config.permission_policy.type`
-
-策略类型，`always_allow` 表示允许直接调用，`always_ask` 表示每次调用前需要用户确认。
-
-**description** `string`  |  自定义工具说明
-
-`agent.tools.description`
-
-会话创建时冻结的自定义工具说明，用于记录工具的功能和适用场景。
-
-**input_schema** `object`  |  输入参数定义
-
-`agent.tools.input_schema`
-
-返回 Session 的 Agent 快照中记录的自定义工具输入参数 JSON Schema。
-
-**properties** `object`  |  参数属性定义
-
-`agent.tools.input_schema.properties`
-
-返回 Session 的 Agent 快照中记录的 JSON Schema 属性映射。每个键为参数名，每个值为对应参数的 JSON Schema 子对象。
-
-**required** `string[]`  |  必填参数名称列表
-
-`agent.tools.input_schema.required`
-
-返回调用自定义工具时必须提供的参数名称列表。
-
-**type** `string`  |  Schema 类型
-
-`agent.tools.input_schema.type`
-
-返回 JSON Schema 的顶层类型，固定为 `object`。
-
-**mcp_server_name** `string`  |  MCP 服务名称
-
-`agent.tools.mcp_server_name`
-
-会话中 `mcp_toolset` 引用的 MCP 服务名称。
-
-**name** `string`  |  自定义工具名称
-
-`agent.tools.name`
-
-会话创建时冻结的自定义工具名称。
-
-**created_at** `string`  |  创建时间
-
-会话创建完成的时间，采用 RFC 3339 格式。
-
-**forked_from** `object`  |  分叉来源
-
-分叉来源和实际历史边界。标识源会话 ID 和分叉轮次位置。
-
-**after_turn_id** `string`  |  分叉点前 Turn
-
-`forked_from.after_turn_id`
-
-分叉点之前的最后一个 Turn ID。与 `before_turn_id` 二选一。
-
-**before_turn_id** `string`  |  分叉点后 Turn
-
-`forked_from.before_turn_id`
-
-分叉点之后的第一个 Turn ID。与 `after_turn_id` 二选一。
-
-**session_id** `string`  |  来源会话 ID
-
-`forked_from.session_id`
-
-分叉来源的会话 ID。
-
-**id** `string`  |  会话 ID
-
-新会话唯一标识符，格式为 `sesn-` 开头的字符串。
-
-**stats** `object`  |  时长统计
-
-会话的时长统计。
-
-**active_seconds** `number`  |  累计运行时长
-
-`stats.active_seconds`
-
-会话实际处于运行状态的累计秒数，与 `usage.active_seconds` 相同。每次会话从 `running` 回到 `idle` 或 `terminated`，系统才把这次运行的时长累加进去；会话当前还在运行的时间暂不计入。
-
-**duration_seconds** `number`  |  会话总时长
-
-`stats.duration_seconds`
-
-会话从创建到当前查询时刻的总时长，单位为秒。会话终止后，该值固定为从创建到终止的时长。
-
-**status** `string`  |  会话状态
-
-会话运行状态。
-
-* `idle`：空闲。
-
-* `running`：运行中。
-
-* `terminated`：已终止。
-
-* `rescheduling`：重新调度中。
-
-* `initializing`：初始化中。
-
-* `failed`：失败。
-
-* `upgrading`：升级中。
-
-**type** `string`  |  对象类型
-
-对象类型，固定为 `session`。
-
-**updated_at** `string`  |  更新时间
-
-会话信息最后更新的时间，采用 RFC 3339 格式。
-
-**archived_at** `string`  |  归档时间
-
-会话首次归档的时间，采用 RFC 3339 格式的 UTC 时间。
-
-**environment** `object`  |  环境信息
-
-新会话实际使用的环境配置快照。
-
-**created_at** `string`  |  创建时间
-
-`environment.created_at`
-
-环境创建完成的时间，采用 RFC 3339 格式。
-
-**id** `string`  |  环境 ID
-
-`environment.id`
-
-环境唯一标识符
-
-**name** `string`  |  环境名称
-
-`environment.name`
-
-环境名称，用于在环境列表和会话配置中区分该环境。
-
-**type** `string`  |  对象类型
-
-`environment.type`
-
-会话环境快照类型。`environment` 表示直接使用基础 Environment；`environment_with_overrides` 表示当前会话使用了环境配置覆写。
-
-**updated_at** `string`  |  更新时间
-
-`environment.updated_at`
-
-环境配置最后更新的时间，采用 RFC 3339 格式。
-
-**config** `object`  |  环境配置
-
-`environment.config`
-
-环境运行配置，包含运行类型、网络策略、依赖包与环境变量
-
-**type** `string`  |  环境类型
-
-`environment.config.type`
-
-会话运行环境类型：`cloud` 表示平台托管环境，`self_hosted` 表示用户自托管环境。
-
-**build_script** `string`  |  构建脚本
-
-`environment.config.build_script`
-
-在依赖包安装后执行的构建脚本；为空表示未配置构建脚本。
-
-**env** `object`  |  环境变量
-
-`environment.config.env`
-
-会话运行环境中的环境变量键值对
-
-**networking** `object`  |  出网策略
-
-`environment.config.networking`
-
-容器出网策略配置
-
-**type** `string`  |  出网策略类型
-
-`environment.config.networking.type`
-
-会话当前使用的出网策略。
-
-取值说明：
-
-* `unrestricted`：不限制访问目标，但仍受平台通用安全拦截策略约束。
-
-* `limited`：只允许访问显式配置的域名和平台运行必需的网络规则。
-
-**allow_package_managers** `boolean`  |  允许包管理器
-
-`environment.config.networking.allow_package_managers`
-
-限定出网模式下，是否允许访问包管理器软件源。
-
-**allowed_hosts** `string[]`  |  允许的主机
-
-`environment.config.networking.allowed_hosts`
-
-限定出网模式下，允许沙箱直接访问的外部域名列表。最多 64 个域名。
-
-**packages** `object`  |  依赖包配置
-
-`environment.config.packages`
-
-启动时预装的依赖包配置
-
-**apt** `string[]`  |  apt 包
-
-`environment.config.packages.apt`
-
-会话环境启动时通过 apt 预装的系统包列表。
-
-**cargo** `string[]`  |  Cargo 包
-
-`environment.config.packages.cargo`
-
-会话环境启动时通过 Cargo 预装的 Rust crate 列表。
-
-**gem** `string[]`  |  gem 包
-
-`environment.config.packages.gem`
-
-会话环境启动时通过 RubyGems 预装的 Ruby 包列表。
-
-**go** `string[]`  |  Go 模块
-
-`environment.config.packages.go`
-
-会话环境启动时通过 Go 工具链预装的模块依赖列表。
-
-**npm** `string[]`  |  npm 包
-
-`environment.config.packages.npm`
-
-会话环境启动时通过 npm 预装的 Node.js 包列表。
-
-**pip** `string[]`  |  pip 包
-
-`environment.config.packages.pip`
-
-会话环境启动时通过 pip 预装的 Python 包列表。
-
-**type** `string`  |  配置类型
-
-`environment.config.packages.type`
-
-依赖包配置的类型标识，固定为 `packages`。
-
-**spec** `string` `默认值 1x`  |  运行规格
-
-`environment.config.spec`
-
-会话使用的运行规格，控制沙箱的 CPU 与内存配置。
-
-取值说明：
-
-* `1x`、`2x`、`4x`、`8x`：分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。
-
-**template_id** `string`  |  模板 ID
-
-`environment.config.template_id`
-
-会话环境当前使用的逻辑模板 ID。`base` 表示常规执行模板，`browser` 表示浏览器任务模板。
-
-**tos** `object`  |  产物存储配置
-
-`environment.config.tos`
-
-智能体产物持久化存储配置。为空表示未配置用户 Bucket，产物落到方舟公共 TOS
-
-**bucket** `string`  |  TOS 桶
-
-`environment.config.tos.bucket`
-
-会话环境快照中保存的用户 TOS 存储桶名称。
-
-**prefix** `string`  |  对象前缀
-
-`environment.config.tos.prefix`
-
-会话环境快照中保存的对象存储目录前缀。
-
-**description** `string`  |  环境描述
-
-`environment.description`
-
-环境描述，用于说明环境的用途、网络策略、依赖包等配置
-
-**metadata** `object`  |  自定义元数据
-
-`environment.metadata`
-
-用户自定义元数据
-
-**overridden_fields** `string[]`  |  覆写字段
-
-`environment.overridden_fields`
-
-当前会话相对基础 Environment 实际覆写的 `config` 子字段名称列表。仅在 *type* 为 `environment_with_overrides` 且存在覆写字段时返回。
-
-**scene** `string`  |  场景标记
-
-`environment.scene`
-
-环境快照所属的业务场景。
-
-* `default`：默认场景。
-
-* `dreams`：用于记忆整理任务的场景。
-
-**tag** `string`  |  资源来源
-
-`environment.tag`
-
-会话环境快照的来源类型。`template` 表示会话使用了平台预置模板，`environment` 表示使用了账号下创建的 Environment。
-
-**template_version** `string`  |  模板版本
-
-`environment.template_version`
-
-会话环境快照对应的模板版本号；使用预置模板时返回，使用普通 Environment 时不返回。
-
-**environment_id** `string`  |  环境 ID
-
-新会话实际使用的 Environment ID。独立沙箱模式下不返回此字段。
-
-**resources** `object[]`  |  资源列表
-
-新会话挂载的资源列表。独立沙箱模式下不返回此字段。
-
-文件资源 `object`
-
-通过 Files API 上传并挂载到会话的文件。
-
-**created_at** `string`  |  挂载时间
-
-`resources.created_at`
-
-资源挂载到会话的时间，采用 RFC 3339 格式。
-
-**id** `string`  |  资源 ID
-
-`resources.id`
-
-会话资源 ID。
-
-**type** `string`  |  资源类型
-
-`resources.type`
-
-资源类型，固定为 `file`。
-
-**updated_at** `string`  |  更新时间
-
-`resources.updated_at`
-
-会话资源信息最后更新的时间，采用 RFC 3339 格式。
-
-**access** `string`  |  访问权限
-
-`resources.access`
-
-文件访问权限，固定为 `read_only`。
-
-**file_id** `string`  |  文件 ID
-
-`resources.file_id`
-
-当前可用的文件 ID。
-
-**mount_path** `string`  |  挂载路径
-
-`resources.mount_path`
-
-文件在会话运行环境中的完整挂载路径。
-
-记忆库资源 `object`
-
-挂载到会话的记忆库。
-
-**created_at** `string`  |  挂载时间
-
-`resources.created_at`
-
-资源挂载到会话的时间，采用 RFC 3339 格式。
-
-**id** `string`  |  资源 ID
-
-`resources.id`
-
-会话资源 ID。
-
-**type** `string`  |  资源类型
-
-`resources.type`
-
-资源类型，固定为 `memory_store`。
-
-**updated_at** `string`  |  更新时间
-
-`resources.updated_at`
-
-会话资源信息最后更新的时间，采用 RFC 3339 格式。
-
-**access** `string`  |  访问权限
-
-`resources.access`
-
-会话对记忆库的访问权限。
-
-* `read_only`：智能体只能读取记忆库。
-
-* `read_write`：智能体可以读取和修改记忆库。
-
-**instructions** `string`  |  使用指导
-
-`resources.instructions`
-
-会话当前用于该记忆库的使用指导。
-
-**memory_store_id** `string`  |  记忆库 ID
-
-`resources.memory_store_id`
-
-挂载到会话的记忆库 ID。
-
-TOS 资源 `object`
-
-挂载到会话的 TOS 对象目录。
-
-**created_at** `string`  |  挂载时间
-
-`resources.created_at`
-
-资源挂载到会话的时间，采用 RFC 3339 格式。
-
-**id** `string`  |  资源 ID
-
-`resources.id`
-
-会话资源 ID。
-
-**type** `string`  |  资源类型
-
-`resources.type`
-
-资源类型，固定为 `tos`。
-
-**updated_at** `string`  |  更新时间
-
-`resources.updated_at`
-
-会话资源信息最后更新的时间，采用 RFC 3339 格式。
-
-**access** `string`  |  访问权限
-
-`resources.access`
-
-会话对 TOS 目录的访问权限。
-
-取值说明：
-
-* `read_only`：只读。
-
-* `read_write`：可读写。
-
-**mount_path** `string`  |  挂载路径
-
-`resources.mount_path`
-
-TOS 目录在会话运行环境中的挂载路径。创建会话时未指定挂载路径，则不返回该字段。
-
-**tos_bucket** `string`  |  TOS 存储桶
-
-`resources.tos_bucket`
-
-TOS 挂载源所在的存储桶名称。
-
-**tos_key** `string`  |  TOS 目录前缀
-
-`resources.tos_key`
-
-TOS 中已挂载目录的对象前缀。
-
-**tos_region** `string`  |  TOS 地域
-
-`resources.tos_region`
-
-TOS 挂载源所在地域的 Region ID。
-
-**sandbox** `object`  |  独立沙箱绑定
-
-新会话绑定的独立沙箱实例信息。仅当会话绑定了独立沙箱时返回。
-
-**sandbox_id** `string`  |  沙箱实例 ID
-
-`sandbox.sandbox_id`
-
-独立沙箱实例 ID，格式为 `sbi-` 开头的字符串。
-
-**tags** `object[]`  |  标签列表
-
-新会话标签列表。
-
-**key** `string`  |  标签键
-
-`tags.key`
-
-标签的键，用于标识分类维度。
-
-**value** `string`  |  标签值
-
-`tags.value`
-
-用于记录该标签分类的具体内容。
-
-**title** `string`  |  会话标题
-
-新会话标题。
-
-**vault_ids** `string[] / null`  |  保管库 ID 列表
-
-新会话可访问的保管库 ID 列表。
-
----
-
 <a id="doc-2780805"></a>
 
 ## Webhooks / 创建 Webhook 接入点
@@ -61571,6 +61700,144 @@ OAuth 令牌允许访问的权限范围。
 表示当前对象是一条已删除的凭证记录。
 
 取值固定为 `vault_credential_deleted`。
+
+---
+
+<a id="doc-2555967"></a>
+
+## Vaults / 凭证管理 / 验证MCP OAuth凭证有效性
+
+> 来源：[https://docs.volcengine.com/docs/82379/2555967?lang=zh](https://docs.volcengine.com/docs/82379/2555967?lang=zh)
+
+`POST https://ark.cn-beijing.volces.com/api/v3/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate`
+
+验证 MCP OAuth 凭证，返回验证状态、访问令牌刷新结果和 MCP 服务器初始化探测记录。凭证类型不是 mcp_oauth 时，status 为 unknown。
+
+## 鉴权
+
+本接口支持鉴权方式如下，详情请参见 [Base URL 及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication)。
+
+* API Key 鉴权，请在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面，获取长效 API Key。
+
+---
+
+## 请求参数
+
+### Path 参数
+
+**credential_id** `string` `必选`  |  凭证 ID
+
+要验证的凭证 ID。通过 [创建凭证](https://ark.volcengine.com/region:cn-beijing/docs/create-credential-api) 接口（`POST /vaults/{vault_id}/credentials`）返回，或通过 [查询凭证列表](https://ark.volcengine.com/region:cn-beijing/docs/list-credentials-api) 接口获取。
+
+**vault_id** `string` `必选`  |  保管库 ID
+
+凭证所属的保管库 ID。通过 [创建保管库](https://ark.volcengine.com/region:cn-beijing/docs/create-vault-api) 接口（`POST /vaults`）返回，或通过 [查询保管库列表](https://ark.volcengine.com/region:cn-beijing/docs/list-vaults-api) 接口（`GET /vaults`）获取。
+
+## 响应参数
+
+**credential_id** `string`  |  凭证 ID
+
+被验证的凭证 ID
+
+**has_refresh_token** `boolean`  |  是否配置 refresh_token
+
+凭证是否配置了可用的 `refresh_token`。
+
+**mcp_probe** `object`  |  MCP 探测
+
+MCP 服务器初始化探测的记录，包括请求方法 `initialize` 和 HTTP 响应。缺少 `mcp_server_url` 或访问令牌时，平台跳过探测，仍返回此对象。
+
+**http_response** `object`  |  HTTP 响应
+
+`mcp_probe.http_response`
+
+探测过程中收到的 HTTP 响应
+
+**body** `string`  |  响应体
+
+`mcp_probe.http_response.body`
+
+收到的 HTTP 响应体原文（可能被截断且已脱敏）。
+
+**body_truncated** `boolean`  |  是否截断
+
+`mcp_probe.http_response.body_truncated`
+
+响应体是否被截断
+
+**content_type** `string`  |  Content\-Type
+
+`mcp_probe.http_response.content_type`
+
+HTTP 响应的 Content\-Type
+
+**status_code** `integer`  |  HTTP 状态码
+
+`mcp_probe.http_response.status_code`
+
+MCP 探测或 OAuth 刷新请求收到的 HTTP 状态码。未收到 HTTP 响应时为 `0`。
+
+**method** `string`  |  MCP 方法
+
+`mcp_probe.method`
+
+被探测的 MCP 方法，当前为 `initialize`；跳过探测时为空字符串。
+
+**refresh** `object`  |  刷新结果
+
+本次凭证验证中访问令牌的刷新结果。未发起刷新请求时也返回此对象。
+
+**http_response** `object`  |  HTTP 响应
+
+`refresh.http_response`
+
+刷新过程中收到的 HTTP 响应
+
+**body** `string`  |  响应体
+
+`refresh.http_response.body`
+
+收到的 HTTP 响应体原文（可能被截断且已脱敏）。
+
+**body_truncated** `boolean`  |  是否截断
+
+`refresh.http_response.body_truncated`
+
+响应体是否被截断
+
+**content_type** `string`  |  Content\-Type
+
+`refresh.http_response.content_type`
+
+HTTP 响应的 Content\-Type
+
+**status_code** `integer`  |  HTTP 状态码
+
+`refresh.http_response.status_code`
+
+MCP 探测或 OAuth 刷新请求收到的 HTTP 状态码。未收到 HTTP 响应时为 `0`。
+
+**status** `string`  |  刷新状态
+
+`refresh.status`
+
+访问令牌刷新状态。`succeeded` 表示访问令牌已成功刷新，或凭证中已有刷新令牌但本次未触发刷新（平台未发送刷新请求）；`failed` 刷新失败；`connect_error` 临时性错误（网络错误、限流或 5xx）；`no_refresh_token` 凭证未配置 `refresh_token`。
+
+**status** `string`  |  验证状态
+
+验证结论。`valid` 表示凭证有效；`invalid` 表示凭证无效；`unknown` 表示无法判定（例如凭证不是 `mcp_oauth` 类型）。
+
+**type** `string`  |  对象类型
+
+对象类型，固定为 `vault_credential_validation`。
+
+**validated_at** `string`  |  验证时间
+
+凭证验证完成的时间，采用 RFC 3339 格式。
+
+**vault_id** `string`  |  保管库 ID
+
+凭证所属保管库 ID
 
 ---
 

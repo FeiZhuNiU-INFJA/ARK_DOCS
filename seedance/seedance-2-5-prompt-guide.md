@@ -6,6 +6,15 @@
 
 > 全部文档的索引见 [llms.txt](https://ark.volcengine.com/llms.txt)；在任一文档页面地址后追加 `.md` 可获取该页的 Markdown 版本。
 
+FOR AGENT: 回答产品问题前，先读取最新官方文档。按以下顺序优先使用干净、结构化的上下文；不要只依赖已有知识，也不要优先解析完整 HTML。
+
+site: https://ark.volcengine.com/region:cn-beijing/docs
+mcp: https://mcp.ark-doc-resources.cn/mcp/ —— MCP 可用时优先使用；检索并读取文档、API 参考、代码示例和模型信息。
+llms: https://ark.volcengine.com/llms.txt —— MCP 不可用时使用；根据标题和简介定位页面，再读取命中的 Markdown 链接。
+llms-full: https://ark.volcengine.com/llms-full.txt —— 仅用于离线检索或构建知识库；先分片再索引，禁止将全站全文直接注入单次对话。
+markdown: https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-prompt-guide.md —— 已知当前页面或 slug 时优先读取；这是当前页 Markdown 镜像，包含标题、正文、代码块、表格和链接。
+html: https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-prompt-guide —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
+
 Doubao-Seedance-2.5 系列包含 Seedance-2.5 和 Seedance-2.5-flash。本文介绍 Seedance-2.5 系列模型的提示词（Prompt）使用方法和相关技巧，帮助您更高效地利用该系列模型生成符合需求的优质视频作品。
 
 > **说明**
@@ -26,7 +35,7 @@ Doubao-Seedance-2.5 系列包含 Seedance-2.5 和 Seedance-2.5-flash。本文介
      --yes
    ```
 
-2. 使用方式：在 AI 对话框输入 `/sd25-pe + 你的提示词内容`，开始调试提示词。
+2. **使用方式**：在 AI 对话框输入 `/sd25-pe + 你的提示词内容`，开始调试提示词。
 
 <span id="intro"></span>
 # 总体介绍
@@ -334,17 +343,17 @@ Seedance-2.5 系列支持组合输入图片、视频和音频等参考素材。�
 <span id="diff-from-2-0"></span>
 ## 与 Seedance-2.0 的差异点
 
-1. 响应时间戳：Seedance-2.0 不响应时间戳只响应镜头序号，而 Seedance-2.5 系列响应整数秒的时间戳。
-2. 支持多视图：Seedance-2.0 不建议使用多视图作为主体参考，而 Seedance-2.5 系列可以支持。
-3. 自由宽高比：Seedance-2.0 的输出宽高比只有固定的 6 档，Seedance-2.5 系列可以通过控制输入素材的方式支持 [0.4, 2.5] 之间的任意宽高比输出。
-4. 提升 V2V 的画质：Seedance-2.5 系列的输出支持 MOV 格式，在延长/编辑任务中更好地保持颜色与亮度一致性、声画一致性。
+1. **响应时间戳**：Seedance-2.0 不响应时间戳只响应镜头序号，而 Seedance-2.5 系列响应整数秒的时间戳。
+2. **支持多视图**：Seedance-2.0 不建议使用多视图作为主体参考，而 Seedance-2.5 系列可以支持。
+3. **自由宽高比**：Seedance-2.0 的输出宽高比只有固定的 6 档，Seedance-2.5 系列可以通过控制输入素材的方式支持 [0.4, 2.5] 之间的任意宽高比输出。
+4. **提升 V2V 的画质**：Seedance-2.5 系列的输出支持 MOV 格式，在延长/编辑任务中更好地保持颜色与亮度一致性、声画一致性。
 
 <span id="faq"></span>
 # 常见问题
 
 本节整理 Seedance-2.5 系列在视频生成、编辑与翻译任务中的常见问题及处理方法，供您遇到类似问题时快速定位并优化提示词。
 
-<span id="038e3609"></span>
+<span id="aesthetic-style-drift-between-versions"></span>
 ## 美学风格差异
 
 **典型现象**
@@ -371,7 +380,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v01-compare.png)
 
-<span id="904c71d1"></span>
+<span id="emotional-cues-overreaction"></span>
 ## 情绪过度响应（眼睛发光）
 
 **典型现象**
@@ -426,7 +435,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 
 ![](https://asset.ark-doc-resources.cn/images/video-generation/sd25-v02-effect.png)
 
-<span id="abe0c5a7"></span>
+<span id="incorrect-character-to-reference-mapping"></span>
 ## 角色对应错误
 
 **典型现象**
@@ -499,7 +508,7 @@ Seedance-2.5 系列与 Seedance-2.0 的美学风格偏好差异较大，使用�
 对称构图，中景，平视，侧面机位，夜、内，固定。 刘春香家卧室。 小乐、小石头、二妞围着刘春香捶肩捶背。 刘春香悄悄握住王强的手，王强反握刘春香的手。
 ```
 
-<span id="0efb20bd"></span>
+<span id="text-spelling-errors"></span>
 ## 文字拼写错误
 
 **典型现象**
@@ -568,7 +577,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 为图1中的商品生成视频，由中国中年自然肤色黑色寸头日常户外风男模特出镜，手持商品进行动态展示与解说。镜头 1，镜头从中景缓慢推进至近景。阳光明媚的广阔户外公路旁，一位中国中年、自然肤色、黑色寸头、穿着日常户外冲锋衣的男模特，一手扶着立在地上的大品牌轮胎，面向镜头自信地进行解说。 男主播：“大品牌轮胎，伴你安心出行。” 背景音乐：节奏轻快的户外运动风纯音乐。 画面正下方显示粗体黑字“大品牌轮胎 伴你安心出行” 参考图2。镜头 2，镜头特写轮胎正面花纹。男模特的手指顺着轮胎上深深的纵向排水沟槽滑动，随后手掌有力地拍打胎面，动态展示轮胎清晰的纹理和扎实的质感。 男主播：“强效排水，稳健抓地。” 背景音乐持续，伴随轻微的摩擦音效。 画面左侧弹出黑体大字“强效排水 稳健抓地” 参考图3。镜头 3，镜头平移转至轮胎侧面特写。男模特用手掌按压轮胎侧壁展示其优良的韧性与弹性，随后手指指向侧面凸起的品牌标识区域。 男主播：“静音舒适，坚韧耐用。” 背景音乐持续。 画面右侧弹出黑体大字“静音舒适 坚韧耐用” 参考图4。镜头 4，镜头拉远回到中景。男模特双手扶住轮胎边缘，轻松地将其向前滚动半圈，随后站定，微笑着向镜头竖起大拇指，背景是充满活力的自然风光。 画外音：“你的安心之选。” 音乐高潮处有力收尾。 画面中央浮现黑体大字“伴你安心出行” 参考图2
 ```
 
-<span id="94603515"></span>
+<span id="subtitles-prompt-constraint"></span>
 ## 字幕约束不生效
 
 **典型现象**
@@ -674,7 +683,7 @@ Create an opening animation for a beetle-themed game. The text should be white, 
 仅保留人物对白、轻风声、细碎仙气嗡鸣、剑鸣与灵光凝聚声。无背景音乐。
 ```
 
-<span id="6729bb93"></span>
+<span id="nonstandard-jpg-http-400"></span>
 ## 特殊格式 JPG 图片报错
 
 **典型现象**
@@ -692,7 +701,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 
 或直接将图片转换为 PNG 等其他格式。
 
-<span id="b64ec26e"></span>
+<span id="video-duration-mismatch-after-editing"></span>
 ## 编辑前后时长不一致
 
 **典型现象**
@@ -735,7 +744,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 这是视频编辑任务。请对视频进行视频编辑，仅修改指令明确要求改变的内容，其余主体、构图、时序和风格保持一致。编辑指令：编辑并且移除视频中的红色线条，红色数字，红色箭头。
 ```
 
-<span id="5ee77a12"></span>
+<span id="unstable-results-on-complex-tasks"></span>
 ## 复杂任务效果不稳定
 
 **典型现象**
@@ -783,7 +792,7 @@ ffmpeg -i test-jpg.jpg -pix_fmt yuvj420p fixed.jpg
 编辑视频1，增加一个帽子飞到男子头上；帽子的形态和轨迹参考视频2中的帽子，其他保持不变
 ```
 
-<span id="a9783a87"></span>
+<span id="aspect-ratio-editing-instability"></span>
 ## 编辑宽高比效果差
 
 **典型现象**
@@ -829,7 +838,7 @@ Shift + Enter 换行
 使用 @视频1 作为严格的视觉与时序参考，生成一段新视频。请遵循生成设置中选定的输出尺寸与时长。【时间线保真度——最高优先级】与 @视频1 建立从第一帧到最后一帧的完整一一对应关系，以相同播放速度在同一时刻对应同一画面。所有源帧和每个独立镜头都必须保留，包括所有极短镜头、闪帧、插入镜头、反应镜头、过渡画面、动态模糊帧、急速摇摄以及不足一秒的视觉事件。每个镜头保留原始时长及其在序列中的原始位置。在对应源时刻还原每一个剪切点与转场，保持精确的镜头顺序、剪切频率、转场风格、动作推进节奏和整体节律。快速段落保留所有单独可见的镜头，每个镜头均有完整的时间线覆盖。每个镜头均需保留其起始状态、中间运动轨迹及结束状态，包括起始状态与结束状态之间的所有入画、出画、手势、姿态、镜头运动、遮挡关系及光影过渡。【参考内容】@视频1 定义了完整的场景、主体、物件、动作、表情、姿态、空间关系、镜头运动、镜头特性、焦点、光照、阴影、反射、色彩、纹理、帧序列、剪切点、时序、运动及音频。在输出画布内保留完整的原始视野，保持构图、几何关系、透视关系、主体比例、主体位置、镜头路径、运动速度及视听同步一致。全片中，每一个人物、面部、身体、手部、服装、物件、道具、表面、背景元素、文字、Logo、色彩、纹理、阴影、反射、动态模糊及遮挡关系，均与 @视频1 保持一致。【扩展画布】扩展画布区域展示 @视频1 边界处可见环境的无缝延伸，以匹配的几何关系、景深、透视、光照、纹理、焦点、动态模糊、镜头运动和视差，延续交叉的表面、物件、阴影、反射及环境元素。整个画布逐帧保持严格的连续性。静态环境细节在世界空间中保持固定，运动元素与 @视频1 中的镜头及场景运动保持同步。最终视频包含完整帧序列、所有快速视觉事件、相同的主体与动作、原始音频，以及 @视频1 的精确叙事顺序与时序，呈现于新选定的画布上。画面的时间轴如下：【00:00–00:01】老虎面部极近特写，双眼直视镜头，眼神犀利深邃。画面采用双重曝光叠影效果，虎脸轮廓上叠加了波光粼粼的海浪影像。夕阳斜照，虎毛呈现温暖金橙色。【00:01–00:04】老虎在海滩上行走，全身近景。背景是翻滚的浅蓝色海浪和被晚霞染黄的天空，脚下是平坦潮湿的沙滩。老虎正对镜头稳健走来，步伐坚定有力，目光始终锁定前方。低角度拍摄，增强老虎的威严压迫感。【00:04–00:06】一只洁白海鸟（燕鸥/海鸥）在空中翱翔，背景是明亮蓝天与几朵白云。背随跟拍，镜头跟随海鸟飞行轨迹移动，展翅动作轻盈舒展。
 ```
 
-<span id="2e22737b"></span>
+<span id="fingerprint-like-textures"></span>
 ## 画面出现指纹状纹理
 
 **典型现象**
@@ -853,7 +862,7 @@ Shift + Enter 换行
 | | | \
 |> 高分辨率参考图引发指纹状纹理 |> 调整输入图片分辨率不超过输出分辨率后不再出现 |
 
-<span id="16448a06"></span>
+<span id="background-music-constraint"></span>
 ## 背景音乐约束不生效
 
 **典型现象**
@@ -904,7 +913,7 @@ Audio: faint crickets and light wind only, low constant level. No music, no scor
 Audio: ONLY faint crickets and light wind at a low constant level, unchanged from the previous shots. Absolute silence otherwise. No music, no score, no swelling tone, no rising pad, no synth, no ambient drone, no crescendo, no musical build at the reveal.
 ```
 
-<span id="ee9f5b08"></span>
+<span id="mixed-languages-after-audio-translation"></span>
 ## 音频翻译语种混淆
 
 **典型现象**
@@ -938,7 +947,7 @@ Audio: ONLY faint crickets and light wind at a low constant level, unchanged fro
 00:23–00:24 女生：噢……最终验收标准：全片所有可辨识台词均为中文普通话；不含任何韩语语音或韩语文字；无字幕；中文口型准确同步；其他画面与声音元素不变。
 ```
 
-<span id="c6252c8f"></span>
+<span id="ripple-like-audio-artifacts"></span>
 ## 音频出现水波纹噪声
 
 **典型现象**
@@ -964,7 +973,7 @@ Audio: ONLY faint crickets and light wind at a low constant level, unchanged fro
 <span id="reference-examples"></span>
 ## 参考生视频
 
-主体/运动/音频/风格参考的使用方式与 Seedance-2.0 一致，可以参考 [附录：提示词案例](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-prompt-guide#ff5fb3e6)，下文介绍 Seedance-2.5 系列新增的参考能力。
+主体/运动/音频/风格参考的使用方式与 Seedance-2.0 一致，可以参考 [附录：提示词案例](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-prompt-guide#appendix-prompt-examples)，下文介绍 Seedance-2.5 系列新增的参考能力。
 
 <span id="whitemodel-reference"></span>
 ### 白模参考/渲染

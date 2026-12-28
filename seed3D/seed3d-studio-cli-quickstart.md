@@ -64,6 +64,7 @@ Seed3D Studio 支持生成图片、构建 3D 模型和管理生成资产。可�
 |查看模型、开通整组模型或为单个模型绑定已有接入点 |`models list`、`models activate`、`models bind` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
 |搜索、重命名或删除自己的项目 |`project list`、`project rename`、`project delete` |[项目管理](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#project-management) |
 |从文字或参考图生成图片 |`image submit` |[图片生成示例](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#image-submit) |
+|从一张参考图生成六张视角图 |`image multiview submit` |[六视图示例](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#image-multiview-submit) |
 |从单张图片生成 3D 模型，或用同一物体的多个视角生成 Seed3D\-3.0 模型 |`3d submit` |[单图和多视角输入示例](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets#3d-submit) |
 |批量提交图片、3D 或 SimReady |`batch submit` |[批量提交](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-batch) |
 |查询生成任务 |`task list`、`task show` |[生成与资产](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) |
@@ -86,4 +87,4 @@ Seed3D Studio 支持生成图片、构建 3D 模型和管理生成资产。可�
 
 * Studio 命令不支持 `--direct` 或 `--dry-run`。TOS 上传的 `--dry-run` 用于查看本地上传计划。
 
-* 生成结果通过 `asset download` 下载，SimReady 结果通过 `simready artifact download` 下载。下载路径的父目录必须已存在，目标文件不能已存在。
+* 生成结果通过 `asset download` 下载。公网 CLI `0.1.16`（待发布）中，模型可加 `--format glb|fbx|obj|usdz|stl` 选择格式，OBJ 返回 ZIP 包；参数和示例见 [生成与资产指南](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-studio-cli-generation-and-assets) 中的 `asset download`。SimReady 结果通过 `simready artifact download` 下载。下载路径的父目录必须已存在，目标文件不能已存在。

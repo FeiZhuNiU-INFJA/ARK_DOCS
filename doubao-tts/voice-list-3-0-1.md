@@ -8,7 +8,7 @@
 
 1. 下列音色中，中文音色亦具备英文能力，但英文场景下更推荐使用英文音色
 
-2. 历史TTS 1.0&TTS 2.0音色列表请参阅[音色列表](https://docs.volcengine.com/docs/6561/1257544?lang=zh)
+2. 历史TTS 1.0&TTS 2.0音色列表请参阅[音色列表](https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh)
 
 ## 通用场景
 
