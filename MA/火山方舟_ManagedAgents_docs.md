@@ -86,7 +86,7 @@
 
 ## 基本概念
 
-方舟 Managed Agents 围绕以下四个概念构建：
+方舟 Managed Agents 围绕以下核心概念构建：
 
 | 概念            | 描述                                                                                                                                                            |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,6 +94,9 @@
 | **Environment** | Session 运行的环境配置，包含网络、预装依赖包、环境变量与产物存储。通过 `environment_id` 引用                                                                    |
 | **Session**     | 在 Environment 中运行的 Agent 实例，用于执行一次具体任务。上下文、文件、状态相互隔离，同一 Agent 可发起多个并行 Session                                         |
 | **Events**      | 应用与 Agent 之间交换的原子消息，涵盖用户消息、思考、工具调用、工具结果与状态更新。以只增不删的方式在服务端持久化，支持实时订阅或事后回放                       |
+| **Skills**      | 可复用的能力包，用于给 Agent 补充领域知识、操作流程和最佳实践                                                                                                   |
+| **Tools**       | Agent 可调用的执行能力，包括基础工具集、多模态工具、MCP 工具和自定义工具                                                                                        |
+| **MCP**         | 用于把第三方系统的工具与数据源接入 Agent 的协议，通过 MCP Server 声明外部工具                                                                                   |
 
 ## 核心优势
 
@@ -116,19 +119,19 @@
 
 - **模型与系统提示词**：字段保持不变，仅位置调整至 Agent 定义中。
 
-- **自定义工具**：仍以 JSON Schema 声明 `input_schema`；执行方式调整为：由用户客户端订阅 `agent.custom_tool_use` 事件后自行执行。
+- **自定义工具**：仍以 JSON Schema 声明 `input_schema`；执行方式调整为：由用户客户端订阅 `agent.custom_tool_use` 事件后自行执行，执行完成后通过 `user.custom_tool_result` 事件将结果回传至 Session。
 
 - **上下文注入**：仍可通过系统提示词、Skills、上传文件等方式注入。
 
-- **中断与引导**：可随时向 Session 发送额外用户事件以调整方向，或直接中断本轮执行。
+- **中断与引导**：可随时向 Session 发送额外用户事件以调整方向，或发送 `user.interrupt` 事件中断本轮执行。
 
 #### 何时仍应选择模型 API
 
-若目标 **恰在于自定义 Agent 循环本身**：例如探索新的推理策略、构建自研 Agent 框架、或需对每一步 `tool_use` 进行特殊改写：则模型 API 更为合适。Managed Agents 面向的是「直接获取可运行的 Agent」，而非「构建 Agent 引擎」。
+若目标 **恰在于自定义 Agent 循环本身**，例如探索新的推理策略、构建自研 Agent 框架，或需对每一步 `tool_use` 进行特殊改写，则模型 API 更为合适。Managed Agents 面向的是「直接获取可运行的 Agent」，而非「构建 Agent 引擎」。
 
 ### 与开源 Agent 对比
 
-主流开源 Agent Runtime（LangChain、OpenCode 等）解决了「能够运行」的问题，但要实现「稳定、高效、具备业务价值」的运行仍需大量投入。方舟并非「在开源框架之上叠加一层豆包适配」，而是 **自底向上自研 AgentLoop 调度内核，并与豆包大模型的原生能力进行深度双向优化**：相当于为模型配备一套量身定制的操作系统，而非在通用硬件上粗放运行。
+主流开源 Agent Runtime（LangChain、OpenCode 等）解决了「能够运行」的问题，但要实现「稳定、高效、具备业务价值」的运行仍需大量投入。方舟并非「在开源框架之上叠加一层豆包适配」，而是 **自底向上自研 AgentLoop 调度内核，并与豆包大模型的原生能力进行深度双向优化**。
 
 | 对比维度         | 方舟 Managed Agents（原生 AgentLoop）        | 开源 Agent Runtime                           |
 | ---------------- | -------------------------------------------- | -------------------------------------------- |
@@ -150,7 +153,7 @@
 
 - **最少的基础设施**：无需自建 Agent 循环、沙箱与工具执行层。
 
-- **弹性调用**：调用量波峰波谷显著，期望按用量计费而非常驻资源。
+- **弹性调用**：业务调用量波峰波谷差异显著，期望按实际用量计费，无需为常驻闲置资源付费。
 
 在上述特征之上，以下为已验证 PMF 的典型业务场景：
 
@@ -167,7 +170,7 @@
 
 ## 工作流程
 
-方舟 Managed Agents 从创建到接入业务，通常经历以下 5 个步骤：
+方舟 Managed Agents 从创建到接入业务，通常经历以下 5 个步骤。其中前 4 步即可跑通你的第一个 Agent，第 5 步是运行中的引导或中断：
 
 1. **创建 Agent**：在控制台或通过 API 定义模型、系统提示词与 Skills / Tools / MCPs，获得稳定的 `agent_id`，可在多个 Session 中通过 ID 复用。
 
@@ -177,7 +180,7 @@
 
 4. **发送事件并流式接收响应**：将用户消息作为事件发送至 Session，Agent 自主执行工具并通过 SSE（server\-sent events）流式返回结果，事件历史由服务端持久化保存，支持完整获取。
 
-5. **引导或中断**：Agent 执行过程中，可随时发送额外用户事件以引导其调整方向，或直接中断本轮执行。
+5. **引导或中断**：Agent 执行过程中，可随时发送额外用户事件以引导其调整方向，或发送 `user.interrupt` 事件中断本轮执行。
 
 上手方式提供以下两种路径：
 
@@ -430,7 +433,7 @@ Agent finished.
 
 ## 完整脚本
 
-将上面 4 步合并为一个可直接运行的脚本，开头加 `set -euo pipefail`，任一步失败立即终止。
+将上面 4 步合并为一个可直接运行的脚本，开头加 `set -euo pipefail`，任一步失败立即终止。脚本不会删除本次创建的 Agent、Environment 和 Session。
 
 **用法：**
 
@@ -589,6 +592,12 @@ trap - EXIT
 
 ### SDK 完整示例
 
+SDK 示例与上方的 cURL 完整脚本一致，运行结束后会保留本次创建的 Session、Environment 和 Agent，便于在控制台查看结果或继续复用。
+
+需要清理时，按 Session、Agent、Environment 的顺序删除，删除前确认资源不再需要。删除 Session 会永久移除 Session 记录、所有事件和内置沙箱；删除 Agent 或 Environment 后无法恢复。
+
+删除影响详情参见 [数据保留与删除影响](https://ark.volcengine.com/region:cn-beijing/docs/manage-session#checkpoint-retention)。
+
 **Python**
 
 ```Python
@@ -625,59 +634,54 @@ session = client.sessions.create(
     title="Quickstart session",
 )
 
-try:
-    stream_url = "https://ark.cn-beijing.volces.com/api/v3/sessions/{}/events/stream".format(session.id)
-    stream_headers = {
-        "Authorization": "Bearer {}".format(os.environ["ARK_API_KEY"]),
-        "Accept": "text/event-stream",
-    }
-    with httpx.stream(
-        "GET", stream_url, headers=stream_headers, timeout=None
-    ) as response:
-        response.raise_for_status()
-        lines = response.iter_lines()
-        for line in lines:
-            if line == ": ready":
-                break
-        else:
-            raise RuntimeError("SSE stream closed before it was ready.")
+stream_url = "https://ark.cn-beijing.volces.com/api/v3/sessions/{}/events/stream".format(session.id)
+stream_headers = {
+    "Authorization": "Bearer {}".format(os.environ["ARK_API_KEY"]),
+    "Accept": "text/event-stream",
+}
+with httpx.stream(
+    "GET", stream_url, headers=stream_headers, timeout=None
+) as response:
+    response.raise_for_status()
+    lines = response.iter_lines()
+    for line in lines:
+        if line == ": ready":
+            break
+    else:
+        raise RuntimeError("SSE stream closed before it was ready.")
 
-        client.sessions.events.send(
-            session.id,
-            events=[
-                {
-                    "type": "user.message",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": "用 Python 输出前 20 个斐波那契数。",
-                        }
-                    ],
-                }
-            ],
-        )
+    client.sessions.events.send(
+        session.id,
+        events=[
+            {
+                "type": "user.message",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "用 Python 输出前 20 个斐波那契数。",
+                    }
+                ],
+            }
+        ],
+    )
 
-        agent_finished = False
-        for line in lines:
-            if not line.startswith("data:"):
-                continue
-            data = line.removeprefix("data:").strip()
-            if not data:
-                continue
-            event = json.loads(data)
-            print(event)
-            if event["type"] in {
-                "session.status_idle",
-                "session.status_terminated",
-            }:
-                agent_finished = True
-                break
-        if not agent_finished:
-            raise RuntimeError("SSE stream closed before the Agent finished.")
-finally:
-    client.sessions.delete(session.id)
-    client.environments.delete(environment.id)
-    client.agents.delete(agent.id)
+    agent_finished = False
+    for line in lines:
+        if not line.startswith("data:"):
+            continue
+        data = line.removeprefix("data:").strip()
+        if not data:
+            continue
+        event = json.loads(data)
+        print(event)
+        if event["type"] in {
+            "session.status_idle",
+            "session.status_terminated",
+        }:
+            agent_finished = True
+            break
+    if not agent_finished:
+        raise RuntimeError("SSE stream closed before the Agent finished.")
 ```
 
 **Go**
@@ -736,9 +740,6 @@ func main() {
     if err != nil {
         panic(err)
     }
-    defer client.DeleteAgent(ctx, agent.ID)
-    defer client.DeleteEnvironment(ctx, environment.ID)
-    defer client.DeleteSession(ctx, session.ID)
 
     content := sessionmodel.ManagedAgentsMessageContentBlock{
         OneOf: sessionmodel.NewManagedAgentsTextBlockManagedAgentsMessageContentBlockSum(
@@ -889,7 +890,7 @@ public class ManagedAgentsQuickStart {
                     }
                     String data = line.substring(5).trim();
                     System.out.println(data);
-                    // 用顶层 type 字段判定终态，避免子串匹配误命中 Agent 回复文本
+                    // Match the top-level type field to detect terminal states and avoid matching Agent reply text by substring
                     if (data.contains("\"type\":\"session.status_idle\"")
                             || data.contains("\"type\":\"session.status_terminated\"")) {
                         agentFinished = true;
@@ -902,9 +903,6 @@ public class ManagedAgentsQuickStart {
                 }
             }
         } finally {
-            service.deleteSession(session.getId());
-            service.deleteEnvironment(environment.getId());
-            service.deleteAgent(agent.getId());
             service.shutdownExecutor();
         }
     }
@@ -1882,7 +1880,7 @@ Skills 是可复用的能力包，用于给 Agent 补充领域知识、操作流
 
 - 所有文件必须位于同一个顶层目录，且该目录下必须直接包含且仅包含 **1 个** `SKILL.md`。
 
-ZIP 包推荐使用统一顶层目录，`SKILL.md` 放在顶层目录的直接子级：
+ZIP 包使用统一顶层目录，`SKILL.md` 放在顶层目录的直接子级：
 
 ```text
 basic_math.zip
@@ -1949,7 +1947,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/skills \
 
 创建新版本与首次上传使用不同的接口，但上传方式和 Skill 包规则相同：既可以按文件上传，也可以上传 ZIP 文件，并沿用上文的目录结构与大小限制。
 
-创建成功后，请保存响应中的 `version`（服务端在当前最大版本号的基础上加 1）。该技能的 `latest_version`、`name` 和 `description` 会同步更新为新版本内容；在 Agent 的 `skills` 中引用该 Skill 时，可以用 `version` 指定要使用的版本。
+创建成功后，请保存响应中的 `version`（服务端在当前最大版本号的基础上加 1）。该技能的 `latest_version`、`name` 和 `description` 会同步更新为新版本内容，其中 `name` 和 `description` 取自新版本 `SKILL.md` 的 YAML frontmatter；`display_title` 省略时使用 `SKILL.md` 中的 `name`。在 Agent 的 `skills` 中引用该 Skill 时，可以用 `version` 指定要使用的版本。
 
 Skill 更新后，已有 Session 不会自动使用新版本。已有 Session 使用创建时冻结的 Agent 版本和 Skill 版本；要让已有 Session 使用新 Skill，先调用 [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api) 更新 Agent 生成新版本，再通过 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api) 升级 Session。
 
@@ -1961,7 +1959,7 @@ Skill 更新后，已有 Session 不会自动使用新版本。已有 Session �
 
 - **Ark 预置**：从 Ark 预置选择后，把对应 Skill ID 写入 `skills`，`type` 使用 `ark`。
 
-- **自定义 Skills**：先调用 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 上传，拿到 `skill_id` 后再写入 `skills`。如果需要指定自定义 Skill 的版本，请显式传入 `version`，否则通常使用默认版本。
+- **自定义 Skills**：先调用 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 上传，拿到 `skill_id` 后再写入 `skills`。如果需要指定自定义 Skill 的版本，请显式传入 `version`；不指定 `version` 时使用该 Skill 的 `latest_version`。
 
 > **说明**
 
@@ -1991,11 +1989,11 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
     "skills": [
       {
         "type": "skill_hub",
-        "skill_id": "<SKILL_ID_1>"
+        "skill_id": "<SKILL_HUB_SKILL_ID>"
       },
       {
         "type": "custom",
-        "skill_id": "<SKILL_ID_2>",
+        "skill_id": "<CUSTOM_SKILL_ID>",
         "version": "1"
       }
     ]
@@ -2004,9 +2002,65 @@ curl https://ark.cn-beijing.volces.com/api/v3/agents \
 
 其中：
 
-- `s-yepozmp9tsf2adf*****` 表示你从 [SkillHub 页面](https://console.volcengine.com/skillhub) 查到的社区精选 Skill ID。
+- `<SKILL_HUB_SKILL_ID>` 表示你从 [SkillHub 页面](https://console.volcengine.com/skillhub) 查到的社区精选 Skill ID。
 
-- `skill-yyyyMMddHHmmss-a1b2****e5` 表示 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 返回的自定义 Skill ID。
+- `<CUSTOM_SKILL_ID>` 表示 [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api) 返回的自定义 Skill ID。
+
+## 管理 Skill 和版本
+
+创建或使用 Skill 后，可以按需盘点 Skill 库、查看历史版本、下载版本内容，或清理不再需要的版本和 Skill。
+
+### 盘点 Skill 库
+
+调用 [查询技能列表](https://ark.volcengine.com/region:cn-beijing/docs/list-skills-api) 查询当前账号的自定义 Skill 和平台预置 Skill。可通过 `source` 指定查询范围：`custom` 返回当前账号的自定义 Skill，`ark` 返回平台预置 Skill，省略时返回两类。该接口不支持查询 Skill Hub 技能。
+
+需要查看单个 Skill 的详情（例如 `latest_version`）时，调用 [查询技能详情](https://ark.volcengine.com/region:cn-beijing/docs/get-skill-api)。
+
+### 查看 Skill 版本
+
+调用 [查询技能的版本列表](https://ark.volcengine.com/region:cn-beijing/docs/list-skill-versions-api)（`GET /api/v3/skills/{skill_id}/versions`）查询指定 Skill 的历史版本，结果按创建时间倒序排列。请求支持以下查询参数：
+
+- `limit`：每页返回的版本数量，默认 20，取值范围 1～100。
+
+- `page`：首次请求省略；后续请求将上一页响应中的 `next_page` 原样传入。
+
+响应中的 `data` 包含每个版本的 `id`、`skill_id`、`version`、`display_title`、`description`、`type` 和 `created_at` 等字段，`has_more` 表示是否还有下一页。`version` 用于查询、下载或删除指定版本；`latest_version` 只表示最新版本号，不能代替历史版本列表。
+
+例如，查询 `basic_math` 的版本列表，返回结果类似：
+
+```json
+{
+  "data": [
+    {
+      "id": "skillver-yyyyMMddHHmmss-a1b2****2c",
+      "type": "skill_version",
+      "skill_id": "skill-yyyyMMddHHmmss-a1b2****2c",
+      "version": "2",
+      "display_title": "basic-math",
+      "description": "Perform basic arithmetic operations.",
+      "created_at": "2026-09-22T10:25:10Z"
+    },
+    {
+      "id": "skillver-yyyyMMddHHmmss-c3d4****5e",
+      "type": "skill_version",
+      "skill_id": "skill-yyyyMMddHHmmss-a1b2****2c",
+      "version": "1",
+      "display_title": "basic-math",
+      "description": "Perform basic arithmetic operations.",
+      "created_at": "2026-09-20T10:15:00Z"
+    }
+  ],
+  "has_more": false
+}
+```
+
+需要查看某个版本的详情（不返回技能文件内容）时，调用 [查询指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/get-skill-version-api)；需要获取该版本的 ZIP 包下载地址时，调用 [下载指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/download-skill-version-content-api)。
+
+### 清理版本和 Skill
+
+删除指定版本和删除 Skill 仅适用于自定义 Skill，删除操作不可恢复。清理不再需要的版本时调用 [删除指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/delete-skill-version-api)；清理整个 Skill 时调用 [删除技能](https://ark.volcengine.com/region:cn-beijing/docs/delete-skill-api)。
+
+Skill 与版本是独立资源，删除版本不会删除 Skill 本身。删除最新版本前，如果该 Skill 还有其他版本，必须先删除其他版本，否则接口返回 HTTP 400 `InvalidAction`。删除 Skill 前，必须先删除该 Skill 的全部版本，否则接口返回 HTTP 400 `InvalidAction`；同时需要从引用该 Skill 的 Agent 中移除对应配置，否则相关 Agent 后续创建的 Session 可能运行失败。
 
 ## 使用建议
 
@@ -2886,7 +2940,7 @@ Managed Agents 的运行方式分云托管和自托管两种：本页只介绍�
 
 - 多个 Session 可以引用同一个环境配置，但每个 Session 都会启动独立的内置沙箱，文件系统状态彼此隔离。
 
-- 自定义环境更新后原地生效，不做版本化管理；频繁更新时建议在业务侧记录变更，以便追溯某个 Session 使用的是哪一版配置。预置环境有版本号，创建沙箱实例时可固定版本。
+- 自定义环境更新后原地生效，不做版本化管理；更新后的配置只对后续新建或升级的 Session 生效。频繁更新时建议在业务侧记录变更，以便追溯某个 Session 使用的是哪一版配置。预置环境有版本号，创建沙箱实例时可固定版本。
 
 - 更新或归档自定义环境后，已有 Session 继续使用创建时保存的配置；归档后不能再用它创建新 Session。
 
@@ -3122,7 +3176,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 - 直接调用 Files API 并传入 `tos[prefix]` 时，不会追加 Environment ID 或 Session ID，但 Files API 仍会在该前缀下生成服务侧处理目录。
 
-以下示例演示创建带产物存储的 Environment，以及为后续 Session 更新存储位置：
+更新 Environment 的 `config.tos` 时，传入的配置会整体替换现有配置，必须同时提供 `bucket` 和 `prefix`；当前接口不支持清空已配置的 `tos`。以下示例演示创建带产物存储的 Environment，以及为后续 Session 更新存储位置：
 
 ```Bash
 # Create an environment that stores outputs in your TOS bucket.
@@ -3204,7 +3258,7 @@ curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRON
 
 > **说明**
 
-> 出网策略为 `limited` 或 `denied_hosts` 的环境不支持预构建：自动构建会被跳过，手动构建返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`（`denied_hosts` 返回 `DeniedHostsNetworkSnapshotUnsupported`）。加入 `allowed_hosts` 或开启 `allow_package_managers` 不能改变该限制。
+> 出网策略为 `limited` 的环境不支持预构建：自动构建会被跳过，手动构建返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。加入 `allowed_hosts` 或开启 `allow_package_managers` 不能改变该限制。
 
 ## 使用环境配置
 
@@ -3304,7 +3358,9 @@ curl -sS --fail-with-body -X DELETE \
 
 更新 Environment 时，可以修改名称、描述和运行配置。字段规则和生效范围，详情请参见 [更新环境](https://ark.volcengine.com/region:cn-beijing/docs/update-environment-api)。
 
-不再希望新 Session 使用某个 Environment，但仍需保留配置供查询时，选择 [归档环境](https://ark.volcengine.com/region:cn-beijing/docs/archive-environment-api)；确定不再保留 Environment 时，先删除所有关联 Session，再 [删除环境](https://ark.volcengine.com/region:cn-beijing/docs/delete-environment-api)。
+不再希望新 Session 使用某个 Environment，但仍需保留配置供查询时，选择 [归档环境](https://ark.volcengine.com/region:cn-beijing/docs/archive-environment-api)。
+
+确定不再保留 Environment 时，先删除所有关联 Session（包括 `status` 为 `terminated` 或已归档的 Session），再 [删除环境](https://ark.volcengine.com/region:cn-beijing/docs/delete-environment-api)。Environment 仍有关联的未删除 Session 时，删除请求返回 HTTP 400 `InvalidAction`；删除操作不可撤销。
 
 归档只改变 Environment 配置的可用性，不会迁移或备份云沙箱、方舟公共 TOS 中的临时产物，以及你自己的 TOS Bucket 中的对象。已有 Session 继续使用创建时保存的环境配置。
 
@@ -4147,7 +4203,7 @@ curl -sS --fail-with-body \
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Environment**    | Agent 运行时配置，`type` 为 `self_hosted` 时表示自托管环境                                                                                      |
 | **Worker**         | 企业部署的进程，轮询 Work Queue，并在企业 Sandbox 中执行主 Agent 的 `bash`、`read`、`write`、`edit`、`glob` 和 `grep`                           |
-| **Work Item**      | 方舟为需要工具执行的 Session 生成的任务项，Work ID 与 Session ID 一致                                                                           |
+| **Work Item**      | 自托管环境中，方舟为需要工具执行的 Session 生成的任务项，Work ID 与 Session ID 一致                                                             |
 | **Worker 实例 ID** | 标识认领和执行 Work 的 Worker 实例。Ack 与 Heartbeat 使用同一个非空 ID 时，原 Worker 可以恢复因心跳租约到期而停止的 Work                        |
 | **API Key**        | Worker 和业务应用调用方舟接口时使用的鉴权凭证。Worker 使用的 API Key 权限取决于所属账号、项目和凭证策略，不会自动限制为只能访问某个 Environment |
 
@@ -4335,13 +4391,13 @@ python -m pip install --upgrade arkruntime
 <dependency>
   <groupId>com.volcengine</groupId>
   <artifactId>ark-runtime</artifactId>
-  <version><VERSION></version>
+  <version>VERSION</version>
 </dependency>
 ```
 
 > **说明**
 
-> 从 [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) 获取最新稳定版本，并将 `<VERSION>` 替换为该版本号。Self\-hosted Worker 从 Ark Runtime Java SDK 0.5.0 开始提供；如果提示 `package com.volcengine.ark.runtime.selfhosted does not exist`，请确认版本不低于 0.5.0。
+> 从 [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) 获取最新稳定版本，并将 `VERSION` 替换为该版本号。Self\-hosted Worker 从 Ark Runtime Java SDK 0.5.0 开始提供；如果提示 `package com.volcengine.ark.runtime.selfhosted does not exist`，请确认版本不低于 0.5.0。
 
 检查以下条件：
 
@@ -6535,7 +6591,7 @@ Session 创建后，你可以查询状态、筛选列表、更新标题和标签
 
 - Session 初始化或资源恢复失败后，状态从 `initializing` 变为 `failed`。
 
-- 部分 `failed` 状态可由平台自动恢复为 `running`（例如运行租约恢复）。恢复前不要删除或归档 Session；如果长时间保持 `failed`，可以新建 Session。
+- 部分 `failed` 状态可由平台自动恢复为 `running`。恢复前不要删除或归档 Session；如果长时间保持 `failed`，可以新建 Session。
 
 - 收到 `user.message` 或 `user.tool_confirmation` 等用户事件后，状态从 `idle` 变为 `running`。
 
@@ -6661,7 +6717,7 @@ curl "https://ark.cn-beijing.volces.com/api/v3/sessions?agent_id=agent-202607011
 | 修改标题或标签                     | [更新 Session 标题和标签](https://ark.volcengine.com/region:cn-beijing/docs/update-session-api) | 不改变 Session 的运行状态                         |
 | 修改 Agent 或 Environment 运行配置 | [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api)               | 先从 `idle` 变为 `upgrading`，结束后恢复为 `idle` |
 
-升级接口保持原 `session_id` 不变，也不支持换绑其他 Agent 或 Environment。发起升级前，Session 必须处于 `idle`，并且上一轮任务以 `end_turn` 或 `retries_exhausted` 结束。接口返回 `upgrading` 后，轮询 `GET /sessions/{session_id}`；状态恢复为 `idle` 表示升级流程已结束。
+升级接口保持原 `session_id` 不变，也不支持换绑其他 Agent 或 Environment。发起升级前，Session 必须处于 `idle`，并且上一轮任务以 `end_turn`（正常结束）或 `retries_exhausted`（重试次数耗尽）结束。接口返回 `upgrading` 后，轮询 `GET /sessions/{session_id}`；状态恢复为 `idle` 表示升级流程已结束。
 
 > **说明**
 
@@ -6671,9 +6727,15 @@ curl "https://ark.cn-beijing.volces.com/api/v3/sessions?agent_id=agent-202607011
 
 任务已经结束，需要释放运行资源但仍要保留 Session 配置和历史记录供查询时，调用 [归档会话](https://ark.volcengine.com/region:cn-beijing/docs/archive-session-api)。
 
-归档前，确保 Session 处于 `idle`。如果 Session 正在运行，先发送中断事件，并等待当前任务结束。即使 Session 已经空闲，服务端检测到状态为 `queued`（排队中）或 `running`（运行中）的工具任务时，也会拒绝归档；请等待工具任务结束或取消工具任务后重试。
+归档前，确保 Session 处于 `idle`。如果 Session 正在运行，先发送中断事件，并等待当前任务结束。即使 Session 已经处于 `idle` 状态，若服务端检测到当前 Session 下存在状态为 `queued`（排队中）或 `running`（运行中）的未完成工具任务，也会拒绝归档；请等待工具任务结束或取消工具任务后重试。
 
-如果 Session 绑定了独立沙箱实例，归档时须在请求体的 `sandbox.sandbox_id` 中传入当前绑定的实例 ID。归档只终止 Session 的运行，不删除实例、实例文件系统或实例级 TOS 挂载。以下示例适用于未绑定独立沙箱实例的 Session。资源归属详见 [多个 Session 共用实例时的资源边界](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#shared-sandbox-resource-boundaries)。
+如果 Session 绑定了独立沙箱实例，归档时须在请求体的 `sandbox.sandbox_id` 中传入当前绑定的实例 ID。请求体示例：
+
+```json
+{ "sandbox": { "sandbox_id": "sbi-example" } }
+```
+
+归档只终止 Session 的运行，不删除实例、实例文件系统或实例级 TOS 挂载。以下示例适用于未绑定独立沙箱实例的 Session。资源归属详见 [多个 Session 共用实例时的资源边界](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#shared-sandbox-resource-boundaries)。
 
 ```Bash
 curl -sS --fail-with-body \
@@ -9486,9 +9548,9 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/sessions/$SO
 
 - **`agent`**（object，可选）：智能体配置覆写。仅支持覆写 `model` 字段（`model`、`speed`、`thinking`、`reasoning_effort`、`service_tier`）；传入 `system`、`tools`、`base_agent_runtime` 等非模型字段返回 400。
 
-- **`environment_id`**（string，可选）：直接使用已有的 Environment ID。与 `environment` 二选一。
+- **`environment_id`**（string，可选）：直接使用已有的 Environment ID。允许与 `environment` 同时提供；同时提供时，`environment.id` 必须与 `environment_id` 相同。
 
-- **`environment`**（object，可选）：Environment 覆写配置，以 `id` 为基础覆写运行参数。与 `environment_id` 二选一。
+- **`environment`**（object，可选）：Environment 覆写配置，以 `id` 为基础覆写运行参数。允许与 `environment_id` 同时提供；同时提供时，`environment.id` 必须与 `environment_id` 相同。
 
 - **`initial_events`**（array，可选）：分叉后立即发送的初始事件列表，仅支持 `user.message`，最多 50 条。
 
@@ -9533,7 +9595,7 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/sessions/$SO
 
 本文介绍如何在方舟 Managed Agents 中上传和挂载输入文件、在 Session 运行时管理文件资源，以及查询 Agent 生成的产物。
 
-Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengine.com/region:cn-beijing/docs/file-api) 或 [TOS 对象存储](https://www.volcengine.com/docs/torch-object-storage/what-is-tos?lang=zh) 上传的文件，再将文件作为 Session 资源挂载到沙箱环境目录中。Agent 可以读取这些输入文件，并将最终产物写入 `/mnt/session/outputs/`。
+Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengine.com/region:cn-beijing/docs/file-api) 或 [TOS 对象存储](https://www.volcengine.com/docs/6349/74820?lang=zh) 上传的文件，再将文件作为 Session 资源挂载到沙箱环境目录中。Agent 可以读取这些输入文件，并将最终产物写入 `/mnt/session/outputs/`。
 
 > **说明**
 
@@ -9566,49 +9628,49 @@ Managed Agents 支持挂载通过 [文件输入(Files API)](https://ark.volcengi
 
 - **使用 TOS 上传**：
 
-  以下示例使用 TOS Python SDK 上传本地文件，更多使用方式，请参考 [TOS 官方文档](https://www.volcengine.com/docs/torch-object-storage/what-is-tos?lang=zh) 。
+  以下示例使用 TOS Python SDK 上传本地文件，更多使用方式，请参考 [TOS 官方文档](https://www.volcengine.com/docs/6349/74820?lang=zh) 。
 
-  ```python
-  import os
-  import tos
+```python
+import os
+import tos
 
-  ak = os.getenv("TOS_ACCESS_KEY")
-  sk = os.getenv("TOS_SECRET_KEY")
+ak = os.getenv("TOS_ACCESS_KEY")
+sk = os.getenv("TOS_SECRET_KEY")
 
-  endpoint = "tos-cn-beijing.volces.com"
-  region = "cn-beijing"
+endpoint = "tos-cn-beijing.volces.com"
+region = "cn-beijing"
 
-  bucket_name = "<BUCKET_NAME>"
-  object_key = "<OBJECT_KEY>"   # The path of the uploaded file. For example: agent-files/skill.md
-  file_name = "/path/of/your/file"  # Local file path
+bucket_name = "<BUCKET_NAME>"
+object_key = "<OBJECT_KEY>"   # The path of the uploaded file. For example: agent-files/skill.md
+file_name = "/path/of/your/file"  # Local file path
 
-  try:
-      client = tos.TosClientV2(ak, sk, endpoint, region)
+try:
+    client = tos.TosClientV2(ak, sk, endpoint, region)
 
-      result = client.put_object_from_file(
-          bucket_name,
-          object_key,
-          file_name,
-      )
+    result = client.put_object_from_file(
+        bucket_name,
+        object_key,
+        file_name,
+    )
 
-      print("upload success")
-      print("request_id:", result.request_id)
-      print("etag:", result.etag)
+    print("upload success")
+    print("request_id:", result.request_id)
+    print("etag:", result.etag)
 
-  except tos.exceptions.TosClientError as e:
-      print("client error:", e.message)
-      print("cause:", e.cause)
+except tos.exceptions.TosClientError as e:
+    print("client error:", e.message)
+    print("cause:", e.cause)
 
-  except tos.exceptions.TosServerError as e:
-      print("server error code:", e.code)
-      print("request_id:", e.request_id)
-      print("message:", e.message)
-      print("status_code:", e.status_code)
-      print("request_url:", e.request_url)
+except tos.exceptions.TosServerError as e:
+    print("server error code:", e.code)
+    print("request_id:", e.request_id)
+    print("message:", e.message)
+    print("status_code:", e.status_code)
+    print("request_url:", e.request_url)
 
-  except Exception as e:
-      print("unknown error:", str(e))
-  ```
+except Exception as e:
+    print("unknown error:", str(e))
+```
 
 ## 在创建 Session 时挂载文件
 
@@ -9923,6 +9985,8 @@ SESSION_ID=$(jq -er '.id' <<<"$session")
 
 - Agent 对 Memory 的读取会作为普通工具调用出现在 Session 事件流中，例如 `agent.tool_use` 和 `agent.tool_result`。
 
+Memory Store 中的内容不会自动注入模型上下文。挂载后，需要在 Agent 的系统提示词（System Prompt）中明确要求 Agent 先读取相关记忆再回答；否则即使挂载了 Memory Store，Agent 也可能不会使用其中的内容。
+
 ## 查看和编辑 Memory
 
 您可以通过 [查询记忆列表](https://ark.volcengine.com/region:cn-beijing/docs/list-memories-api)、[查询记忆详情](https://ark.volcengine.com/region:cn-beijing/docs/get-memory-api)、[更新记忆](https://ark.volcengine.com/region:cn-beijing/docs/update-memory-api) 和 [删除记忆](https://ark.volcengine.com/region:cn-beijing/docs/delete-memory-api) 查询和维护 Memory，用于审核内容、修正错误或清理过期信息。
@@ -9985,6 +10049,8 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/memory_store
 
 ### 删除 Memory
 
+即使所属 Memory Store 已挂载到 Session，也可以删除单条 Memory。删除后，相关 Session 无法再读取该条目，原 `path` 可用于重新创建同名记忆；重复删除返回 404 `ResourceNotFound`。
+
 ```Bash
 curl -sS --fail-with-body -X DELETE "https://ark.cn-beijing.volces.com/api/v3/memory_stores/$STORE_ID/memories/$MEMORY_ID" \
   -H "Authorization: Bearer $ARK_API_KEY"
@@ -10002,6 +10068,10 @@ curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/memory_store
 ```
 
 ### 删除 Store
+
+> **注意**
+
+> 删除 Memory Store 前确认业务影响：删除会一并移除其中的全部 Memory，且不支持恢复。即使 Store 已挂载到 Session，也可以删除；删除后，相关 Session 无法继续访问该 Store 及其中的 Memory。
 
 ```Bash
 curl -sS --fail-with-body -X DELETE "https://ark.cn-beijing.volces.com/api/v3/memory_stores/$STORE_ID" \
@@ -10321,7 +10391,7 @@ export SESSION_ID
 
 - **保留输入**：输入 Memory Store 不会被自动切换或删除，可以继续作为原始版本或回退依据。
 
-- **删除输出**：确认输出内容不再需要后，[删除输出 Memory Store](https://ark.volcengine.com/region:cn-beijing/docs/delete-memory-store-api)，不会影响输入 Store。
+- **删除输出**：确认输出内容不再需要后，[删除输出 Memory Store](https://ark.volcengine.com/region:cn-beijing/docs/delete-memory-store-api)，不会影响输入 Store。删除后 Store 及其中的 Memory 不支持恢复。
 
 ## 计费说明
 
@@ -10838,7 +10908,7 @@ Advisor 调用产生的 Token 费用按顾问模型的价格单独计费，不�
 
   ![图片](https://asset.ark-doc-resources.cn/flowcharts/managed-agent/coordinator-delegation-result-routing.svg)
 
-本文后续以 `multiagent_20261001` 为例，介绍子 Agent 来源、配置和 Session 管理。若现有 Agent 使用 `coordinator`，迁移限制参见 [从 ](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)[coordinator](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)[ 迁移](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)。
+本文后续以 `multiagent_20261001` 为例，介绍子 Agent 来源、配置和 Session 管理。若现有 Agent 使用 `coordinator`，迁移限制参见 [从 coordinator 迁移](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)。
 
 ## 使用场景
 
@@ -10999,7 +11069,8 @@ printf 'Main Agent version: %s\n' "$COORDINATOR_AGENT_VERSION"
     "type": "enabled",
     "inline_agents": {"type": "enabled"},
     "predefined_agents": [
-      {"type": "agent", "id": "<AGENT_ID>", "version": 1},
+      {"type": "agent", "id": "<REVIEWER_AGENT_ID>", "version": 1},
+      {"type": "agent", "id": "<TESTER_AGENT_ID>", "version": 1},
       {"type": "self"}
     ]
   }
@@ -11036,7 +11107,7 @@ printf 'Main Agent version: %s\n' "$COORDINATOR_AGENT_VERSION"
 
 **配置限制**
 
-- 固定成员列表最多包含 20 项。
+- 固定成员列表最多包含 20 项；同一 `predefined_agents` 名册中 `{"type":"self"}` 最多出现一次，同一 Agent ID 也不能重复引用（同一 Agent 的不同版本视为重复）。
 
 - 同一 Session 默认最多包含 20 个 Thread，包括 Main Thread；账号和项目可以配置其他上限。
 
@@ -11455,14 +11526,14 @@ Session 以 `end_turn` 结束后，可以继续向同一 Session 发送新的 `u
 
 **Thread 状态**
 
-| 状态           | 含义                                                                     |
-| -------------- | ------------------------------------------------------------------------ |
-| `running`      | Thread 正在处理当前工作                                                  |
-| `idle`         | 当前工作已暂停或结束，可以继续派发任务                                   |
-| `rescheduling` | Thread 正在从临时错误中自动恢复                                          |
-| `archived`     | 会话归档后子线程进入该状态，不能再接收任务，但仍可查询                   |
-| `terminated`   | 线程已终止，不能再接收任何输入；历史协作模式的会话按事件还原线程时会出现 |
-| `unknown`      | 暂时无法判断 Thread 状态，需要继续查询后续事件                           |
+| 状态           | 含义                                                                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `running`      | Thread 正在处理当前工作                                                                                                                                                   |
+| `idle`         | 当前工作已暂停或结束。`multiagent_20261001` 模式下可以继续向该线程派发任务；`coordinator` 模式下，一次性子线程完成后也会显示为 `idle`，但不能继续派发任务，仅用于查询结果 |
+| `rescheduling` | Thread 正在从临时错误中自动恢复                                                                                                                                           |
+| `archived`     | 会话归档后子线程进入该状态，不能再接收任务，但仍可查询                                                                                                                    |
+| `terminated`   | 线程已终止，不能再接收任何输入；历史协作模式的会话按事件还原线程时会出现                                                                                                  |
+| `unknown`      | 暂时无法判断 Thread 状态，需要继续查询后续事件                                                                                                                            |
 
 中断只结束当前执行。中断完成后，Thread 可以继续接收任务。
 
@@ -13888,12 +13959,12 @@ run_session_turn \
 
 本教程涉及的核心能力：
 
-| 能力点         | 说明                                                                                                                                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Agent 版本     | Agent 是可版本化、可复用的配置资产；每次更新自动产生新版本，历史版本全部保留                                                                       |
-| Session 锁版本 | 创建 Session 时 `agent` 传字符串等同于跟随最新版本；传 `{"type": "agent", "id", "version"}` 对象等同于锁定到指定版本，用于回滚、灰度对比、产品定版 |
-| 运行中隔离     | 版本在 Session 生命周期内固定不变，后续发版不影响存量 Session                                                                                      |
-| 评估闭环       | 带标注测试集加分版本跑分，让「新版本更好」成为可验证的结论，而不是主观判断                                                                         |
+| 能力点         | 说明                                                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent 版本     | Agent 是可版本化、可复用的配置资产；每次更新自动产生新版本，历史版本全部保留                                                                                                      |
+| Session 锁版本 | 创建 Session 时 `agent` 传字符串等同于跟随最新版本；传 `{"type": "agent", "id": "<agent_id>", "version": <agent_version>}` 对象等同于锁定到指定版本，用于回滚、灰度对比、产品定版 |
+| 运行中隔离     | 版本在 Session 生命周期内固定不变，后续发版不影响存量 Session                                                                                                                     |
+| 评估闭环       | 带标注测试集加分版本跑分，让「新版本更好」成为可验证的结论，而不是主观判断                                                                                                        |
 
 ## 前置准备
 
@@ -13963,13 +14034,16 @@ export ENV_ID="替换为上一步返回的 environment id"
 
 对评估集逐条执行同一套闭环：为指定版本创建 Session、发送工单、等待 `session.status_idle`，再读取最后一条 `agent.message` 并与标注答案比对。实现时必须设置总体超时，并把「结构不合法」、「工具错误」、「超时」与「模型判错」分开统计。
 
+脚本不会自动删除 Session，而是把每轮结果、Session ID 和失败或超时原因写入结果文件，并在结束时列出本次创建的全部 Session ID。
+
+确认不再需要后，按精确 Session ID 删除；删除 Session 会永久移除该 Session 的记录、事件和内置沙箱。
+
 ```Bash
 #!/usr/bin/env bash
 set -uo pipefail
 
 VERSION="${1:?usage: $0 <agent_version>}"
-RESULT_FILE=$(mktemp)
-trap 'rm -f "$RESULT_FILE"' EXIT
+RESULT_FILE="${RESULT_FILE:-eval-v${VERSION}.tsv}"
 
 # 拉取一个 Session 的全部事件（自动翻页），输出 JSON 数组
 fetch_events() {
@@ -13985,10 +14059,11 @@ fetch_events() {
   printf '%s' "$out"
 }
 
+: >"$RESULT_FILE"
 while IFS= read -r ticket; do
   # 非法 JSON 或缺少 team 字段的样本跳过并计入「结构不合法」，不中断整批评估
   if ! expected=$(jq -er '.team' <<<"$ticket" 2>/dev/null); then
-    printf 'unknown\tinvalid\n' >>"$RESULT_FILE"; continue
+    printf 'unknown\tinvalid\t-\tinput_invalid\n' >>"$RESULT_FILE"; continue
   fi
   text=$(jq -r '"工单标题:" + .subject + "\n\n" + .body' <<<"$ticket")
 
@@ -13997,7 +14072,7 @@ while IFS= read -r ticket; do
     -d "$(jq -nc --arg id "$AGENT_ID" --arg env "$ENV_ID" --argjson v "$VERSION" \
       '{agent:{type:"agent",id:$id,version:$v},environment_id:$env}')" | jq -r '.id // empty')
   if [[ -z "$sid" ]]; then
-    printf '%s\tinvalid\n' "$expected" >>"$RESULT_FILE"; continue
+    printf '%s\tinvalid\t-\tsession_create_failed\n' "$expected" >>"$RESULT_FILE"; continue
   fi
 
   curl -fsS "$ARK_BASE_URL/sessions/$sid/events" \
@@ -14007,26 +14082,25 @@ while IFS= read -r ticket; do
 
   idle=false
   events="[]"
+  timeout_reason="no_idle_within_timeout"
   for _ in $(seq 1 150); do
-    if ! events=$(fetch_events "$sid"); then break; fi
+    if ! events=$(fetch_events "$sid"); then timeout_reason="fetch_events_failed"; break; fi
     if jq -e 'any(.[]; .type == "session.status_idle")' <<<"$events" >/dev/null; then
       idle=true; break
     fi
     sleep 2
   done
-  curl -fsS -X DELETE "$ARK_BASE_URL/sessions/$sid" \
-    -H "Authorization: Bearer $ARK_API_KEY" >/dev/null 2>&1 || true
 
   if [[ "$idle" != true ]]; then
-    printf '%s\ttimeout\n' "$expected" >>"$RESULT_FILE"; continue
+    printf '%s\ttimeout\t%s\t%s\n' "$expected" "$sid" "$timeout_reason" >>"$RESULT_FILE"; continue
   fi
   if jq -e 'any(.[]; .type == "agent.tool_result" and (.is_error // false))' <<<"$events" >/dev/null; then
-    printf '%s\ttool_error\n' "$expected" >>"$RESULT_FILE"; continue
+    printf '%s\ttool_error\t%s\ttool_result_is_error\n' "$expected" "$sid" >>"$RESULT_FILE"; continue
   fi
   got=$(jq -r '[.[] | select(.type == "agent.message")] | last
     | .content[0].text | try (fromjson | .team) catch "invalid"' <<<"$events" 2>/dev/null)
   [[ -z "$got" ]] && got=invalid
-  printf '%s\t%s\n' "$expected" "$got" >>"$RESULT_FILE"
+  printf '%s\t%s\t%s\t-\n' "$expected" "$got" "$sid" >>"$RESULT_FILE"
 done < tickets.jsonl
 
 echo "== 准确率 =="
@@ -14039,6 +14113,14 @@ awk -F'\t' '$2!="timeout" && $2!="invalid" && $2!="tool_error" {
 echo "== 异常统计 =="
 awk -F'\t' '$2=="invalid" {i++} $2=="timeout" {t++} $2=="tool_error" {e++}
   END { printf "  结构不合法: %d\n  超时: %d\n  工具错误: %d\n", i+0, t+0, e+0 }' "$RESULT_FILE"
+
+echo "== 结果文件 =="
+echo "  $RESULT_FILE（列：标注结果、评估结果、Session ID、失败或超时原因）"
+
+echo "== 创建的 Session（按需清理）=="
+echo "  Session ID    标注结果    评估结果"
+awk -F'\t' '$3 != "-" && $3 != "" { printf "  %s\t%s\t%s\n", $3, $1, $2 }' "$RESULT_FILE"
+echo "确认不再需要后，按精确 Session ID 删除；删除 Session 会永久移除记录、事件和内置沙箱。"
 ```
 
 每次评估还应记录 Agent 版本、模型版本、评估集版本、运行时间、失败或超时样本，以及可获得的 request ID。准确率之外，至少单独统计「结构不合法」、「工具错误」和「超时」三类异常，避免把运行故障误判成模型质量问题。
@@ -14056,6 +14138,13 @@ $ ./score.sh 1
   结构不合法: 0
   超时: 0
   工具错误: 0
+== 结果文件 ==
+  eval-v1.tsv（列：标注结果、评估结果、Session ID、失败或超时原因）
+== 创建的 Session（按需清理）==
+  Session ID    标注结果    评估结果
+  sesn-20260701120100-abcde    api-platform    api-platform
+  sesn-20260701120102-fghij    billing    api-platform
+确认不再需要后，按精确 Session ID 删除；删除 Session 会永久移除记录、事件和内置沙箱。
 ```
 
 `billing` 有一条错分：正是那条「通篇 API 用量、实际是计费问题」的工单，被路由到了 `api-platform`。这是我们要修复的问题，也是版本迭代的起点。
@@ -14101,6 +14190,13 @@ $ ./score.sh 2
   结构不合法: 0
   超时: 0
   工具错误: 0
+== 结果文件 ==
+  eval-v2.tsv（列：标注结果、评估结果、Session ID、失败或超时原因）
+== 创建的 Session（按需清理）==
+  Session ID    标注结果    评估结果
+  sesn-20260701120200-klmno    api-platform    api-platform
+  sesn-20260701120202-pqrst    billing    api-platform
+确认不再需要后，按精确 Session ID 删除；删除 Session 会永久移除记录、事件和内置沙箱。
 ```
 
 **v2 不但没有修好问题，还引入了回归**：那条规则写得太激进：`billing` 的工单天然会提到「API 用量」（超量才产生扣费争议），现在全部被这条规则劫持到了 `api-platform`。
@@ -14156,14 +14252,14 @@ curl "$ARK_BASE_URL/agents/$AGENT_ID/versions" \
 
 ## 版本机制参考
 
-| 机制         | 行为                                                                                                                                   |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 版本产生     | 创建即 v1；每次更新自动递增；仅更新 `display_name` 时不递增，其他版本化字段即使值相同也会递增                                          |
-| 并发安全     | 更新必须携带当前 `version`；不匹配时返回 HTTP 400 `InvalidParameter`，错误消息为 `version: conflict`                                   |
-| Session 绑定 | `agent` 传字符串即使用该 Agent 最新版本启动;传 `{"type": "agent", "id", "version"}` 对象即锁定到指定版本                               |
-| 运行中隔离   | 版本在 Session 生命周期内固定;运行中也不可修改 Session 的任何配置。官方口径:「如需调整 Agent 能力，请发布 Agent 新版本并新建 Session」 |
-| 回滚         | 无专门 API；生产配置把版本号指向旧版本，新建 Session 即刻生效                                                                          |
-| 灰度         | 平台不感知流量分配;由应用层按版本号分流（按流量百分比或按用户哈希）                                                                    |
+| 机制         | 行为                                                                                                                                     |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 版本产生     | 创建即 v1；每次更新自动递增；仅更新 `display_name` 时不递增，其他版本化字段即使值相同也会递增                                            |
+| 并发安全     | 更新必须携带当前 `version`；不匹配时返回 HTTP 400 `InvalidParameter`，错误消息为 `version: conflict`                                     |
+| Session 绑定 | `agent` 传字符串即使用该 Agent 最新版本启动；传 `{"type": "agent", "id": "<agent_id>", "version": <agent_version>}` 对象即锁定到指定版本 |
+| 运行中隔离   | 版本在 Session 生命周期内固定;运行中也不可修改 Session 的任何配置。官方口径:「如需调整 Agent 能力，请发布 Agent 新版本并新建 Session」   |
+| 回滚         | 无专门 API；生产配置把版本号指向旧版本，新建 Session 即刻生效                                                                            |
+| 灰度         | 平台不感知流量分配;由应用层按版本号分流（按流量百分比或按用户哈希）                                                                      |
 
 与本系列上一篇的连接：创建 Session 时 `vault_ids` 与 `agent.version` 可以同时使用： **「以谁的身份行动」和「用哪一版行为」是 Session 上两个正交的旋钮**，多租户凭据隔离和版本灰度可以互不干扰地组合。
 
@@ -15390,7 +15486,7 @@ curl -sS --fail-with-body -X DELETE \
 
 > **注意**
 
-> 删除 Session 前，先确认所需文件的存储位置。使用方舟公共 TOS 时，删除 Session 会清理关联产物，需要提前下载；使用自己的 TOS Bucket 时，删除 Session 不会删除 Bucket 中的对象，你需要继续管理对象生命周期。
+> 删除 Session、Agent 和 Environment 后无法恢复。删除 Session 前，先确认所需文件的存储位置：使用方舟公共 TOS 时，删除 Session 会清理关联产物，需要提前下载；使用自己的 TOS Bucket 时，删除 Session 不会删除 Bucket 中的对象，你需要继续管理对象生命周期。Environment 仍有关联的未删除 Session（包括已终止或已归档的 Session）时，删除请求返回 HTTP 400 `InvalidAction`。
 
 ## 完整执行顺序
 
@@ -15412,7 +15508,7 @@ curl -sS --fail-with-body -X DELETE \
 
 9. 下载生成文件到本地。
 
-10. 按需清理 Session、输入文件与 Environment。
+10. 按需清理 Session、输入文件、Agent 与 Environment。
 
 <a id="doc-2604770"></a>
 
@@ -17842,7 +17938,7 @@ session.thread_status_idle          agent_name = prospect_researcher
 session.thread_created              agent_name = case_study_picker
 agent.thread_message_sent           "行业:..., priorities:[...]"
 session.thread_status_running       case_study_picker
-agent.tool_use                      name = bash / read     (picker 线程)
+agent.tool_use                      name = read     (picker 线程)
 agent.tool_result
 agent.thread_message_sent           {picks: [...]}
 session.thread_status_idle          agent_name = case_study_picker
@@ -19599,33 +19695,36 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 
 > 来源：[https://docs.volcengine.com/docs/82379/2702316?lang=zh](https://docs.volcengine.com/docs/82379/2702316?lang=zh)
 
-在火山方舟中创建并调试好 Agent 后，可以把它发布到豆包工作，供企业员工在 **新工作任务** 或 **AI 同事** 中使用。本文介绍发布和使用步骤、常见案例和豆包 AI 点数计费。
+在火山方舟中创建并调试好 Agent 后，可以把它发布到豆包工作，供企业员工在 **新工作任务** 或 **AI 同事** 中使用；企业系统也可以通过 API 直接调用 Agent。本文介绍发布和使用步骤、API 调用方式、常见案例、豆包 AI 点数计费。
 
 ## 功能简介
 
-火山 Managed Agents 是火山方舟提供的云端托管 Agent 服务。企业可以用它开发和管理自己的 Agent，再通过渠道发布到豆包工作。Managed Agents 已经和豆包工作打通，可以在豆包工作中直接使用，并按豆包 AI 点数计费。在豆包工作中，企业员工可以通过以下入口使用 Agent：
+火山 Managed Agents 是火山方舟提供的云端托管 Agent 服务。企业可以用它开发和管理自己的 Agent，再通过 API 接到自己的业务系统里。Managed Agents 已经和豆包工作打通，既可以在豆包工作里直接使用，也可以使用豆包 AI 点数计费。主要有两种用法：
 
 - **在豆包工作或 AI 同事中使用**：企业员工在 **新工作任务** 中输入 `@`，或在 **AI 同事** 的 **企业提供** 区域选择 Agent 对话。
 
-一份豆包 AI 额度包（企业用量或飞书 AI 扩容包）可以同时用于以下两个入口：
+- **通过 API 调用**：企业系统通过 Open API 调用 Managed Agents，使用豆包 AI 点数计费，不产生火山方舟账单。
 
-| 服务入口         | 使用方式                                                                                 | 计费说明                                     |
-| ---------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **豆包工作**     | 员工日常办公的入口，在 **新工作任务** 中 `@` Agent 处理任务                              | 默认消耗豆包 AI 点数，无需额外开通           |
-| **豆包 AI 同事** | 以 AI 同事的形式出现在 **AI 同事** 的 **企业提供** 区域，可以被 `@` 派活，也能在群里协作 | 可以配置可用范围和使用入口，消耗豆包 AI 点数 |
+一份豆包 AI 额度包（企业用量或飞书 AI 扩容包）可以同时用于以下三个入口：
+
+| 服务入口           | 使用方式                                                                                 | 计费说明                                     |
+| ------------------ | ---------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **豆包工作**       | 员工日常办公的入口，在 **新工作任务** 中 `@` Agent 处理任务                              | 默认消耗豆包 AI 点数，无需额外开通           |
+| **豆包 AI 同事**   | 以 AI 同事的形式出现在 **AI 同事** 的 **企业提供** 区域，可以被 `@` 派活，也能在群里协作 | 可以配置可用范围和使用入口，消耗豆包 AI 点数 |
+| **Managed Agents** | Agent 和运行环境由平台托管，企业自有系统通过 Open API 调用                               | 开通邀测并传入飞书 UAT 后，消耗豆包 AI 点数  |
 
 同一次会话里，模型调用、工具调用和沙箱运行时都会折算成点数。方舟会统计用量，但不计费，也不产出客户账单。
 
 ### 核心概念
 
-| 概念               | 说明                                                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| **Managed Agents** | 火山方舟提供的托管 Agent 服务。Agent 的配置、会话、工具调用和运行环境都由平台负责。                           |
-| **Agent**          | 一份可复用的智能体配置，包含模型、系统提示词、技能和工具。                                                    |
-| **渠道**           | 方舟 Managed Agents 中用来把 Agent 发布到豆包工作、飞书等外部入口的配置。                                     |
-| **AI 同事**        | 豆包工作中使用 Agent 的入口。企业发布的 Agent 会出现在 **AI 同事** 的 **企业提供** 区域，来源显示为火山方舟。 |
-| **可用范围**       | 管理员发布时设置的可见范围，决定哪些企业员工可以看到并使用这个 AI 同事。                                      |
-| **豆包 AI 点数**   | 豆包工作、飞书等入口共用的计费额度。通过豆包工作或飞书使用 Managed Agents 时，按实际用量扣减点数。            |
+| 概念               | 说明                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Managed Agents** | 火山方舟提供的托管 Agent 服务。Agent 的配置、会话、工具调用和运行环境都由平台负责。                                             |
+| **Agent**          | 一份可复用的智能体配置，包含模型、系统提示词、技能和工具。                                                                      |
+| **渠道**           | 方舟 Managed Agents 中用来把 Agent 发布到豆包工作、飞书等外部入口的配置。                                                       |
+| **AI 同事**        | 豆包工作中使用 Agent 的入口。企业发布的 Agent 会出现在 **AI 同事** 的 **企业提供** 区域，来源显示为火山方舟。                   |
+| **可用范围**       | 管理员发布时设置的可见范围，决定哪些企业员工可以看到并使用这个 AI 同事。                                                        |
+| **豆包 AI 点数**   | 豆包工作、飞书等入口共用的计费额度。通过豆包工作、飞书或 API 使用 Managed Agents 时，按实际用量扣减点数；API 方式需先申请邀测。 |
 
 ## 用户及使用路径
 
@@ -19635,7 +19734,7 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 | 企业管理员   | 在方舟控制台通过渠道把 Agent 发布到豆包工作，并配置可用范围和发布入口                            | 方舟 MaaS 控制台                                                                                 |
 | 企业员工     | 在豆包工作中找到 Agent，并给它派发任务                                                           | 豆包工作客户端：在 **新工作任务** 中输入 `@`，或在 **AI 同事** 的 **企业提供** 区域单击 **对话** |
 
-企业通过渠道把 Agent 发布到豆包工作后，员工可以在豆包工作或 AI 同事中使用。
+接入方式有两种：在豆包工作或 AI 同事中使用，或通过 API 调用。两种方式可以同时使用。
 
 ## 在豆包工作中使用
 
@@ -19709,10 +19808,10 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 
 通过渠道发布时，可以在资源绑定中选择默认环境、默认记忆和默认凭证库。如果要把 Agent 固定绑定到某个自托管环境或 Vault，可以在 Agent 的 metadata 中设置以下字段：
 
-| 字段        | 类型   | 说明                                                                                                   |
-| ----------- | ------ | ------------------------------------------------------------------------------------------------------ |
-| `env_id`    | String | Agent 使用的自托管环境（Self\-hosted Environment）ID。创建 Session 时，这个值会写入 `environment_id`。 |
-| `vault_ids` | String | Agent 使用的 Vault ID 列表。字段值是一个 JSON 数组字符串，创建 Session 前会解析成数组。                |
+| 字段        | 类型   | 说明                                                                                                                                                  |
+| ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `env_id`    | String | Agent 使用的自托管环境（Self\-hosted Environment）ID。创建 Session 时，这个值会写入 `environment_id`。                                                |
+| `vault_ids` | String | Agent 使用的 Vault ID 列表。字段值必须是 JSON 序列化后的数组字符串（例如 `"[\"v_1\",\"v_2\"]"`），不能直接传入数组类型；创建 Session 前会解析成数组。 |
 
 示例：
 
@@ -19728,6 +19827,23 @@ Agent 会根据知识库名称查找对应的知识库并检索。需要更稳�
 > **说明**
 
 > 把示例中的值换成实际的环境 ID 和 Vault ID。metadata 中设置了 `env_id` 时，创建 Session 会优先使用这个环境；`vault_ids` 会追加到渠道为该用户绑定的 Vault 后面。
+
+## 通过 API 调用
+
+要通过 API 使用豆包 AI 点数计费，先联系产品解决方案团队申请开通邀测。开通后，将环境变量 `FEISHU_UAT` 设为员工的飞书 User Access Token（UAT），再按下面的示例创建会话。携带该凭证后，会话消耗豆包 AI 额度、不产生方舟侧账单。接口说明详情请参见 [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)。
+
+```Bash
+curl "https://ark.cn-beijing.volces.com/api/v3/sessions" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Ark-Agent-Billing-User-Token: $FEISHU_UAT" \
+  -d '{
+    "agent": "<AGENT_ID>",
+    "environment_id": "<ENVIRONMENT_ID>"
+  }'
+```
+
+创建会话后，可通过 [Session 事件流](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream) 查看进展；请求头携带规则和计费方式详情请参见 [API 点数计费规则](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage#billing-api)。
 
 ## 使用案例
 
@@ -19769,25 +19885,27 @@ Managed Agents 可以把企业内网的开发机作为 Self\-hosted Sandbox，�
 
 ## 计费说明
 
-2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用，默认扣减可用的豆包 AI 点数，不需要额外开通。按点数计费的会话不产生火山方舟账单。
+2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用，默认扣减可用的豆包 AI 点数，不需要额外开通；通过 API 使用点数计费，需要先联系产品解决方案团队申请开通邀测。按点数计费的会话不产生火山方舟账单。
 
-支持哪些额度、点数怎么换算，详情请参见 [计费与用量](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage#billing-doubao-quota)。
+支持哪些额度、点数怎么换算、API 点数计费规则，详情请参见 [计费与用量](https://ark.volcengine.com/region:cn-beijing/docs/managed-agents-billing-and-usage#billing-doubao-quota)。
 
 ## 常见问题
 
 ### 接入与使用问题
 
-| 现象                                    | 优先检查                                                 | 处理方法                                                                           |
-| --------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 配置 API Key 失败，或 API Key 不可用    | API Key 是否完整、是否被禁用、是否和 Agent 在同一个项目  | 在方舟控制台检查 Key 的状态和所属项目。Key 已泄漏或失效时，新建 Key 后重新配置     |
-| Agent 列表为空，或找不到目标 Agent      | API Key 所属项目是否正确，Agent 能否在方舟中正常运行     | 切到 Agent 所在项目，创建专用 API Key，并在方舟中做一次控制台测试                  |
-| 看不到「渠道」或「新增渠道」            | 当前账号是否有方舟控制台的发布权限                       | 联系企业管理员确认发布权限                                                         |
-| 发布后，豆包工作里看不到 AI 同事        | 发布是否成功、豆包授权是否完成、可用范围是否包含当前账号 | 回到渠道详情检查发布状态和可用范围。第一次发布先选测试成员，验证后再扩大范围       |
-| AI 同事的「企业提供」里找不到目标 Agent | 当前账号是否在可用范围内、是否登录了正确的企业租户       | 让管理员核对可用范围，并确认登录的是目标企业                                       |
-| 员工无法 `@` 目标 AI 同事               | 当前账号是否在可用范围内、AI 同事名称是否正确            | 让管理员修正可用范围，员工再在 **新工作任务** 里输入 `@` 搜索                      |
-| 飞书里找不到同款 AI 同事                | 发布时是否开启「同时发布到飞书」，并完成飞书配置         | 回到渠道配置，开启飞书入口并补齐配置                                               |
-| 能发起任务，但执行失败                  | Agent 的配置、工具或外部依赖是否可用                     | 用相同的输入在方舟中复现。先修好 Agent，再重新验证豆包工作链路                     |
-| 第三方工具要求登录                      | Agent 使用的第三方服务，是否需要当前使用者登录或授权     | 按页面指引完成第三方服务的登录或授权。验证基础接入链路时，先用不需要额外授权的任务 |
+| 现象                                    | 优先检查                                                 | 处理方法                                                                                                               |
+| --------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 配置 API Key 失败，或 API Key 不可用    | API Key 是否完整、是否被禁用、是否和 Agent 在同一个项目  | 在方舟控制台检查 Key 的状态和所属项目。Key 已泄漏或失效时，新建 Key 后重新配置                                         |
+| Agent 列表为空，或找不到目标 Agent      | API Key 所属项目是否正确，Agent 能否在方舟中正常运行     | 切到 Agent 所在项目，创建专用 API Key，并在方舟中做一次控制台测试                                                      |
+| 看不到「渠道」或「新增渠道」            | 当前账号是否有方舟控制台的发布权限                       | 联系企业管理员确认发布权限                                                                                             |
+| 发布后，豆包工作里看不到 AI 同事        | 发布是否成功、豆包授权是否完成、可用范围是否包含当前账号 | 回到渠道详情检查发布状态和可用范围。第一次发布先选测试成员，验证后再扩大范围                                           |
+| AI 同事的「企业提供」里找不到目标 Agent | 当前账号是否在可用范围内、是否登录了正确的企业租户       | 让管理员核对可用范围，并确认登录的是目标企业                                                                           |
+| 员工无法 `@` 目标 AI 同事               | 当前账号是否在可用范围内、AI 同事名称是否正确            | 让管理员修正可用范围，员工再在 **新工作任务** 里输入 `@` 搜索                                                          |
+| 飞书里找不到同款 AI 同事                | 发布时是否开启「同时发布到飞书」，并完成飞书配置         | 回到渠道配置，开启飞书入口并补齐配置                                                                                   |
+| 能发起任务，但执行失败                  | Agent 的配置、工具或外部依赖是否可用                     | 用相同的输入在方舟中复现。先修好 Agent，再重新验证豆包工作链路                                                         |
+| 第三方工具要求登录                      | Agent 使用的第三方服务，是否需要当前使用者登录或授权     | 按页面指引完成第三方服务的登录或授权。验证基础接入链路时，先用不需要额外授权的任务                                     |
+| API 调用返回 403 `AccessDenied`         | 账号或企业是否已开通豆包 AI 额度的 API 邀测              | 联系产品解决方案团队申请开通，并确认 API Key 和请求头是否正确                                                          |
+| API 调用返回 400 `InvalidParameter`     | 请求头是否重复、为空，或者是否带到了不支持的接口         | 检查 `Ark-Agent-Billing-User-Token` 是否只出现一次、值是否非空，并且只在创建会话、分叉会话、发送会话事件这三个接口携带 |
 
 <a id="doc-2709539"></a>
 
@@ -20493,7 +20611,9 @@ Downloaded: ./visual-creation-agent-output/campaign-teaser.mp4
 
 以下脚本仅用于演示 Agent、Environment、Session、事件流和 Files API 的完整调用流程。
 
-`CLEANUP_RESOURCES` 默认值为 `0`，因此脚本成功执行后会保留本次创建的 Agent、Environment 和 Session，便于检查运行结果或继续复用这些资源。如需在下载产物后自动清理资源，在运行脚本前执行 `export CLEANUP_RESOURCES=1`。无论是否设置该变量，脚本执行失败时都会自动清理本次已创建的资源。
+`CLEANUP_RESOURCES` 默认值为 `0`，脚本成功执行后会保留本次创建的 Agent、Environment 和 Session。如需自动清理，在运行脚本前执行 `export CLEANUP_RESOURCES=1`。脚本执行失败时不会自动清理，会输出已创建的资源 ID，可按需手动删除。
+
+设置 `CLEANUP_RESOURCES=1` 时，清理会按 Session、Agent、Environment 的顺序删除本次创建的资源，删除后不可恢复；删除 Session 会清理方舟默认存储中的关联产物。
 
 ```Bash
 #!/usr/bin/env bash
@@ -20585,8 +20705,8 @@ on_exit() {
 
   if [[ "$exit_code" -ne 0 ]]; then
     if [[ -n "$SESSION_ID" || -n "$AGENT_ID" || -n "$ENVIRONMENT_ID" ]]; then
-      echo "Run failed; cleaning up resources created by this script." >&2
-      cleanup_resources || true
+      printf 'Run failed. Resources created by this script were kept:\n  AGENT_ID=%s\n  ENVIRONMENT_ID=%s\n  SESSION_ID=%s\nDelete them manually if they are no longer needed.\n' \
+        "$AGENT_ID" "$ENVIRONMENT_ID" "$SESSION_ID" >&2
     fi
   elif [[ "${CLEANUP_RESOURCES:-0}" == "1" ]]; then
     if ! cleanup_resources; then
@@ -22246,25 +22366,27 @@ Managed Agents 会根据目标模型版本分别校验 `thinking`、`reasoning_e
 
 表中取值后标注“默认”的值，表示该模型版本的默认值。
 
-| 模型 ID                              | **thinking**                    | **reasoning_effort**                  | **service_tier**            |
-| ------------------------------------ | ------------------------------- | ------------------------------------- | --------------------------- |
-| `doubao-seed-evolving`               | enabled（默认）、disabled       | low、medium、high（默认）、minimal    | auto、default（默认）       |
-| `doubao-seed-2-1-pro-260915`         | enabled（默认）、disabled       | low、medium、high（默认）、minimal    | auto、default（默认）       |
-| `doubao-seed-2-1-lite-260915`        | enabled（默认）、disabled       | low、medium、high（默认）、minimal    | auto、default（默认）、fast |
-| `doubao-seed-2-1-pro-260628`         | enabled（默认）、disabled       | low、medium、high（默认）、minimal    | auto、default（默认）       |
-| `doubao-seed-2-1-turbo-260628`       | enabled（默认）、disabled       | low、medium、high（默认）、minimal    | auto、default（默认）、fast |
-| `doubao-seed-2-0-lite-260428`        | enabled（默认）、disabled       | low、medium（默认）、high、minimal    | auto、default（默认）、fast |
-| `deepseek-v4-pro-ga-260813`          | enabled（默认）、disabled       | none、low、high（默认）、max、minimal | auto、default（默认）       |
-| `deepseek-v4-flash-ga-260731`        | enabled（默认）、disabled       | none、low、high（默认）、max、minimal | auto、default（默认）       |
-| `deepseek-v4-1-flash-260910`         | enabled（默认）、disabled       | low、high（默认）、max、none          | auto、default（默认）       |
-| `deepseek-v4-1-flash-261017`         | enabled（默认）、disabled       | low、high（默认）、max、none          | auto、default（默认）       |
-| `deepseek-v4-1-flash-261214`         | enabled（默认）、disabled       | low、high（默认）、max、none          | auto、default（默认）       |
-| `deepseek-v4-1-flash-economy-261017` | enabled（默认）、disabled       | low、high（默认）、max、none          |                             |
-| `deepseek-v4-1-flash-economy-261214` | enabled（默认）、disabled       | low、high（默认）、max、none          |                             |
-| `glm-5-2-260617`                     | enabled（默认）、disabled       | none、minimal、high、max（默认）      | auto、default（默认）       |
-| `glm-5-3-flash-260828`               | auto、enabled（默认）、disabled | low、high、max（默认）                | auto、default（默认）       |
-| `glm-5-4-261123`                     | auto、enabled（默认）、disabled | low、high、max（默认）                |                             |
-| `kimi-k3-1-pro-261024`               | enabled（默认）、disabled       | none、low、high、max（默认）          |                             |
+| 模型 ID                              | **thinking**              | **reasoning_effort**                  | **service_tier**            |
+| ------------------------------------ | ------------------------- | ------------------------------------- | --------------------------- |
+| `doubao-seed-evolving`               | enabled（默认）、disabled | low、medium、high（默认）、minimal    | auto、default（默认）       |
+| `doubao-seed-2-1-pro-260915`         | enabled（默认）、disabled | low、medium、high（默认）、minimal    | auto、default（默认）       |
+| `doubao-seed-2-1-lite-260915`        | enabled（默认）、disabled | low、medium、high（默认）、minimal    | auto、default（默认）、fast |
+| `doubao-seed-2-1-pro-260628`         | enabled（默认）、disabled | low、medium、high（默认）、minimal    | auto、default（默认）       |
+| `doubao-seed-2-1-turbo-260628`       | enabled（默认）、disabled | low、medium、high（默认）、minimal    | auto、default（默认）、fast |
+| `doubao-seed-2-0-lite-260428`        | enabled（默认）、disabled | low、medium（默认）、high、minimal    | auto、default（默认）、fast |
+| `deepseek-v4-pro-ga-260813`          | enabled（默认）、disabled | none、low、high（默认）、max、minimal | auto、default（默认）       |
+| `deepseek-v4-flash-ga-260731`        | enabled（默认）、disabled | none、low、high（默认）、max、minimal | auto、default（默认）       |
+| `deepseek-v4-1-flash-260910`         | enabled（默认）、disabled | low、high（默认）、max、none          | auto、default（默认）       |
+| `deepseek-v4-1-flash-261017`         | enabled（默认）、disabled | low、high（默认）、max、none          | auto、default（默认）       |
+| `deepseek-v4-1-flash-261214`         | enabled（默认）、disabled | low、high（默认）、max、none          | auto、default（默认）       |
+| `deepseek-v4-1-flash-economy-261017` | enabled（默认）、disabled | low、high（默认）、max、none          |                             |
+| `deepseek-v4-1-flash-economy-261214` | enabled（默认）、disabled | low、high（默认）、max、none          |                             |
+| `glm-5-2-260617`                     | enabled（默认）、disabled | none、minimal、high、max（默认）      | auto、default（默认）       |
+| `glm-5-3-flash-260828`               | enabled（默认）           | low、high、max（默认）                | auto、default（默认）       |
+| `glm-5-4-261123`                     | enabled（默认）           | low、high、max（默认）                |                             |
+| `kimi-k3-1-pro-261024`               | enabled（默认）           | low、high、max（默认）                |                             |
+
+`glm-5-3-flash-260828`、`glm-5-4-261123` thinking 字段传入 `auto`、`disabled` 时，实际使用 `enabled`。
 
 ## 支持快速服务档位的模型
 
@@ -22315,7 +22437,7 @@ Managed Agents 会根据目标模型版本分别校验 `thinking`、`reasoning_e
 
 > 来源：[https://docs.volcengine.com/docs/82379/2886109?lang=zh](https://docs.volcengine.com/docs/82379/2886109?lang=zh)
 
-默认情况下，Managed Agents 按量后付费，费用由模型调用、Agent 运行时和工具调用三项累加。先确认哪些状态和调用会计费，再按示例算出金额，最后到费用中心核对用量和账单。模型调用单价以 [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) 为准。
+默认情况下，Managed Agents 按量后付费，费用由模型调用、Agent 运行时和工具调用三项累加。你需要先确认哪些状态和调用会计费，再按示例估算金额，最后到费用中心核对用量和账单。模型调用单价以 [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing) 为准。
 
 使用豆包工作的企业也可以使用豆包 AI 额度直连计费，具体规则详情请参见 [豆包 AI 额度直连计费](https://www.volcengine.com/docs/82379/2886109#billing-doubao-quota)。
 
@@ -22327,7 +22449,7 @@ Managed Agents 会根据目标模型版本分别校验 `thinking`、`reasoning_e
 
 ## 豆包 AI 额度直连计费
 
-2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用时，默认扣减可用的豆包 AI 点数，不需要额外开通。按点数计费的会话不产生方舟侧账单。
+2026 年 12 月 18 日起，Managed Agents 支持使用豆包 AI 点数计费。通过豆包工作或飞书使用时，默认扣减可用的豆包 AI 点数，不需要额外开通；通过 API 使用点数计费时，需要先联系产品解决方案团队申请开通邀测。按点数计费的会话不产生方舟侧账单。
 
 采用点数计费后，整条会话的模型调用、图片生成、视频生成、工具调用和 Agent 运行时费用均计入豆包 AI 额度；方舟统计用量，不向客户出账单，额度扣减明细由豆包工作侧出具。
 
@@ -22371,6 +22493,18 @@ Managed Agents 的费用由模型调用、运行时和工具调用三部分组�
 
 模型调用、Agent 运行时和工具调用的计数规则与完整单价详情请参见 [计费规则与价格](https://www.volcengine.com/docs/82379/2886109#billing-rules-and-prices)。
 
+### 通过 API 使用豆包 AI 点数
+
+通过 API 使用豆包 AI 点数计费，目前处于邀测阶段。如需使用，请联系产品解决方案团队申请开通。开通方式和完整请求示例详情请参见 [通过 API 调用](https://ark.volcengine.com/region:cn-beijing/docs/use-managed-agents-in-doubao-work#api-access)。
+
+开通邀测后，调用 Session API 时传入飞书 UAT 请求头，会话就会按豆包 AI 额度计费：
+
+| 请求头                         | 值                                        |
+| ------------------------------ | ----------------------------------------- |
+| `Ark-Agent-Billing-User-Token` | 需自行配置为飞书 User Access Token（UAT） |
+
+计费方式在创建或分叉会话时确定，已有会话不能中途切换。接口支持范围及请求头携带规则详情请参见 [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)、[分叉会话](https://ark.volcengine.com/region:cn-beijing/docs/fork-session-api)、[发送会话事件](https://ark.volcengine.com/region:cn-beijing/docs/send-event-api) 的 Header 参数说明。
+
 ## 计费规则与价格
 
 ### 费用构成
@@ -22404,7 +22538,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 运行时长精确到秒，按所选沙箱规格（`config.spec`）的倍率线性计费，`1x` 为 2 vCPU/4 GiB 基准。状态含义参见 [管理 Session](https://ark.volcengine.com/region:cn-beijing/docs/manage-session)。
 
-不经过 Session 的独立沙箱实例不适用这张状态表，按实例运行时长计费；已暂停的实例恢复后开始计费。
+不经过 Session 的独立沙箱实例不适用这张状态表，按实例处于运行中状态的累计时长计费；实例进入 `paused` 状态后停止计费，恢复运行后重新开始计费。
 
 **工具调用**按 Agent 实际调用次数计费，按小时出账。
 
@@ -22431,7 +22565,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 | `visual_search`  | 0.02 元/次 |
 | `compose_video`  | 限时免费   |
 
-**免费额度**：首次开通赠送 30 小时 Agent 运行时和 500 次 `web_search`。每个账号只赠送一次，有效期 2 年；调用时优先抵扣剩余额度，用完后按后付费计费。额度只抵扣对应项目，不覆盖模型调用或其他工具。剩余额度可在 [费用中心](https://console.volcengine.com/finance/resource-package) 查看。
+**免费额度**：首次开通赠送 30 小时 Agent 运行时和 500 次 `web_search`。每个账号只赠送一次，有效期 2 年；调用时优先抵扣剩余额度，用完后按后付费计费。赠送的 30 小时仅抵扣 Agent 运行时费用，500 次 `web_search` 仅抵扣 `web_search` 工具调用费用，两类额度均不抵扣模型调用或其他工具费用。剩余额度可在 [费用中心](https://console.volcengine.com/finance/resource-package) 查看。
 
 ### 不同能力的计费项
 
@@ -22453,7 +22587,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 - **应用场景**：把复杂任务拆给多个子 Agent 并行处理，主 Agent 汇总结果。参见 [编排 Multi Agent](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent)。
 
-- **对应计费项**：同一 Session 的线程共享运行资源，但分别产生模型与运行资源用量。
+- **对应计费项**：同一 Session 的多个线程共享运行资源。模型调用按各线程实际产生的 token 分别计费；Agent 运行时按 Session 处于 `running` 状态的累计时长计费，至少一个线程运行即计费，多线程并行时重叠时长只计一次。
 
 - **注意事项**：线程不是独立计费单元，费用仍归入所在 Session 的三项费用。
 
@@ -22463,7 +22597,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 - **对应计费项**：实例运行时长。
 
-- **注意事项**：已暂停的实例恢复后开始计费；恢复为冷启动，原有进程不会自动续接。
+- **注意事项**：实例进入 `paused` 状态后停止计费，恢复运行后重新开始计费；恢复为冷启动，原有进程不会自动续接。
 
 #### 会话分析
 
@@ -22477,7 +22611,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 示例模型为 Doubao\-Seed\-2.1\-pro，输入 6.00 元/M tokens、输出 30.00 元/M tokens；沙箱规格为 `1x`（0.50 元/小时）；`web_search` 为 0.02 元/次。实际单价以模型价格页为准。
 
-同一组模型用量下，对比免费额度未超和已超两种情景：
+以下示例基于相同的模型用量，分别展示免费额度未超和已超两种情景的计费结果：
 
 | 情景     | 用量                                                                             | 计算                                                                                 | <br>合计（元）<br> |
 | -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------ |

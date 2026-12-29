@@ -10993,7 +10993,7 @@ Environment 的出网方式。
 
 * > 省略或传 `null` 时保留原有依赖包配置；传入对象时整体替换现有 `packages` 配置；传入空对象 `{}` 时清空全部依赖包配置。
 
-* > 需要追加依赖时，先读取现有配置，在本地合并后完整传入。
+* > 需要追加依赖时，先调用 [查询环境详情](https://ark.volcengine.com/region:cn-beijing/docs/get-environment-api) 接口读取现有配置，在本地合并后完整传入。
 
 * > 每个依赖包名称去除首尾空白后不能为空，不能包含 NUL 字符，也不能以连字符开头。
 
@@ -11073,7 +11073,7 @@ Environment 预构建阶段通过 pip 安装的 Python 包。
 
 * > 省略或传 `null` 时保留原有产物存储配置。
 
-* > 显式传入时整体替换现有 `tos` 配置，并且必须同时提供 `bucket` 和 `prefix`；空对象 `{}` 或仅提供一个字段会被拒绝。
+* > 显式传入时整体替换现有 `tos` 配置，并且必须同时提供 `bucket` 和 `prefix`；空对象 `{}` 或仅提供一个字段时返回 400 `InvalidParameter`。
 
 * > 当前接口不支持清空已配置的 `tos`。如需改用火山方舟默认存储，请新建一个不配置 `tos` 的 Environment。
 
@@ -13001,7 +13001,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 **ttl_seconds** `integer`  |  静默超时
 
-无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。与 `expires_at` 互斥，只能提供其一。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。范围 60～604800，省略时保留当前值；达到该时长后按 `expiration_policy` 处理。
+无活跃会话后连续静默的秒数。达到该时长后按 `expiration_policy` 处理：`pause` 暂停实例并保留磁盘，`delete` 删除实例及共享文件。与 `expires_at` 互斥，只能提供其一。范围 60～604800，省略时保留当前值。
 
 **取值范围**：`[60, 604800]`
 
@@ -13665,9 +13665,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/pause`
 
-暂停指定沙箱实例。暂停后只保留磁盘文件，不保留内存和进程——已启动的程序和网络连接在恢复后不会自动续接。暂停中返回 202，已暂停返回 200。
-
-暂停指定沙箱实例。暂停中返回 202，已暂停返回 200。使用同一幂等键重试后可查询运行状态。
+暂停指定沙箱实例。暂停后只保留磁盘文件，不保留内存和进程；已启动的程序和网络连接在恢复后不会自动续接。暂停中返回 202，已暂停返回 200，使用同一幂等键重试后可查询运行状态。
 
 > **说明**
 
@@ -14019,9 +14017,7 @@ TOS Bucket 名称，长度不超过 63 个字符。
 
 `POST https://ark.cn-beijing.volces.com/api/v3/sandbox_instances/{id}/resume`
 
-恢复已暂停的沙箱实例。恢复后重新启动运行服务，磁盘文件保留，但不恢复原进程和内存——原命令不续跑，旧连接需重建。恢复中返回 202，已运行返回 200。
-
-恢复已暂停的沙箱实例。恢复中返回 202，已运行返回 200。查询运行状态为 `running` 后再使用实例。
+恢复已暂停的沙箱实例。恢复后重新启动运行服务，磁盘文件保留，但不恢复原进程和内存：原命令不续跑，旧连接需重建。恢复中返回 202，已运行返回 200，查询运行状态为 `running` 后再使用实例。
 
 > **说明**
 
@@ -18759,7 +18755,7 @@ CPU 使用率百分比。
 
 ### Path 参数
 
-**environment_id** `string` `必选`  |  环境或模板 ID
+**environment_id** `string` `必选`  |  环境 ID
 
 自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时按预置环境配置构建。
 
@@ -18839,7 +18835,7 @@ CPU 使用率百分比。
 
 ### Path 参数
 
-**environment_id** `string` `必选`  |  环境或模板 ID
+**environment_id** `string` `必选`  |  环境 ID
 
 自定义环境 ID（如 `env-` 开头）或预置环境 ID（如 `env_preset_` 开头）。传入预置环境 ID 时返回该预置环境的构建历史。
 
@@ -19665,7 +19661,7 @@ Work 对应的 Session ID，可用于调用 Session 相关接口。
 
 `data.data.type`
 
-当前固定为 `session`，表示 `data.id` 指向一个 Session。
+当前固定为 `session`，表示 `data.data.id` 指向一个 Session。
 
 **environment_id** `string`  |  环境 ID
 
@@ -19964,6 +19960,26 @@ return (<ApiSample data={"{\"config\":{\"inputName\":\"Request\",\"outputName\":
 ---
 
 ## 请求参数
+
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Ark\-Agent\-Billing\-User\-Token** `string`  |  豆包计费用户令牌
+
+豆包 AI 额度直连计费凭证，需自行配置为飞书 User Access Token（UAT）。携带该凭证后，会话消耗豆包 AI 额度、不产生方舟侧账单；未申请邀测的账号携带返回 403 `AccessDenied`。
+
+携带规则：
+
+* 每个请求最多出现一次，且值不能为空。
+
+* 每轮新的 `user.message` 必须携带；续跑事件（`tool_result`、`resume`、`interrupt`）可不携带。
+
+* 非豆包计费会话中携带返回 400 `InvalidParameter`。
+
+> **说明**
+
+> 此为邀测能力，如需使用，请联系产品解决方案团队申请开通。
 
 ### Body 参数
 
@@ -36357,6 +36373,26 @@ TOS 挂载源所在地域的 Region ID。
 
 源会话 ID，形如 `sesn-...`。
 
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Ark\-Agent\-Billing\-User\-Token** `string`  |  豆包计费用户令牌
+
+豆包 AI 额度直连计费凭证，需自行配置为飞书 User Access Token（UAT）。携带该凭证后，会话消耗豆包 AI 额度、不产生方舟侧账单；未申请邀测的账号携带返回 403 `AccessDenied`。
+
+分叉会话以本请求自身携带的凭证为准。携带规则：
+
+* 每个请求最多出现一次，且值不能为空。
+
+* 每轮新的 `user.message` 必须携带；续跑事件（`tool_result`、`resume`、`interrupt`）可不携带。
+
+* 非豆包计费会话中携带返回 400 `InvalidParameter`。
+
+> **说明**
+
+> 此为邀测能力，如需使用，请联系产品解决方案团队申请开通。
+
 ### Body 参数
 
 **after_turn_id** `string`  |  分叉位置轮次（含）
@@ -40277,7 +40313,7 @@ TOS 挂载源所在地域的 Region ID。
 
 `POST https://ark.cn-beijing.volces.com/api/v3/sessions/{session_id}/upgrades`
 
-保留同一会话并刷新其当前使用的智能体、环境或保管库配置。升级会保留原会话 ID 和已有会话内容，不能换绑其他智能体、环境或保管库。
+保留同一会话并刷新其当前使用的智能体、环境或保管库配置。升级会保留原会话 ID 和已有会话内容，不能将智能体或环境替换为其他资源；可通过 `vault_ids` 调整当前会话绑定的保管库列表。
 
 提交升级请求前，请确认会话满足以下条件：
 
@@ -41463,7 +41499,7 @@ JSON Schema 的顶层类型，仅支持 `object`。
 
 `environment.config.networking`
 
-本次升级后要使用的容器出网策略。省略时保留当前策略，传入时整体替换。升级请求只改出网策略时，部分已有会话会返回 403 OperationDenied.SandboxNetworkingUpgradeNotSupported，表示该会话的沙箱不支持原地更新网络规则。此时可创建新 Session 来使用新的出网策略。
+本次升级后要使用的容器出网策略。省略时保留当前策略，传入时整体替换。升级请求只改出网策略时，如果返回 403 OperationDenied.SandboxNetworkingUpgradeNotSupported，表示该会话的沙箱不支持原地更新网络规则，此时可创建新 Session 来使用新的出网策略。
 
 **type** `string` `必选`  |  出网策略类型
 
@@ -49761,6 +49797,26 @@ Agent 发起该次工具调用时生成的工具调用 ID。没有可用 ID 时�
 
 填写要接收事件的会话 ID，形如 `sesn-...`
 
+### Header 参数
+
+> 在 HTTP 请求头中传入。
+
+**Ark\-Agent\-Billing\-User\-Token** `string`  |  豆包计费用户令牌
+
+豆包 AI 额度直连计费凭证，需自行配置为飞书 User Access Token（UAT）。携带该凭证后，会话消耗豆包 AI 额度、不产生方舟侧账单；未申请邀测的账号携带返回 403 `AccessDenied`。
+
+携带规则：
+
+* 每个请求最多出现一次，且值不能为空。
+
+* 每轮新的 `user.message` 必须携带；续跑事件（`tool_result`、`resume`、`interrupt`）可不携带。
+
+* 非豆包计费会话中携带返回 400 `InvalidParameter`。
+
+> **说明**
+
+> 此为邀测能力，如需使用，请联系产品解决方案团队申请开通。
+
 ### Body 参数
 
 **events** `object[]` `必选`  |  事件列表
@@ -57461,7 +57517,7 @@ Webhook 事件类型。支持的取值和触发条件请参见 [Webhook 事件�
 
 `data.sandbox_instance_id`
 
-共享 沙箱实例 文件所属的实例 ID，与 `session_id` 互斥。仅 Outputs 文件事件返回该字段。
+共享沙箱实例文件所属的实例 ID，与 `session_id` 互斥。仅 Outputs 文件事件返回该字段。
 
 **session_id** `string`  |  Session ID
 
@@ -57643,7 +57699,7 @@ Webhook 事件类型。支持的取值和触发条件请参见 [Webhook 事件�
 
 `data.data.sandbox_instance_id`
 
-共享 沙箱实例 文件所属的实例 ID，与 `session_id` 互斥。仅 Outputs 文件事件返回该字段。
+共享沙箱实例文件所属的实例 ID，与 `session_id` 互斥。仅 Outputs 文件事件返回该字段。
 
 **session_id** `string`  |  Session ID
 
@@ -57779,7 +57835,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与回调请求的 `webhook-id` �
 
 * > 凭证事件的 `data.id` 是凭证 ID，`data.vault_id` 是所属 Vault ID；删除事件保留删除前的所属关系。
 
-* > 文件事件的 `data.file_path` 是 outputs 下的完整文件路径，以 `/mnt/session/outputs/` 开头。普通 Session 文件只返回 `data.session_id`，共享沙箱实例 文件只返回 `data.sandbox_instance_id`；两者互斥。`data.id` 为本次注册版本的 File API ID，更新后 ID 改变。
+* > 文件事件的 `data.file_path` 是 outputs 下的完整文件路径，以 `/mnt/session/outputs/` 开头。普通 Session 文件只返回 `data.session_id`，共享沙箱实例文件只返回 `data.sandbox_instance_id`；两者互斥。`data.id` 为本次注册版本的 File API ID，更新后 ID 改变。
 
 * > **查询事件信封**：使用 [查询 Webhook 事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-webhook-events-api) 或 [查询 Webhook 事件详情](https://ark.volcengine.com/region:cn-beijing/docs/get-webhook-event-api) 读取最近 7 天内与接入点关联的冻结事件信封。
 
@@ -58845,7 +58901,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与 `webhook-id` 请求头一致�
 
 `output_file.created.data.sandbox_instance_id`
 
-共享沙箱实例 文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
+共享沙箱实例文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
 
 ---
 
@@ -58905,7 +58961,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与 `webhook-id` 请求头一致�
 
 `output_file.updated.data.sandbox_instance_id`
 
-共享沙箱实例 文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
+共享沙箱实例文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
 
 ---
 
@@ -58965,7 +59021,7 @@ Webhook 事件 ID，以 `whe-` 开头。该值与 `webhook-id` 请求头一致�
 
 `output_file.deleted.data.sandbox_instance_id`
 
-共享沙箱实例 文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
+共享沙箱实例文件所属的实例 ID，与 `session_id` 互斥。即使只绑定一个 Session 也使用本字段；共享文件的通知数量不受 Session 绑定数影响。
 
 ---
 
@@ -67069,7 +67125,7 @@ Deployment 标签列表。
 
 `tags.value`
 
-标签值，用于记录该分类维度的具体内容。仅标签键不能为空。
+标签值，用于记录该分类维度的具体内容。标签键不允许为空，标签值允许为空。
 
 **type** `string`  |  对象类型
 

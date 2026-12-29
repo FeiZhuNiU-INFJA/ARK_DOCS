@@ -10,7 +10,7 @@ Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成
 
 > Seed\-Audio\-1.5 已上线火山方舟，与视频生成、3D 生成等模型统一通过 Content Generation API 调用；Seed\-Audio\-1.0 仍由原产品独立提供，使用 OpenSpeech 接口。
 
-* > 仍在使用 Seed\-Audio\-1.0 的用户：请参考 [Seed\-Audio\-1.0 使用文档](https://docs.volcengine.com/docs/doubao-voice/audio-generation-http?lang=zh)。
+* > 仍在使用 Seed\-Audio\-1.0 的用户：请参考 [Seed\-Audio\-1.0 使用文档](https://docs.volcengine.com/docs/6561/2550782?lang=zh)。
 
 * > 从 1.0 升级到 1.5：请参考 [从 Seed\-Audio\-1.0 迁移到 1.5](https://ark.volcengine.com/region:cn-beijing/docs/migrate-from-seed-audio-1-0)。
 
@@ -56,6 +56,10 @@ Seed\-Audio\-1.5 是一款面向内容创作者的专业级多模态音频生成
 **2. 进入体验中心**
 
 进入 [控制台体验中心](https://ark.volcengine.com/region:cn-beijing/experience/audio-generation?model=doubao-seed-audio-1-5-261128)。跟随控制台指引，体验文生音频 / 多模态参考生音频 / 音频分轨 / 视频翻配任务。
+
+> **说明**
+
+> 体验中心支持从音色库选择预置音色，不支持创建音色。
 
 **API 调用**
 
@@ -162,7 +166,7 @@ Seed\-Audio\-1.5 模型支持的具体功能参见下表。
 
 > Seed\-Audio\-1.5 是**非流式**模型，**不适合实时对话场景**。实时对话请使用豆包语音合成 2.0，接口文档参见
 
-> [双向流式语音合成 WebSocket](https://docs.volcengine.com/docs/doubao-voice/audio-generation-http?lang=zh)。
+> [双向流式语音合成 WebSocket](https://docs.volcengine.com/docs/6561/2550782?lang=zh)。
 
 |模型 / 能力 |Seed\-Audio\-1.5 |
 |---|---|
@@ -512,9 +516,13 @@ Seed\-Audio\-1.5 支持两类音色：
 
 * **自有音色**：通过 Files API 注册的音色文件，以 file ID 唯一标识，引用格式为 `file://<FILE_ID>`。
 
+> **说明**
+
+> 不支持使用声音复刻，如果您需要使用自有音色，请使用 Files API 注册。
+
 #### 使用预置音色
 
-使用平台预置的精品音色，精品音色详情（speaker ID、试听样例等）请参考 [豆包语音合成模型 2.0 音色列表](https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh)。
+使用平台预置的精品音色，精品音色详情（speaker ID、试听样例等）请参考 [豆包语音合成模型 2.0 音色列表](https://docs.volcengine.com/docs/DoubaoVoice/Tonelist-1?lang=zh)。
 
 **使用方式**：将挑选好的 `speaker_id` 拼进 `speaker://` 前缀，传入音频生成 API 的 `content.audio_url.url` 字段：
 

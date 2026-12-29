@@ -45,4 +45,4 @@ python3 scripts/sync_seed3d_api.py
 
 最后一条需要已登录且有原文阅读权限的 `lark-cli`。生成工具按[来源清单](sources.json)同步；增补官方新页时，同时更新清单和产品索引。[MA 索引](MA/README.md)中的 BYOK 指南需另行核对飞书原文版本；飞书 Bot 权限说明需对照文末官方来源，再运行 `python3 scripts/check_feishu_bot_permissions.py`。
 
-最近全量核对：2026-12-28。生成工具 34 页、MA 使用指南 56 页、MA API 参考 142 页；各分类的更新见本地索引。
+最近全量核对：2026-12-29。生成工具 34 页、MA 使用指南 56 页、MA API 参考 142 页；各分类的更新见本地索引。

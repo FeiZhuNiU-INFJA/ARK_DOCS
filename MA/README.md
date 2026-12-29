@@ -2,7 +2,7 @@
 
 > 看接入流程，读[使用指南](火山方舟_ManagedAgents_docs.md)；查接口参数、响应和示例，读 [API 参考](ManagedAgents_API参考.md)。
 
-2026-12-28 核对：使用指南 56 页；API 参考 9 组 142 页，新增[分叉会话](ManagedAgents_API参考.md#doc-2856978)。[飞书 Channel SDK](lark_channel_sdk_docs.md) 共 11 页，飞书卡片正文 92 页；BYOK 飞书原文仍为版本 680。
+2026-12-29 核对：使用指南 56 页，API 参考 9 组 142 页。API 文档明确了沙箱暂停只保留磁盘、恢复不续跑原进程，并补充豆包 AI 额度直连计费的邀测条件。[飞书 Channel SDK](lark_channel_sdk_docs.md) 11 页，飞书卡片正文 92 页，BYOK 飞书原文仍为版本 680。
 
 2026-12-21 记录：使用指南共 56 页。新增[渠道选型](火山方舟_ManagedAgents_docs.md#doc-2886118)、[托管发布到飞书](火山方舟_ManagedAgents_docs.md#doc-2886119)、[飞书 Channel SDK 集成](火山方舟_ManagedAgents_docs.md#doc-2886121)、[豆包工作伙伴接入](火山方舟_ManagedAgents_docs.md#doc-2886120)及[计费与用量](火山方舟_ManagedAgents_docs.md#doc-2886109)。API 参考共 9 组 141 页，创建 Agent 接口增加 `codex` 和 `deepseek-harness` 运行时说明。Channel SDK 仍为 11 页，BYOK 原文仍为版本 680。
 
